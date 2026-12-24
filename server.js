@@ -2,7 +2,7 @@ import http from "node:http";
 
 const BOT_TOKEN = process.env.BOT_TOKEN;
 const WEB_APP_URL = "https://malabrat327-cmd.github.io/nft-miner-tma/";
-const PHOTO_URL = "https://malabrat327-cmd.github.io/nft-miner-tma/assets/bg.jpg";
+const PHOTO_URL = "https://malabrat327-cmd.github.io/nft-miner-tma/assets/banner.png";
 const PORT = process.env.PORT || 3000;
 
 async function sendWelcome(chatId) {
