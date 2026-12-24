@@ -117,23 +117,6 @@
       font-weight: 600;
     }
 
-    .rain-pill {
-      display: none;
-      align-items: center;
-      padding: 6px 11px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      color: #bae6fd;
-      background: rgba(12, 34, 52, 0.78);
-      border: 1px solid rgba(56, 189, 248, 0.55);
-      backdrop-filter: blur(8px);
-      white-space: nowrap;
-    }
-    .rain-pill.active {
-      display: inline-flex;
-    }
-
     /* Тост */
     .toast {
       position: fixed;
@@ -522,7 +505,7 @@
     .r-legendary { --rarity-color: #fbbf24; --rarity-neon-alt: #fb923c; --rarity-glow: rgba(251, 191, 36, 0.54); --rarity-glow-alt: rgba(251, 146, 60, 0.46); color: #fde68a; }
     .r-mythic { --rarity-color: #f43f5e; --rarity-neon-alt: #a855f7; --rarity-glow: rgba(244, 63, 94, 0.56); --rarity-glow-alt: rgba(168, 85, 247, 0.48); color: #fda4af; }
 
-    /* ВКЛАДКА МАГАЗИН + ПЕРЕНЕСЁННАЯ ПАПКА NFT */
+    /* ВКЛАДКА МАГАЗИН — только папка каталога NFT */
     #screen-shop {
       padding: 76px 12px 96px;
       overflow-y: auto;
@@ -669,7 +652,6 @@
         <span id="player-balance" class="profile-balance">0.00 NFT</span>
       </div>
     </div>
-    <div id="rain-pill" class="rain-pill">Ливень x2 • 00:00</div>
   </div>
 
   <!-- Тост -->
@@ -712,7 +694,7 @@
     </div>
   </div>
 
-  <!-- ЭКРАН 3: МАГАЗИН + ПЕРЕНЕСЁННАЯ ПАПКА КАТАЛОГА NFT -->
+  <!-- ЭКРАН 3: МАГАЗИН — только папка каталога NFT -->
   <div id="screen-shop" class="screen">
     <div class="shop-grid">
       <div class="shop-card">
@@ -734,27 +716,6 @@
           <button class="filter-btn" data-filter="mythic">Мифические</button>
         </div>
         <div class="nft-grid" id="shop-catalog-grid"></div>
-      </div>
-
-      <div class="shop-card">
-        <h4>Сундук фрагментов • 50 Stars</h4>
-        <p>Выдаёт 2–4 фрагмента случайных NFT для папки «NFT на сборке».</p>
-        <button class="shop-btn" id="buy-chest-btn">Открыть сундук</button>
-      </div>
-      <div class="shop-card">
-        <h4>Событие «Ливень» • 15 Stars</h4>
-        <p>Удваивает добычу (x2) на 15 минут.</p>
-        <button class="shop-btn secondary" id="buy-rain-btn">Призвать ливень</button>
-      </div>
-      <div class="shop-card">
-        <h4 id="streak-title">Серия входов: 1 дн.</h4>
-        <p>Ежедневная награда даёт монеты NFT и фрагмент для сборки.</p>
-        <button class="shop-btn" id="claim-daily-btn">Забрать награду</button>
-      </div>
-      <div class="shop-card">
-        <h4 id="ref-title">Приглашённые друзья: 0</h4>
-        <p>Приглашённый друг добавляет фрагменты эпическим и мифическим героям.</p>
-        <button class="shop-btn secondary" id="invite-btn">Скопировать ссылку</button>
       </div>
     </div>
   </div>
@@ -802,35 +763,35 @@
     };
 
     const CHARACTERS = [
-      { id: 'char1',  name: 'Железный Страж',      rarity: 'common',    rate: 1 },
-      { id: 'char2',  name: 'Валькирия Шипов',     rarity: 'common',    rate: 1 },
-      { id: 'char3',  name: 'Розовая Фурия',       rarity: 'common',    rate: 1.2 },
-      { id: 'char4',  name: 'Серебряный Клинок',   rarity: 'common',    rate: 1.2 },
-      { id: 'char5',  name: 'Лесной Следопыт',     rarity: 'common',    rate: 1.5 },
-      { id: 'char6',  name: 'Каменный Стражник',   rarity: 'common',    rate: 1.5 },
-      { id: 'char7',  name: 'Грозовой Лучник',     rarity: 'rare',      rate: 2.5 },
-      { id: 'char8',  name: 'Речной Странник',     rarity: 'rare',      rate: 2.5 },
-      { id: 'char9',  name: 'Мшистый Маг',         rarity: 'rare',      rate: 3 },
-      { id: 'char10', name: 'Костяной Рыцарь',     rarity: 'rare',      rate: 3 },
-      { id: 'char11', name: 'Теневой Охотник',     rarity: 'rare',      rate: 3.5 },
-      { id: 'char12', name: 'Янтарный Берсерк',    rarity: 'rare',      rate: 3.5 },
-      { id: 'char13', name: 'Сумеречный Ассасин',  rarity: 'epic',      rate: 5 },
-      { id: 'char14', name: 'Лунная Жрица',        rarity: 'epic',      rate: 5.5 },
-      { id: 'char15', name: 'Кровавый Паладин',    rarity: 'epic',      rate: 6 },
-      { id: 'char16', name: 'Огненный Страж',      rarity: 'epic',      rate: 6.5 },
-      { id: 'char17', name: 'Вихрь Клинка',        rarity: 'epic',      rate: 7 },
-      { id: 'char18', name: 'Ведьма Чащи',         rarity: 'epic',      rate: 7.5 },
-      { id: 'char19', name: 'Золотой Воевода',     rarity: 'legendary', rate: 10 },
-      { id: 'char20', name: 'Король Бури',         rarity: 'legendary', rate: 11 },
-      { id: 'char21', name: 'Повелитель Корней',   rarity: 'legendary', rate: 12 },
-      { id: 'char22', name: 'Солнечный Крестоносец',rarity: 'legendary',rate: 13 },
-      { id: 'char23', name: 'Хранитель Безмолвия', rarity: 'legendary', rate: 14 },
-      { id: 'char24', name: 'Призрачный Император',rarity: 'legendary', rate: 15 },
-      { id: 'char25', name: 'Алый Разрушитель',    rarity: 'mythic',    rate: 20 },
-      { id: 'char26', name: 'Владыка Бездны',      rarity: 'mythic',    rate: 22 },
-      { id: 'char27', name: 'Небесный Серафим',    rarity: 'mythic',    rate: 25 },
-      { id: 'char28', name: 'Тёмный Архонт',       rarity: 'mythic',    rate: 28 },
-      { id: 'char29', name: 'Вечный Титан',        rarity: 'mythic',    rate: 30 }
+      { id: 'char1',  name: 'Железный Страж',       rarity: 'common',    rate: 1 },
+      { id: 'char2',  name: 'Валькирия Шипов',      rarity: 'common',    rate: 1 },
+      { id: 'char3',  name: 'Розовая Фурия',        rarity: 'common',    rate: 1.2 },
+      { id: 'char4',  name: 'Серебряный Клинок',    rarity: 'common',    rate: 1.2 },
+      { id: 'char5',  name: 'Лесной Следопыт',      rarity: 'common',    rate: 1.5 },
+      { id: 'char6',  name: 'Каменный Стражник',    rarity: 'common',    rate: 1.5 },
+      { id: 'char7',  name: 'Грозовой Лучник',      rarity: 'rare',      rate: 2.5 },
+      { id: 'char8',  name: 'Речной Странник',      rarity: 'rare',      rate: 2.5 },
+      { id: 'char9',  name: 'Мшистый Маг',          rarity: 'rare',      rate: 3 },
+      { id: 'char10', name: 'Костяной Рыцарь',      rarity: 'rare',      rate: 3 },
+      { id: 'char11', name: 'Теневой Охотник',      rarity: 'rare',      rate: 3.5 },
+      { id: 'char12', name: 'Янтарный Берсерк',     rarity: 'rare',      rate: 3.5 },
+      { id: 'char13', name: 'Сумеречный Ассасин',   rarity: 'epic',      rate: 5 },
+      { id: 'char14', name: 'Лунная Жрица',         rarity: 'epic',      rate: 5.5 },
+      { id: 'char15', name: 'Кровавый Паладин',     rarity: 'epic',      rate: 6 },
+      { id: 'char16', name: 'Огненный Страж',       rarity: 'epic',      rate: 6.5 },
+      { id: 'char17', name: 'Вихрь Клинка',         rarity: 'epic',      rate: 7 },
+      { id: 'char18', name: 'Ведьма Чащи',          rarity: 'epic',      rate: 7.5 },
+      { id: 'char19', name: 'Золотой Воевода',      rarity: 'legendary', rate: 10 },
+      { id: 'char20', name: 'Король Бури',          rarity: 'legendary', rate: 11 },
+      { id: 'char21', name: 'Повелитель Корней',    rarity: 'legendary', rate: 12 },
+      { id: 'char22', name: 'Солнечный Крестоносец',rarity: 'legendary', rate: 13 },
+      { id: 'char23', name: 'Хранитель Безмолвия',  rarity: 'legendary', rate: 14 },
+      { id: 'char24', name: 'Призрачный Император', rarity: 'legendary', rate: 15 },
+      { id: 'char25', name: 'Алый Разрушитель',     rarity: 'mythic',    rate: 20 },
+      { id: 'char26', name: 'Владыка Бездны',       rarity: 'mythic',    rate: 22 },
+      { id: 'char27', name: 'Небесный Серафим',     rarity: 'mythic',    rate: 25 },
+      { id: 'char28', name: 'Тёмный Архонт',        rarity: 'mythic',    rate: 28 },
+      { id: 'char29', name: 'Вечный Титан',         rarity: 'mythic',    rate: 30 }
     ];
 
     let ownedIds = JSON.parse(localStorage.getItem('ownedNftIds') || '["char1"]');
@@ -842,10 +803,6 @@
 
     let balance = parseFloat(localStorage.getItem('nftBalance') || '0');
     let dupBonusRate = parseFloat(localStorage.getItem('dupBonusRate') || '0');
-    let refsCount = parseInt(localStorage.getItem('refsCount') || '0', 10);
-    let streakDays = parseInt(localStorage.getItem('streakDays') || '1', 10);
-    let lastDailyClaim = localStorage.getItem('lastDailyClaim') || '';
-    let rainUntil = parseInt(localStorage.getItem('rainUntil') || '0', 10);
 
     let openFolder = null;
     let shopFilter = 'all';
@@ -867,9 +824,6 @@
       localStorage.setItem('selectedNftId', selectedId);
       localStorage.setItem('nftBalance', balance.toString());
       localStorage.setItem('dupBonusRate', dupBonusRate.toString());
-      localStorage.setItem('refsCount', refsCount.toString());
-      localStorage.setItem('streakDays', streakDays.toString());
-      localStorage.setItem('rainUntil', rainUntil.toString());
     }
 
     function getNeededShards(char) {
@@ -897,10 +851,6 @@
         saveState();
         showToast(`${sourceLabel}: ${char.name} (${nextCount}/${needed})`);
       }
-    }
-
-    function isRainActive() {
-      return Date.now() < rainUntil;
     }
 
     function syncWaterVisibility() {
@@ -1058,36 +1008,14 @@
       document.getElementById('player-balance').textContent = `${balance.toFixed(2)} NFT`;
     }
 
-    function updateRainUI() {
-      const pill = document.getElementById('rain-pill');
-      const leftMs = rainUntil - Date.now();
-      if (leftMs <= 0) {
-        pill.classList.remove('active');
-        return;
-      }
-      pill.classList.add('active');
-      const totalSec = Math.ceil(leftMs / 1000);
-      const mins = String(Math.floor(totalSec / 60)).padStart(2, '0');
-      const secs = String(totalSec % 60).padStart(2, '0');
-      pill.textContent = `Ливень x2 • ${mins}:${secs}`;
-    }
-
-    function updateShopUI() {
-      document.getElementById('streak-title').textContent = `Серия входов: ${streakDays} дн.`;
-      document.getElementById('ref-title').textContent = `Приглашённые друзья: ${refsCount}`;
-      const today = new Date().toISOString().slice(0, 10);
-      const btn = document.getElementById('claim-daily-btn');
-      btn.textContent = lastDailyClaim === today ? 'Получено сегодня' : 'Забрать награду';
-      btn.disabled = lastDailyClaim === today;
-    }
-
     function applySelectedHero() {
       const char = CHARACTERS.find(c => c.id === selectedId) || CHARACTERS[0];
       const r = RARITIES[char.rarity];
       const stage = document.getElementById('hero-stage');
       stage.className = `hero-stage ${r.className}`;
       document.getElementById('hero-img').src = `assets/characters/${char.id}.png`;
-      document.getElementById('hero-badge').textContent = `${r.badge} • ${char.name}`;
+      const badge = document.getElementById('hero-badge');
+      badge.textContent = `${r.badge} • ${char.name}`;
       localStorage.setItem('selectedNftId', char.id);
     }
 
@@ -1175,7 +1103,7 @@
       const list = openFolder === 'owned' ? ownedChars : assemblyChars;
       document.getElementById('folder-status').textContent = openFolder === 'owned'
         ? `Мои NFT (${list.length})`
-        : `NFT на сборке (${list.length}) • +${dupBonusRate.toFixed(1)}/кл`;
+        : `NFT на сборке (${list.length}) • Бонус: +${dupBonusRate.toFixed(1)}/кл`;
 
       if (!list.length) {
         view.innerHTML = openFolder === 'owned'
@@ -1246,87 +1174,21 @@
         document.getElementById(target).classList.add('active');
         syncWaterVisibility();
         if (target === 'screen-nft') renderFoldersUI();
-        if (target === 'screen-shop') {
-          updateShopUI();
-          if (document.getElementById('shop-catalog-panel').classList.contains('open')) {
-            renderShopCatalog();
-          }
+        if (target === 'screen-shop' && document.getElementById('shop-catalog-panel').classList.contains('open')) {
+          renderShopCatalog();
         }
       });
     });
 
-    // Тап по персонажу без начисления NFT за клики
     document.getElementById('hero-stage').addEventListener('click', () => {
       if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
-    });
-
-    document.getElementById('buy-chest-btn').addEventListener('click', () => {
-      const pool = CHARACTERS.filter(c => !ownedIds.includes(c.id));
-      if (!pool.length) {
-        dupBonusRate += 0.5;
-        saveState();
-        showToast('Все NFT собраны! +0.5/клик');
-        return;
-      }
-      const drops = 2 + Math.floor(Math.random() * 3);
-      for (let i = 0; i < drops; i++) {
-        const picked = pool[Math.floor(Math.random() * pool.length)];
-        addFragments(picked, 1, 'Сундук');
-      }
-      renderFoldersUI();
-      renderShopCatalog();
-    });
-
-    document.getElementById('buy-rain-btn').addEventListener('click', () => {
-      rainUntil = Math.max(Date.now(), rainUntil) + 15 * 60 * 1000;
-      saveState();
-      updateRainUI();
-      showToast('Ливень активирован: x2 добыча на 15 мин');
-    });
-
-    document.getElementById('claim-daily-btn').addEventListener('click', () => {
-      const today = new Date().toISOString().slice(0, 10);
-      if (lastDailyClaim === today) return;
-      lastDailyClaim = today;
-      localStorage.setItem('lastDailyClaim', today);
-      streakDays += 1;
-      balance += 35 * streakDays;
-      const pool = CHARACTERS.filter(c => !ownedIds.includes(c.id));
-      if (pool.length) {
-        addFragments(pool[Math.floor(Math.random() * pool.length)], 1, 'Бонус дня');
-      }
-      saveState();
-      updateBalanceUI();
-      updateShopUI();
-      renderFoldersUI();
-      renderShopCatalog();
-    });
-
-    document.getElementById('invite-btn').addEventListener('click', async () => {
-      const refLink = `https://t.me/share/url?url=${encodeURIComponent(location.href)}`;
-      try {
-        if (navigator.clipboard) await navigator.clipboard.writeText(location.href);
-      } catch (_) {}
-      refsCount += 1;
-      const epics = CHARACTERS.filter(c => !ownedIds.includes(c.id) && (c.rarity === 'epic' || c.rarity === 'mythic'));
-      if (epics.length) {
-        addFragments(epics[Math.floor(Math.random() * epics.length)], 1, 'Реферал');
-      }
-      saveState();
-      updateShopUI();
-      renderFoldersUI();
-      renderShopCatalog();
-      if (tg && tg.openLink) tg.openLink(refLink);
     });
 
     initWaterDrops();
     syncWaterVisibility();
     updateBalanceUI();
-    updateRainUI();
-    updateShopUI();
     applySelectedHero();
     renderFoldersUI();
-    setInterval(updateRainUI, 1000);
   </script>
 </body>
 </html>
