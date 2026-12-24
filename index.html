@@ -39,7 +39,7 @@
       z-index: -1;
     }
 
-    /* Частицы воды, падающие с веток */
+    /* Частицы воды, падающие с веток (только на главном экране) */
     #water-canvas {
       position: fixed;
       inset: 0;
@@ -47,6 +47,11 @@
       height: 100%;
       pointer-events: none;
       z-index: 1;
+      transition: opacity 0.18s ease;
+    }
+    #water-canvas.hidden {
+      opacity: 0;
+      visibility: hidden;
     }
 
     /* Верхняя панель: профиль слева */
@@ -619,6 +624,17 @@
     let selectedId = localStorage.getItem('selectedNftId') || 'char1';
     let balance = parseFloat(localStorage.getItem('nftBalance') || '0');
     let currentFilter = 'all';
+    let isMineScreenActive = true;
+    let clearWaterCanvas = null;
+
+    function syncWaterVisibility() {
+      const canvas = document.getElementById('water-canvas');
+      isMineScreenActive = document.getElementById('screen-mine').classList.contains('active');
+      canvas.classList.toggle('hidden', !isMineScreenActive);
+      if (!isMineScreenActive && typeof clearWaterCanvas === 'function') {
+        clearWaterCanvas();
+      }
+    }
 
     // 3. Эффект мелких частиц воды, падающих с веток деревьев
     function initWaterDrops() {
@@ -644,14 +660,18 @@
       const splashes = [];
       const dropCount = 46;
 
+      clearWaterCanvas = () => {
+        ctx.clearRect(0, 0, width, height);
+        splashes.length = 0;
+      };
+
       function spawnDrop(randomY = false) {
-        // Чаще падают ближе к кроне по бокам и над сценой, как с веток
         const edgeBias = Math.random() < 0.58;
         const x = edgeBias
           ? (Math.random() < 0.5 ? Math.random() * width * 0.34 : width * (0.66 + Math.random() * 0.34))
           : Math.random() * width;
 
-        const layer = Math.random(); // 0..1 глубина
+        const layer = Math.random();
         const length = 8 + layer * 14;
         const radius = 0.85 + layer * 1.15;
         const speedY = 230 + layer * 290;
@@ -682,6 +702,11 @@
         const dt = Math.min((now - lastTime) / 1000, 0.05);
         lastTime = now;
 
+        if (!isMineScreenActive) {
+          requestAnimationFrame(tick);
+          return;
+        }
+
         ctx.clearRect(0, 0, width, height);
 
         for (let i = 0; i < drops.length; i++) {
@@ -689,7 +714,6 @@
 
           if (d.pauseTimer > 0) {
             d.pauseTimer -= dt;
-            // Едва заметная капля на ветке перед срывом
             ctx.beginPath();
             ctx.arc(d.x, Math.max(12, d.y + 20), d.radius * 1.15, 0, Math.PI * 2);
             ctx.fillStyle = `rgba(214, 245, 255, ${d.alpha * 0.7})`;
@@ -701,7 +725,6 @@
           d.x += d.vx * dt;
           d.y += d.vy * dt;
 
-          // Градиентный водяной след с бликом
           const grad = ctx.createLinearGradient(d.x, d.y - d.length, d.x, d.y);
           grad.addColorStop(0, 'rgba(186, 235, 255, 0)');
           grad.addColorStop(0.65, `rgba(186, 235, 255, ${d.alpha * 0.65})`);
@@ -716,7 +739,6 @@
           ctx.lineTo(d.x + d.vx * 0.015, d.y);
           ctx.stroke();
 
-          // Маленький влажный блик в голове капли
           ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(1, d.alpha * 1.15)})`;
           ctx.beginPath();
           ctx.arc(d.x, d.y, d.radius * 0.85, 0, Math.PI * 2);
@@ -735,7 +757,6 @@
           }
         }
 
-        // Мягкие кольца от капель на земле
         for (let i = splashes.length - 1; i >= 0; i--) {
           const s = splashes[i];
           s.r += 24 * dt;
@@ -840,6 +861,7 @@
         const target = btn.dataset.target;
         document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
         document.getElementById(target).classList.add('active');
+        syncWaterVisibility();
       });
     });
 
@@ -854,6 +876,7 @@
 
     // Запуск
     initWaterDrops();
+    syncWaterVisibility();
     updateBalanceUI();
     applySelectedHero();
     renderNftList();
