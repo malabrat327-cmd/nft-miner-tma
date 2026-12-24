@@ -119,18 +119,17 @@
     #screen-mine {
       align-items: center;
       justify-content: flex-start;
-      padding-top: 86px;
+      padding-top: 96px;
     }
 
     .hero-slot {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 12px;
-      margin-top: 6px;
+      margin-top: 8px;
     }
 
-    /* Позолоченная переливающаяся рамка */
+    /* Позолоченная переливающаяся рамка (чуть темнее) */
     @keyframes goldShimmer {
       0% { background-position: 0% 50%; }
       50% { background-position: 100% 50%; }
@@ -139,17 +138,17 @@
 
     .gold-frame {
       position: relative;
-      width: min(64vw, 250px);
+      width: min(68vw, 272px);
       aspect-ratio: 3 / 4;
       padding: 6px;
       border-radius: 22px;
-      background: linear-gradient(125deg, #b8860b, #ffe999, #d4af37, #fff4c4, #8f6506, #ffd76a);
+      background: linear-gradient(125deg, #4b3404, #9c7418, #6b4c09, #c89d2a, #3b2703, #8c6614);
       background-size: 300% 300%;
-      animation: goldShimmer 3.8s ease-in-out infinite;
+      animation: goldShimmer 4.2s ease-in-out infinite;
       box-shadow:
-        0 0 24px rgba(255, 210, 90, 0.55),
-        0 10px 30px rgba(0, 0, 0, 0.65),
-        inset 0 0 10px rgba(255, 245, 200, 0.65);
+        0 0 20px rgba(180, 132, 24, 0.38),
+        0 12px 32px rgba(0, 0, 0, 0.72),
+        inset 0 0 12px rgba(36, 24, 4, 0.78);
     }
 
     .gold-frame-inner {
@@ -157,7 +156,7 @@
       height: 100%;
       border-radius: 17px;
       overflow: hidden;
-      background: radial-gradient(circle at 50% 30%, rgba(255, 220, 130, 0.16), rgba(10, 10, 16, 0.85));
+      background: radial-gradient(circle at 50% 30%, rgba(180, 140, 45, 0.16), rgba(10, 10, 16, 0.9));
       display: flex;
       align-items: center;
       justify-content: center;
@@ -172,33 +171,24 @@
     }
 
     .hero-badge {
-      padding: 5px 14px;
-      border-radius: 999px;
-      font-size: 12px;
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      padding: 7px 12px;
+      border-radius: 12px;
+      font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.4px;
-      background: rgba(12, 12, 18, 0.72);
-      border: 1px solid rgba(255, 215, 110, 0.55);
+      letter-spacing: 0.45px;
+      text-align: center;
+      color: #ffe8a3;
+      background: linear-gradient(180deg, rgba(16, 14, 10, 0.65), rgba(10, 9, 6, 0.9));
+      border: 1px solid rgba(212, 168, 56, 0.55);
       backdrop-filter: blur(8px);
       text-transform: uppercase;
-    }
-
-    .mine-btn {
-      margin-top: auto;
-      margin-bottom: 14px;
-      padding: 13px 38px;
-      border-radius: 999px;
-      border: 1px solid #ffe28a;
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.9), rgba(150, 105, 10, 0.9));
-      color: #140f02;
-      font-size: 15px;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      box-shadow: 0 0 22px rgba(255, 210, 80, 0.45);
-      cursor: pointer;
-    }
-    .mine-btn:active {
-      transform: scale(0.96);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     /* ВКЛАДКА NFT */
@@ -428,12 +418,10 @@
       <div class="gold-frame">
         <div class="gold-frame-inner">
           <img id="hero-img" src="assets/characters/char1.png" alt="Выбранный NFT" />
+          <div id="hero-badge" class="hero-badge">Обычный • Персонаж #1</div>
         </div>
       </div>
-      <div id="hero-badge" class="hero-badge">Обычный • Персонаж #1</div>
     </div>
-
-    <button class="mine-btn" id="mine-btn">⛏️ ДОБЫВАТЬ</button>
   </div>
 
   <!-- ЭКРАН 2: NFT ПЕРСОНАЖИ -->
@@ -626,8 +614,8 @@
       });
     });
 
-    // Кнопка добычи
-    document.getElementById('mine-btn').addEventListener('click', () => {
+    // Тап по карточке персонажа на главном экране — добыча
+    document.querySelector('.gold-frame').addEventListener('click', () => {
       const char = CHARACTERS.find(c => c.id === selectedId) || CHARACTERS[0];
       balance += char.rate;
       localStorage.setItem('nftBalance', balance.toString());
