@@ -54,7 +54,7 @@
       visibility: hidden;
     }
 
-    /* Верхняя панель: профиль слева */
+    /* Верхняя панель: профиль слева + статус ливня */
     .top-bar {
       position: fixed;
       top: 14px;
@@ -63,6 +63,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       z-index: 20;
     }
 
@@ -114,6 +115,49 @@
       font-size: 11px;
       color: #ffd56b;
       font-weight: 600;
+    }
+
+    .rain-pill {
+      display: none;
+      align-items: center;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #bae6fd;
+      background: rgba(12, 34, 52, 0.78);
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      backdrop-filter: blur(8px);
+      white-space: nowrap;
+    }
+    .rain-pill.active {
+      display: inline-flex;
+    }
+
+    /* Уведомления / подсказки */
+    .toast {
+      position: fixed;
+      top: 66px;
+      left: 50%;
+      transform: translate3d(-50%, -14px, 0);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 40;
+      max-width: calc(100vw - 28px);
+      padding: 9px 15px;
+      border-radius: 14px;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      color: #fef3c7;
+      background: rgba(14, 16, 24, 0.88);
+      border: 1px solid rgba(255, 215, 110, 0.55);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translate3d(-50%, 0, 0);
     }
 
     /* Экраны */
@@ -174,21 +218,13 @@
     }
 
     @keyframes rimBreath {
-      0%, 100% {
-        opacity: 0.72;
-      }
-      50% {
-        opacity: 1;
-      }
+      0%, 100% { opacity: 0.72; }
+      50% { opacity: 1; }
     }
 
     @keyframes neonBadgePulse {
-      0%, 100% {
-        box-shadow: 0 0 8px var(--rarity-glow);
-      }
-      50% {
-        box-shadow: 0 0 14px var(--rarity-glow-alt);
-      }
+      0%, 100% { box-shadow: 0 0 8px var(--rarity-glow); }
+      50% { box-shadow: 0 0 14px var(--rarity-glow-alt); }
     }
 
     .hero-aura,
@@ -283,6 +319,19 @@
       padding-right: 14px;
     }
 
+    .nft-summary {
+      font-size: 11px;
+      color: #e5e7eb;
+      background: rgba(15, 15, 22, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 7px 11px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
     .nft-filters {
       display: flex;
       gap: 8px;
@@ -339,7 +388,7 @@
     }
 
     .nft-card {
-      background: rgba(15, 15, 22, 0.72);
+      background: rgba(15, 15, 22, 0.76);
       backdrop-filter: blur(8px);
       border-radius: 14px;
       padding: 7px;
@@ -355,12 +404,19 @@
       border-color: #ffd76a;
     }
 
+    .nft-card.locked {
+      border-style: dashed;
+      background: rgba(10, 14, 16, 0.86);
+      box-shadow: none;
+    }
+
     .nft-img-wrap {
+      position: relative;
       width: 100%;
       aspect-ratio: 3 / 4;
       border-radius: 10px;
       overflow: hidden;
-      background: rgba(0, 0, 0, 0.45);
+      background: radial-gradient(circle at 50% 45%, rgba(22, 42, 34, 0.6), rgba(4, 6, 8, 0.96));
     }
 
     .nft-img-wrap img {
@@ -368,6 +424,58 @@
       height: 100%;
       object-fit: cover;
       display: block;
+    }
+
+    .nft-card.locked .nft-img-wrap img {
+      filter: brightness(0.08) contrast(1.4) blur(4px);
+      opacity: 0.45;
+    }
+
+    .lock-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(6, 12, 10, 0.35), rgba(6, 12, 10, 0.84));
+    }
+
+    .lock-glyph {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      background: rgba(15, 23, 20, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .lock-condition {
+      font-size: 10px;
+      font-weight: 700;
+      color: #e5e7eb;
+      line-height: 1.25;
+    }
+
+    .lock-progress {
+      width: 84%;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+    }
+
+    .lock-progress > i {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, var(--rarity-color), #ffd76a);
+      border-radius: 999px;
     }
 
     .nft-meta {
@@ -401,6 +509,11 @@
     .nft-card.selected .equip-btn {
       background: linear-gradient(135deg, #ffe28a, #d4af37);
       color: #140f02;
+    }
+    .nft-card.locked .equip-btn {
+      background: rgba(255, 255, 255, 0.07);
+      color: #cbd5e1;
+      border: 1px solid rgba(255, 255, 255, 0.15);
     }
 
     /* Неоновые цвета редкостей */
@@ -442,19 +555,52 @@
 
     /* ВКЛАДКА МАГАЗИН */
     #screen-shop {
-      align-items: center;
-      justify-content: center;
-      padding: 80px 24px 100px;
-      text-align: center;
+      padding: 76px 14px 96px;
+      overflow-y: auto;
     }
-    .shop-box {
-      background: rgba(15, 15, 22, 0.68);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 215, 110, 0.35);
-      border-radius: 18px;
-      padding: 24px;
+    .shop-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 440px;
       width: 100%;
-      max-width: 320px;
+      margin: 0 auto;
+    }
+    .shop-card {
+      background: rgba(15, 15, 22, 0.76);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 215, 110, 0.34);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .shop-card h4 {
+      color: #ffd76a;
+      font-size: 14px;
+    }
+    .shop-card p {
+      font-size: 12px;
+      color: #d1d5db;
+      line-height: 1.4;
+    }
+    .shop-btn {
+      align-self: flex-start;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: none;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      background: linear-gradient(135deg, #ffe28a, #d4af37);
+      color: #140f02;
+    }
+    .shop-btn.secondary {
+      background: rgba(56, 189, 248, 0.18);
+      color: #bae6fd;
+      border: 1px solid rgba(56, 189, 248, 0.45);
     }
 
     /* Нижняя навигация — полностью прозрачная внутри рамки */
@@ -518,7 +664,7 @@
   <!-- Мелкие частицы воды, падающие с веток -->
   <canvas id="water-canvas" aria-hidden="true"></canvas>
 
-  <!-- Верхняя панель: ник и фото игрока -->
+  <!-- Верхняя панель: ник и фото игрока + таймер ливня -->
   <div class="top-bar">
     <div class="profile-chip">
       <div id="avatar-box" class="profile-avatar">U</div>
@@ -527,7 +673,11 @@
         <span id="player-balance" class="profile-balance">0.00 NFT</span>
       </div>
     </div>
+    <div id="rain-pill" class="rain-pill">Ливень x2 • 00:00</div>
   </div>
+
+  <!-- Тост уведомлений -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <!-- ЭКРАН 1: ГЛАВНАЯ (ДОБЫЧА) -->
   <div id="screen-mine" class="screen active">
@@ -543,6 +693,10 @@
 
   <!-- ЭКРАН 2: NFT ПЕРСОНАЖИ -->
   <div id="screen-nft" class="screen">
+    <div class="nft-summary">
+      <span id="unlocked-counter">Открыто: 1 / 29</span>
+      <span id="bonus-counter">Бонус дублей: +0.0/клик</span>
+    </div>
     <div class="nft-filters" id="nft-filters">
       <button class="filter-btn active" data-filter="all">Все (29)</button>
       <button class="filter-btn" data-filter="common">Обычные</button>
@@ -556,11 +710,27 @@
 
   <!-- ЭКРАН 3: МАГАЗИН -->
   <div id="screen-shop" class="screen">
-    <div class="shop-box">
-      <h3 style="color:#ffd76a; margin-bottom:8px;">Магазин</h3>
-      <p style="font-size:13px; color:#ddd; line-height:1.45;">
-        Здесь можно добавить сундуки с NFT, ускорители добычи и покупки за Telegram Stars.
-      </p>
+    <div class="shop-grid">
+      <div class="shop-card">
+        <h4>Лесной сундук NFT • 50 Stars</h4>
+        <p>Открывает случайного персонажа. Повторные NFT превращаются в +0.5/клик навсегда.</p>
+        <button class="shop-btn" id="buy-chest-btn">Открыть сундук</button>
+      </div>
+      <div class="shop-card">
+        <h4>Событие «Ливень» • 15 Stars</h4>
+        <p>Удваивает добычу (x2) на 15 минут и приближает разблокировку редких героев.</p>
+        <button class="shop-btn secondary" id="buy-rain-btn">Призвать ливень</button>
+      </div>
+      <div class="shop-card">
+        <h4 id="streak-title">Серия входов: 1 дн.</h4>
+        <p id="streak-desc">Забирайте ежедневную награду. Серия 7 дней открывает Эпического героя.</p>
+        <button class="shop-btn" id="claim-daily-btn">Забрать награду</button>
+      </div>
+      <div class="shop-card">
+        <h4 id="ref-title">Приглашённые друзья: 0</h4>
+        <p>Каждый приглашённый друг открывает новый слот в Эпической линейке.</p>
+        <button class="shop-btn secondary" id="invite-btn">Скопировать ссылку</button>
+      </div>
     </div>
   </div>
 
@@ -599,57 +769,153 @@
       }
     }
 
-    // 2. Редкости и все 29 персонажей (char1.png - char29.png)
+    // 2. Редкости и 29 персонажей с условиями разблокировки
     const RARITIES = {
-      common:    { title: 'Обычные',     badge: 'Обычный',    className: 'r-common' },
-      rare:      { title: 'Редкие',      badge: 'Редкий',     className: 'r-rare' },
-      epic:      { title: 'Эпические',   badge: 'Эпический',  className: 'r-epic' },
-      legendary: { title: 'Легендарные', badge: 'Легендарный',className: 'r-legendary' },
-      mythic:    { title: 'Мифические',  badge: 'Мифический', className: 'r-mythic' }
+      common:    { title: 'Обычные',     badge: 'Обычный',     className: 'r-common' },
+      rare:      { title: 'Редкие',      badge: 'Редкий',      className: 'r-rare' },
+      epic:      { title: 'Эпические',   badge: 'Эпический',   className: 'r-epic' },
+      legendary: { title: 'Легендарные', badge: 'Легендарный', className: 'r-legendary' },
+      mythic:    { title: 'Мифические',  badge: 'Мифический',  className: 'r-mythic' }
     };
 
     const CHARACTERS = [
       // Обычные (6)
-      { id: 'char1',  name: 'Персонаж #1',  rarity: 'common',    rate: 1 },
-      { id: 'char2',  name: 'Персонаж #2',  rarity: 'common',    rate: 1 },
-      { id: 'char3',  name: 'Персонаж #3',  rarity: 'common',    rate: 1.2 },
-      { id: 'char4',  name: 'Персонаж #4',  rarity: 'common',    rate: 1.2 },
-      { id: 'char5',  name: 'Персонаж #5',  rarity: 'common',    rate: 1.5 },
-      { id: 'char6',  name: 'Персонаж #6',  rarity: 'common',    rate: 1.5 },
+      { id: 'char1',  name: 'Персонаж #1',  rarity: 'common',    rate: 1,    unlock: { type: 'starter', value: 0, label: 'Стартовый герой' } },
+      { id: 'char2',  name: 'Персонаж #2',  rarity: 'common',    rate: 1,    unlock: { type: 'taps', value: 25, label: '25 тапов' } },
+      { id: 'char3',  name: 'Персонаж #3',  rarity: 'common',    rate: 1.2,  unlock: { type: 'balance', value: 60, label: '60 NFT' } },
+      { id: 'char4',  name: 'Персонаж #4',  rarity: 'common',    rate: 1.2,  unlock: { type: 'taps', value: 120, label: '120 тапов' } },
+      { id: 'char5',  name: 'Персонаж #5',  rarity: 'common',    rate: 1.5,  unlock: { type: 'balance', value: 220, label: '220 NFT' } },
+      { id: 'char6',  name: 'Персонаж #6',  rarity: 'common',    rate: 1.5,  unlock: { type: 'streak', value: 2, label: 'Серия 2 дн.' } },
       // Редкие (6)
-      { id: 'char7',  name: 'Персонаж #7',  rarity: 'rare',      rate: 2.5 },
-      { id: 'char8',  name: 'Персонаж #8',  rarity: 'rare',      rate: 2.5 },
-      { id: 'char9',  name: 'Персонаж #9',  rarity: 'rare',      rate: 3 },
-      { id: 'char10', name: 'Персонаж #10', rarity: 'rare',      rate: 3 },
-      { id: 'char11', name: 'Персонаж #11', rarity: 'rare',      rate: 3.5 },
-      { id: 'char12', name: 'Персонаж #12', rarity: 'rare',      rate: 3.5 },
+      { id: 'char7',  name: 'Персонаж #7',  rarity: 'rare',      rate: 2.5,  unlock: { type: 'balance', value: 400, label: '400 NFT' } },
+      { id: 'char8',  name: 'Персонаж #8',  rarity: 'rare',      rate: 2.5,  unlock: { type: 'taps', value: 300, label: '300 тапов' } },
+      { id: 'char9',  name: 'Персонаж #9',  rarity: 'rare',      rate: 3,    unlock: { type: 'streak', value: 3, label: 'Серия 3 дн.' } },
+      { id: 'char10', name: 'Персонаж #10', rarity: 'rare',      rate: 3,    unlock: { type: 'balance', value: 850, label: '850 NFT' } },
+      { id: 'char11', name: 'Персонаж #11', rarity: 'rare',      rate: 3.5,  unlock: { type: 'chest', value: 1, label: 'Лесной сундук' } },
+      { id: 'char12', name: 'Персонаж #12', rarity: 'rare',      rate: 3.5,  unlock: { type: 'secret', value: 100, label: '100 быстрых тапов' } },
       // Эпические (6)
-      { id: 'char13', name: 'Персонаж #13', rarity: 'epic',      rate: 5 },
-      { id: 'char14', name: 'Персонаж #14', rarity: 'epic',      rate: 5.5 },
-      { id: 'char15', name: 'Персонаж #15', rarity: 'epic',      rate: 6 },
-      { id: 'char16', name: 'Персонаж #16', rarity: 'epic',      rate: 6.5 },
-      { id: 'char17', name: 'Персонаж #17', rarity: 'epic',      rate: 7 },
-      { id: 'char18', name: 'Персонаж #18', rarity: 'epic',      rate: 7.5 },
+      { id: 'char13', name: 'Персонаж #13', rarity: 'epic',      rate: 5,    unlock: { type: 'refs', value: 1, label: '1 друг' } },
+      { id: 'char14', name: 'Персонаж #14', rarity: 'epic',      rate: 5.5,  unlock: { type: 'balance', value: 1600, label: '1600 NFT' } },
+      { id: 'char15', name: 'Персонаж #15', rarity: 'epic',      rate: 6,    unlock: { type: 'refs', value: 2, label: '2 друга' } },
+      { id: 'char16', name: 'Персонаж #16', rarity: 'epic',      rate: 6.5,  unlock: { type: 'streak', value: 7, label: 'Серия 7 дн.' } },
+      { id: 'char17', name: 'Персонаж #17', rarity: 'epic',      rate: 7,    unlock: { type: 'chest', value: 2, label: '2 сундука' } },
+      { id: 'char18', name: 'Персонаж #18', rarity: 'epic',      rate: 7.5,  unlock: { type: 'balance', value: 3200, label: '3200 NFT' } },
       // Легендарные (6)
-      { id: 'char19', name: 'Персонаж #19', rarity: 'legendary', rate: 10 },
-      { id: 'char20', name: 'Персонаж #20', rarity: 'legendary', rate: 11 },
-      { id: 'char21', name: 'Персонаж #21', rarity: 'legendary', rate: 12 },
-      { id: 'char22', name: 'Персонаж #22', rarity: 'legendary', rate: 13 },
-      { id: 'char23', name: 'Персонаж #23', rarity: 'legendary', rate: 14 },
-      { id: 'char24', name: 'Персонаж #24', rarity: 'legendary', rate: 15 },
+      { id: 'char19', name: 'Персонаж #19', rarity: 'legendary', rate: 10,   unlock: { type: 'balance', value: 5500, label: '5500 NFT' } },
+      { id: 'char20', name: 'Персонаж #20', rarity: 'legendary', rate: 11,   unlock: { type: 'chest', value: 3, label: '3 сундука' } },
+      { id: 'char21', name: 'Персонаж #21', rarity: 'legendary', rate: 12,   unlock: { type: 'streak', value: 14, label: 'Серия 14 дн.' } },
+      { id: 'char22', name: 'Персонаж #22', rarity: 'legendary', rate: 13,   unlock: { type: 'refs', value: 4, label: '4 друга' } },
+      { id: 'char23', name: 'Персонаж #23', rarity: 'legendary', rate: 14,   unlock: { type: 'balance', value: 9000, label: '9000 NFT' } },
+      { id: 'char24', name: 'Персонаж #24', rarity: 'legendary', rate: 15,   unlock: { type: 'secret', value: 5, label: 'Секрет фильтров' } },
       // Мифические (5)
-      { id: 'char25', name: 'Персонаж #25', rarity: 'mythic',    rate: 20 },
-      { id: 'char26', name: 'Персонаж #26', rarity: 'mythic',    rate: 22 },
-      { id: 'char27', name: 'Персонаж #27', rarity: 'mythic',    rate: 25 },
-      { id: 'char28', name: 'Персонаж #28', rarity: 'mythic',    rate: 28 },
-      { id: 'char29', name: 'Персонаж #29', rarity: 'mythic',    rate: 30 }
+      { id: 'char25', name: 'Персонаж #25', rarity: 'mythic',    rate: 20,   unlock: { type: 'chest', value: 5, label: '5 сундуков' } },
+      { id: 'char26', name: 'Персонаж #26', rarity: 'mythic',    rate: 22,   unlock: { type: 'balance', value: 15000, label: '15000 NFT' } },
+      { id: 'char27', name: 'Персонаж #27', rarity: 'mythic',    rate: 25,   unlock: { type: 'refs', value: 7, label: '7 друзей' } },
+      { id: 'char28', name: 'Персонаж #28', rarity: 'mythic',    rate: 28,   unlock: { type: 'balance', value: 25000, label: '25000 NFT' } },
+      { id: 'char29', name: 'Персонаж #29', rarity: 'mythic',    rate: 30,   unlock: { type: 'chest', value: 8, label: '8 сундуков' } }
     ];
 
+    let unlockedIds = JSON.parse(localStorage.getItem('unlockedNftIds') || '["char1"]');
+    if (!unlockedIds.includes('char1')) unlockedIds.unshift('char1');
+
     let selectedId = localStorage.getItem('selectedNftId') || 'char1';
+    if (!unlockedIds.includes(selectedId)) selectedId = 'char1';
+
     let balance = parseFloat(localStorage.getItem('nftBalance') || '0');
+    let totalTaps = parseInt(localStorage.getItem('totalTaps') || '0', 10);
+    let chestsOpened = parseInt(localStorage.getItem('chestsOpened') || '0', 10);
+    let refsCount = parseInt(localStorage.getItem('refsCount') || '0', 10);
+    let streakDays = parseInt(localStorage.getItem('streakDays') || '1', 10);
+    let lastDailyClaim = localStorage.getItem('lastDailyClaim') || '';
+    let dupBonusRate = parseFloat(localStorage.getItem('dupBonusRate') || '0');
+    let rainUntil = parseInt(localStorage.getItem('rainUntil') || '0', 10);
+
+    let streakTapCount = 0;
+    let lastTapTime = 0;
+    const visitedFilters = new Set(['all']);
+
     let currentFilter = 'all';
     let isMineScreenActive = true;
     let clearWaterCanvas = null;
+    let toastTimer = null;
+
+    function showToast(text) {
+      const el = document.getElementById('toast');
+      el.textContent = text;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+    }
+
+    function saveState() {
+      localStorage.setItem('unlockedNftIds', JSON.stringify(unlockedIds));
+      localStorage.setItem('selectedNftId', selectedId);
+      localStorage.setItem('nftBalance', balance.toString());
+      localStorage.setItem('totalTaps', totalTaps.toString());
+      localStorage.setItem('chestsOpened', chestsOpened.toString());
+      localStorage.setItem('refsCount', refsCount.toString());
+      localStorage.setItem('streakDays', streakDays.toString());
+      localStorage.setItem('dupBonusRate', dupBonusRate.toString());
+      localStorage.setItem('rainUntil', rainUntil.toString());
+    }
+
+    function isRainActive() {
+      return Date.now() < rainUntil;
+    }
+
+    function unlockCharacter(char, reasonPrefix = 'Открыт') {
+      if (unlockedIds.includes(char.id)) {
+        dupBonusRate += 0.5;
+        saveState();
+        showToast(`Дубль ${char.name}: +0.5/клик навсегда`);
+        return false;
+      }
+      unlockedIds.push(char.id);
+      saveState();
+      showToast(`${reasonPrefix}: ${char.name} (${RARITIES[char.rarity].badge})`);
+      if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
+      return true;
+    }
+
+    function checkUnlocks() {
+      let anyNew = false;
+      for (const char of CHARACTERS) {
+        if (unlockedIds.includes(char.id)) continue;
+        const u = char.unlock;
+        let met = false;
+        if (u.type === 'balance' && balance >= u.value) met = true;
+        if (u.type === 'taps' && totalTaps >= u.value) met = true;
+        if (u.type === 'streak' && streakDays >= u.value) met = true;
+        if (u.type === 'chest' && chestsOpened >= u.value) met = true;
+        if (u.type === 'refs' && refsCount >= u.value) met = true;
+        if (u.type === 'secret' && u.value === 100 && streakTapCount >= 100) met = true;
+        if (u.type === 'secret' && u.value === 5 && visitedFilters.size >= 5) met = true;
+
+        if (met) {
+          unlockCharacter(char, 'Новый герой');
+          anyNew = true;
+        }
+      }
+      if (anyNew) renderNftList();
+    }
+
+    function getUnlockProgress(char) {
+      const u = char.unlock;
+      let cur = 0;
+      if (u.type === 'balance') cur = balance;
+      else if (u.type === 'taps') cur = totalTaps;
+      else if (u.type === 'streak') cur = streakDays;
+      else if (u.type === 'chest') cur = chestsOpened;
+      else if (u.type === 'refs') cur = refsCount;
+      else if (u.type === 'secret' && u.value === 100) cur = streakTapCount;
+      else if (u.type === 'secret' && u.value === 5) cur = visitedFilters.size;
+      const pct = Math.max(0, Math.min(100, (cur / Math.max(1, u.value)) * 100));
+      return { cur, target: u.value, pct };
+    }
+
+    function hasAnyMythicUnlocked() {
+      return CHARACTERS.some(c => c.rarity === 'mythic' && unlockedIds.includes(c.id));
+    }
 
     function syncWaterVisibility() {
       const canvas = document.getElementById('water-canvas');
@@ -808,6 +1074,29 @@
       document.getElementById('player-balance').textContent = `${balance.toFixed(2)} NFT`;
     }
 
+    function updateRainUI() {
+      const pill = document.getElementById('rain-pill');
+      const leftMs = rainUntil - Date.now();
+      if (leftMs <= 0) {
+        pill.classList.remove('active');
+        return;
+      }
+      pill.classList.add('active');
+      const totalSec = Math.ceil(leftMs / 1000);
+      const mins = String(Math.floor(totalSec / 60)).padStart(2, '0');
+      const secs = String(totalSec % 60).padStart(2, '0');
+      pill.textContent = `Ливень x2 • ${mins}:${secs}`;
+    }
+
+    function updateShopUI() {
+      document.getElementById('streak-title').textContent = `Серия входов: ${streakDays} дн.`;
+      document.getElementById('ref-title').textContent = `Приглашённые друзья: ${refsCount}`;
+      const today = new Date().toISOString().slice(0, 10);
+      const btn = document.getElementById('claim-daily-btn');
+      btn.textContent = lastDailyClaim === today ? 'Получено сегодня' : 'Забрать награду';
+      btn.disabled = lastDailyClaim === today;
+    }
+
     function applySelectedHero() {
       const char = CHARACTERS.find(c => c.id === selectedId) || CHARACTERS[0];
       const r = RARITIES[char.rarity];
@@ -823,7 +1112,12 @@
       const container = document.getElementById('nft-list');
       container.innerHTML = '';
 
+      document.getElementById('unlocked-counter').textContent = `Открыто: ${unlockedIds.length} / ${CHARACTERS.length}`;
+      document.getElementById('bonus-counter').textContent = `Бонус дублей: +${dupBonusRate.toFixed(1)}/клик`;
+
+      const mythicRevealed = hasAnyMythicUnlocked();
       const order = ['common', 'rare', 'epic', 'legendary', 'mythic'];
+
       order.forEach(rarityKey => {
         if (currentFilter !== 'all' && currentFilter !== rarityKey) return;
         const items = CHARACTERS.filter(c => c.rarity === rarityKey);
@@ -832,33 +1126,57 @@
         const r = RARITIES[rarityKey];
         const section = document.createElement('div');
         section.className = `rarity-section ${r.className}`;
-        section.innerHTML = `<div class="rarity-title">● ${r.title} (${items.length})</div>`;
+        const headingText = (rarityKey === 'mythic' && !mythicRevealed)
+          ? `??? (${items.length})`
+          : `${r.title} (${items.length})`;
+        section.innerHTML = `<div class="rarity-title">● ${headingText}</div>`;
 
         const grid = document.createElement('div');
         grid.className = 'nft-grid';
 
         items.forEach(char => {
-          const isSelected = char.id === selectedId;
+          const isUnlocked = unlockedIds.includes(char.id);
+          const isSelected = isUnlocked && char.id === selectedId;
+          const hideName = !isUnlocked && char.rarity === 'mythic' && !mythicRevealed;
+          const prog = getUnlockProgress(char);
+
           const card = document.createElement('div');
-          card.className = `nft-card ${r.className} ${isSelected ? 'selected' : ''}`;
+          card.className = `nft-card ${r.className} ${isSelected ? 'selected' : ''} ${!isUnlocked ? 'locked' : ''}`;
+
+          const lockHtml = !isUnlocked ? `
+            <div class="lock-overlay">
+              <div class="lock-glyph">🔒</div>
+              <div class="lock-condition">${char.unlock.label}</div>
+              <div class="lock-progress"><i style="width:${prog.pct}%"></i></div>
+            </div>
+          ` : '';
+
           card.innerHTML = `
             <div class="nft-img-wrap">
-              <img src="assets/characters/${char.id}.png" alt="${char.name}" loading="lazy" />
+              <img src="assets/characters/${char.id}.png" alt="${hideName ? '???' : char.name}" loading="lazy" />
+              ${lockHtml}
             </div>
             <div class="nft-meta">
-              <span class="nft-name">${char.name}</span>
+              <span class="nft-name">${hideName ? '???' : char.name}</span>
               <span class="nft-rate">+${char.rate}/клик</span>
             </div>
             <button class="equip-btn" data-id="${char.id}">
-              ${isSelected ? 'На главном экране' : 'Поставить'}
+              ${!isUnlocked ? 'В магазин / цель' : (isSelected ? 'На главном экране' : 'Поставить')}
             </button>
           `;
+
           card.querySelector('.equip-btn').addEventListener('click', () => {
+            if (!isUnlocked) {
+              document.querySelector('[data-target="screen-shop"]').click();
+              showToast(`Цель: ${char.unlock.label}`);
+              return;
+            }
             selectedId = char.id;
             applySelectedHero();
             renderNftList();
             if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
           });
+
           grid.appendChild(card);
         });
 
@@ -867,13 +1185,15 @@
       });
     }
 
-    // Фильтры во вкладке NFT
+    // Фильтры во вкладке NFT + секрет за обход всех редкостей
     document.querySelectorAll('.filter-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         currentFilter = btn.dataset.filter;
+        visitedFilters.add(currentFilter);
         renderNftList();
+        checkUnlocks();
       });
     });
 
@@ -886,24 +1206,98 @@
         document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
         document.getElementById(target).classList.add('active');
         syncWaterVisibility();
+        if (target === 'screen-nft') renderNftList();
+        if (target === 'screen-shop') updateShopUI();
       });
     });
 
-    // Тап по персонажу на главном экране — добыча
+    // Тап по персонажу на главном экране — добыча + проверка условий
     document.getElementById('hero-stage').addEventListener('click', () => {
+      const now = Date.now();
+      streakTapCount = (now - lastTapTime < 900) ? streakTapCount + 1 : 1;
+      lastTapTime = now;
+
       const char = CHARACTERS.find(c => c.id === selectedId) || CHARACTERS[0];
-      balance += char.rate;
-      localStorage.setItem('nftBalance', balance.toString());
+      const mult = isRainActive() ? 2 : 1;
+      balance += (char.rate + dupBonusRate) * mult;
+      totalTaps += 1;
+
+      saveState();
       updateBalanceUI();
+      checkUnlocks();
+
+      if (totalTaps % 30 === 0) {
+        const nextLocked = CHARACTERS.find(c => !unlockedIds.includes(c.id));
+        if (nextLocked) {
+          showToast(`Ближе всего: ${nextLocked.name} (${nextLocked.unlock.label})`);
+        }
+      }
       if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('medium');
+    });
+
+    // Покупка лесного сундука
+    document.getElementById('buy-chest-btn').addEventListener('click', () => {
+      chestsOpened += 1;
+      const roll = Math.random();
+      let pool = CHARACTERS.filter(c => c.rarity === 'rare');
+      if (roll > 0.94) pool = CHARACTERS.filter(c => c.rarity === 'mythic');
+      else if (roll > 0.78) pool = CHARACTERS.filter(c => c.rarity === 'legendary');
+      else if (roll > 0.52) pool = CHARACTERS.filter(c => c.rarity === 'epic');
+
+      const picked = pool[Math.floor(Math.random() * pool.length)];
+      unlockCharacter(picked, 'Сундук');
+      saveState();
+      renderNftList();
+      checkUnlocks();
+    });
+
+    // Событие «Ливень» x2 на 15 минут
+    document.getElementById('buy-rain-btn').addEventListener('click', () => {
+      rainUntil = Math.max(Date.now(), rainUntil) + 15 * 60 * 1000;
+      saveState();
+      updateRainUI();
+      showToast('Ливень активирован: x2 добыча на 15 мин');
+    });
+
+    // Ежедневная награда и серия входов
+    document.getElementById('claim-daily-btn').addEventListener('click', () => {
+      const today = new Date().toISOString().slice(0, 10);
+      if (lastDailyClaim === today) return;
+      lastDailyClaim = today;
+      localStorage.setItem('lastDailyClaim', today);
+      streakDays += 1;
+      balance += 35 * streakDays;
+      saveState();
+      updateBalanceUI();
+      updateShopUI();
+      checkUnlocks();
+      showToast(`Награда получена! Серия: ${streakDays} дн.`);
+    });
+
+    // Реферальная ссылка (демо-инкремент для теста разблокировок)
+    document.getElementById('invite-btn').addEventListener('click', async () => {
+      const refLink = `https://t.me/share/url?url=${encodeURIComponent(location.href)}`;
+      try {
+        if (navigator.clipboard) await navigator.clipboard.writeText(location.href);
+      } catch (_) {}
+      refsCount += 1;
+      saveState();
+      updateShopUI();
+      checkUnlocks();
+      showToast('Ссылка скопирована (+1 друг для теста)');
+      if (tg && tg.openLink) tg.openLink(refLink);
     });
 
     // Запуск
     initWaterDrops();
     syncWaterVisibility();
     updateBalanceUI();
+    updateRainUI();
+    updateShopUI();
     applySelectedHero();
     renderNftList();
+    checkUnlocks();
+    setInterval(updateRainUI, 1000);
   </script>
 </body>
 </html>
