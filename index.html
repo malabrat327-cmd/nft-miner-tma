@@ -303,8 +303,8 @@
 
     /* ВКЛАДКА NFT: папки без общего списка */
     #screen-nft {
-      padding-left: 14px;
-      padding-right: 14px;
+      padding-left: 12px;
+      padding-right: 12px;
     }
 
     .folder-menu {
@@ -315,8 +315,8 @@
     }
 
     .folder-card-btn {
-      padding: 14px 12px;
-      border-radius: 16px;
+      padding: 13px 11px;
+      border-radius: 15px;
       border: 1px solid rgba(255, 215, 110, 0.32);
       background: rgba(15, 15, 22, 0.78);
       backdrop-filter: blur(10px);
@@ -325,7 +325,7 @@
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 5px;
+      gap: 4px;
       text-align: left;
     }
 
@@ -335,16 +335,8 @@
       box-shadow: 0 0 16px rgba(255, 215, 106, 0.28);
     }
 
-    .folder-card-title {
-      font-size: 13px;
-      font-weight: 800;
-      color: #ffd76a;
-    }
-
-    .folder-card-sub {
-      font-size: 11px;
-      color: #d1d5db;
-    }
+    .folder-card-title { font-size: 13px; font-weight: 800; color: #ffd76a; }
+    .folder-card-sub { font-size: 11px; color: #d1d5db; }
 
     .folder-toolbar {
       display: none;
@@ -352,23 +344,21 @@
       justify-content: space-between;
       gap: 8px;
       margin-bottom: 10px;
-      padding: 8px 11px;
+      padding: 7px 10px;
       border-radius: 12px;
       background: rgba(15, 15, 22, 0.72);
       border: 1px solid rgba(255, 255, 255, 0.14);
       font-size: 11px;
     }
-    .folder-toolbar.visible {
-      display: flex;
-    }
+    .folder-toolbar.visible { display: flex; }
 
     .close-folder-btn {
-      padding: 5px 10px;
+      padding: 4px 9px;
       border-radius: 8px;
       border: 1px solid rgba(255, 215, 110, 0.38);
       background: rgba(255, 255, 255, 0.08);
       color: #ffd76a;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -390,32 +380,34 @@
       line-height: 1.5;
     }
 
+    /* Компактная сетка 3 карточки в ряд */
     .nft-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
     }
 
     .nft-card {
-      background: rgba(15, 15, 22, 0.78);
-      backdrop-filter: blur(8px);
-      border-radius: 14px;
-      padding: 7px;
+      background: rgba(15, 15, 22, 0.8);
+      backdrop-filter: blur(6px);
+      border-radius: 10px;
+      padding: 4px;
       display: flex;
       flex-direction: column;
-      gap: 7px;
-      border: 2px solid var(--rarity-color, #9ca3af);
-      box-shadow: 0 0 12px var(--rarity-glow, rgba(156,163,175,0.25));
+      gap: 4px;
+      border: 1.5px solid var(--rarity-color, #9ca3af);
+      box-shadow: 0 0 8px var(--rarity-glow, rgba(156,163,175,0.2));
+      min-width: 0;
     }
 
     .nft-card.selected {
-      box-shadow: 0 0 18px rgba(255, 215, 90, 0.75);
+      box-shadow: 0 0 12px rgba(255, 215, 90, 0.72);
       border-color: #ffd76a;
     }
 
     .nft-card.assembling {
       border-style: dashed;
-      background: rgba(10, 15, 18, 0.86);
+      background: rgba(10, 15, 18, 0.88);
       box-shadow: none;
     }
 
@@ -423,7 +415,7 @@
       position: relative;
       width: 100%;
       aspect-ratio: 3 / 4;
-      border-radius: 10px;
+      border-radius: 7px;
       overflow: hidden;
       background: radial-gradient(circle at 50% 45%, rgba(22, 42, 34, 0.6), rgba(4, 6, 8, 0.96));
     }
@@ -441,29 +433,30 @@
 
     .frag-overlay {
       position: absolute;
-      left: 6px;
-      right: 6px;
-      bottom: 6px;
-      padding: 6px 7px;
-      border-radius: 8px;
-      background: rgba(8, 12, 16, 0.88);
+      left: 3px;
+      right: 3px;
+      bottom: 3px;
+      padding: 3px 4px;
+      border-radius: 6px;
+      background: rgba(8, 12, 16, 0.9);
       border: 1px solid rgba(255, 255, 255, 0.16);
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 2px;
     }
 
     .frag-text {
-      font-size: 10px;
+      font-size: 8.5px;
       font-weight: 700;
       color: #f3f4f6;
       display: flex;
       justify-content: space-between;
+      gap: 2px;
     }
 
     .frag-bar {
       width: 100%;
-      height: 5px;
+      height: 3.5px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.14);
       overflow: hidden;
@@ -478,24 +471,39 @@
 
     .nft-meta {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 11px;
+      flex-direction: column;
+      gap: 1px;
+      font-size: 9.5px;
+      line-height: 1.15;
     }
 
-    .nft-name { font-weight: 700; color: #fff; }
-    .nft-rate { color: #ffd56b; font-weight: 600; }
+    .nft-name {
+      font-weight: 700;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nft-rate {
+      color: #ffd56b;
+      font-weight: 600;
+      font-size: 9px;
+    }
 
     .equip-btn {
       width: 100%;
-      padding: 7px;
-      border-radius: 8px;
+      padding: 5px 3px;
+      border-radius: 6px;
       border: none;
-      font-size: 12px;
+      font-size: 9px;
       font-weight: 700;
       cursor: pointer;
       background: rgba(255, 255, 255, 0.14);
       color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .nft-card.selected .equip-btn {
       background: linear-gradient(135deg, #ffe28a, #d4af37);
@@ -516,14 +524,14 @@
 
     /* ВКЛАДКА МАГАЗИН + ПЕРЕНЕСЁННАЯ ПАПКА NFT */
     #screen-shop {
-      padding: 76px 14px 96px;
+      padding: 76px 12px 96px;
       overflow-y: auto;
     }
     .shop-grid {
       display: flex;
       flex-direction: column;
       gap: 10px;
-      max-width: 440px;
+      max-width: 520px;
       width: 100%;
       margin: 0 auto;
     }
@@ -563,9 +571,7 @@
       gap: 10px;
       margin-top: 4px;
     }
-    .shop-catalog-panel.open {
-      display: flex;
-    }
+    .shop-catalog-panel.open { display: flex; }
 
     .shop-filters {
       display: flex;
@@ -677,7 +683,7 @@
       <div class="hero-figure-wrap">
         <img id="hero-img" src="assets/characters/char1.png" alt="Выбранный NFT" />
       </div>
-      <div id="hero-badge" class="hero-badge">Обычный • Персонаж #1</div>
+      <div id="hero-badge" class="hero-badge">Обычный • Железный Страж</div>
     </div>
   </div>
 
@@ -701,7 +707,7 @@
 
     <div class="nft-scroll" id="nft-folder-view">
       <div class="nft-hint-box">
-        Выберите папку выше: <b>Мои NFT</b> — готовые персонажи, <b>NFT на сборке</b> — герои, собирающиеся по фрагментам. Полный каталог перенесён в <b>Магазин</b>.
+        Папки скрыты до выбора. Нажмите <b>Мои NFT</b> или <b>NFT на сборке</b>. Полный каталог перенесён в <b>Магазин</b>.
       </div>
     </div>
   </div>
@@ -796,35 +802,35 @@
     };
 
     const CHARACTERS = [
-      { id: 'char1',  name: 'Персонаж #1',  rarity: 'common',    rate: 1 },
-      { id: 'char2',  name: 'Персонаж #2',  rarity: 'common',    rate: 1 },
-      { id: 'char3',  name: 'Персонаж #3',  rarity: 'common',    rate: 1.2 },
-      { id: 'char4',  name: 'Персонаж #4',  rarity: 'common',    rate: 1.2 },
-      { id: 'char5',  name: 'Персонаж #5',  rarity: 'common',    rate: 1.5 },
-      { id: 'char6',  name: 'Персонаж #6',  rarity: 'common',    rate: 1.5 },
-      { id: 'char7',  name: 'Персонаж #7',  rarity: 'rare',      rate: 2.5 },
-      { id: 'char8',  name: 'Персонаж #8',  rarity: 'rare',      rate: 2.5 },
-      { id: 'char9',  name: 'Персонаж #9',  rarity: 'rare',      rate: 3 },
-      { id: 'char10', name: 'Персонаж #10', rarity: 'rare',      rate: 3 },
-      { id: 'char11', name: 'Персонаж #11', rarity: 'rare',      rate: 3.5 },
-      { id: 'char12', name: 'Персонаж #12', rarity: 'rare',      rate: 3.5 },
-      { id: 'char13', name: 'Персонаж #13', rarity: 'epic',      rate: 5 },
-      { id: 'char14', name: 'Персонаж #14', rarity: 'epic',      rate: 5.5 },
-      { id: 'char15', name: 'Персонаж #15', rarity: 'epic',      rate: 6 },
-      { id: 'char16', name: 'Персонаж #16', rarity: 'epic',      rate: 6.5 },
-      { id: 'char17', name: 'Персонаж #17', rarity: 'epic',      rate: 7 },
-      { id: 'char18', name: 'Персонаж #18', rarity: 'epic',      rate: 7.5 },
-      { id: 'char19', name: 'Персонаж #19', rarity: 'legendary', rate: 10 },
-      { id: 'char20', name: 'Персонаж #20', rarity: 'legendary', rate: 11 },
-      { id: 'char21', name: 'Персонаж #21', rarity: 'legendary', rate: 12 },
-      { id: 'char22', name: 'Персонаж #22', rarity: 'legendary', rate: 13 },
-      { id: 'char23', name: 'Персонаж #23', rarity: 'legendary', rate: 14 },
-      { id: 'char24', name: 'Персонаж #24', rarity: 'legendary', rate: 15 },
-      { id: 'char25', name: 'Персонаж #25', rarity: 'mythic',    rate: 20 },
-      { id: 'char26', name: 'Персонаж #26', rarity: 'mythic',    rate: 22 },
-      { id: 'char27', name: 'Персонаж #27', rarity: 'mythic',    rate: 25 },
-      { id: 'char28', name: 'Персонаж #28', rarity: 'mythic',    rate: 28 },
-      { id: 'char29', name: 'Персонаж #29', rarity: 'mythic',    rate: 30 }
+      { id: 'char1',  name: 'Железный Страж',      rarity: 'common',    rate: 1 },
+      { id: 'char2',  name: 'Валькирия Шипов',     rarity: 'common',    rate: 1 },
+      { id: 'char3',  name: 'Розовая Фурия',       rarity: 'common',    rate: 1.2 },
+      { id: 'char4',  name: 'Серебряный Клинок',   rarity: 'common',    rate: 1.2 },
+      { id: 'char5',  name: 'Лесной Следопыт',     rarity: 'common',    rate: 1.5 },
+      { id: 'char6',  name: 'Каменный Стражник',   rarity: 'common',    rate: 1.5 },
+      { id: 'char7',  name: 'Грозовой Лучник',     rarity: 'rare',      rate: 2.5 },
+      { id: 'char8',  name: 'Речной Странник',     rarity: 'rare',      rate: 2.5 },
+      { id: 'char9',  name: 'Мшистый Маг',         rarity: 'rare',      rate: 3 },
+      { id: 'char10', name: 'Костяной Рыцарь',     rarity: 'rare',      rate: 3 },
+      { id: 'char11', name: 'Теневой Охотник',     rarity: 'rare',      rate: 3.5 },
+      { id: 'char12', name: 'Янтарный Берсерк',    rarity: 'rare',      rate: 3.5 },
+      { id: 'char13', name: 'Сумеречный Ассасин',  rarity: 'epic',      rate: 5 },
+      { id: 'char14', name: 'Лунная Жрица',        rarity: 'epic',      rate: 5.5 },
+      { id: 'char15', name: 'Кровавый Паладин',    rarity: 'epic',      rate: 6 },
+      { id: 'char16', name: 'Огненный Страж',      rarity: 'epic',      rate: 6.5 },
+      { id: 'char17', name: 'Вихрь Клинка',        rarity: 'epic',      rate: 7 },
+      { id: 'char18', name: 'Ведьма Чащи',         rarity: 'epic',      rate: 7.5 },
+      { id: 'char19', name: 'Золотой Воевода',     rarity: 'legendary', rate: 10 },
+      { id: 'char20', name: 'Король Бури',         rarity: 'legendary', rate: 11 },
+      { id: 'char21', name: 'Повелитель Корней',   rarity: 'legendary', rate: 12 },
+      { id: 'char22', name: 'Солнечный Крестоносец',rarity: 'legendary',rate: 13 },
+      { id: 'char23', name: 'Хранитель Безмолвия', rarity: 'legendary', rate: 14 },
+      { id: 'char24', name: 'Призрачный Император',rarity: 'legendary', rate: 15 },
+      { id: 'char25', name: 'Алый Разрушитель',    rarity: 'mythic',    rate: 20 },
+      { id: 'char26', name: 'Владыка Бездны',      rarity: 'mythic',    rate: 22 },
+      { id: 'char27', name: 'Небесный Серафим',    rarity: 'mythic',    rate: 25 },
+      { id: 'char28', name: 'Тёмный Архонт',       rarity: 'mythic',    rate: 28 },
+      { id: 'char29', name: 'Вечный Титан',        rarity: 'mythic',    rate: 30 }
     ];
 
     let ownedIds = JSON.parse(localStorage.getItem('ownedNftIds') || '["char1"]');
@@ -841,7 +847,7 @@
     let lastDailyClaim = localStorage.getItem('lastDailyClaim') || '';
     let rainUntil = parseInt(localStorage.getItem('rainUntil') || '0', 10);
 
-    let openFolder = null; // null | 'owned' | 'assembly'
+    let openFolder = null;
     let shopFilter = 'all';
     let isMineScreenActive = true;
     let clearWaterCanvas = null;
@@ -1085,7 +1091,7 @@
       localStorage.setItem('selectedNftId', char.id);
     }
 
-    function buildCharacterCard(char, mode) {
+    function buildCharacterCard(char) {
       const r = RARITIES[char.rarity];
       const isOwned = ownedIds.includes(char.id);
       const isSelected = isOwned && char.id === selectedId;
@@ -1098,14 +1104,14 @@
 
       const overlayHtml = !isOwned ? `
         <div class="frag-overlay">
-          <div class="frag-text"><span>Фрагменты</span><span>${curShards}/${needed}</span></div>
+          <div class="frag-text"><span>Фрагм.</span><span>${curShards}/${needed}</span></div>
           <div class="frag-bar"><i style="width:${pct}%"></i></div>
         </div>
       ` : '';
 
       const btnLabel = isOwned
-        ? (isSelected ? 'На главном экране' : 'Поставить')
-        : `Фрагмент • ${r.shardCost} NFT`;
+        ? (isSelected ? 'Активен' : 'Поставить')
+        : `${r.shardCost} NFT`;
 
       card.innerHTML = `
         <div class="nft-img-wrap">
@@ -1114,7 +1120,7 @@
         </div>
         <div class="nft-meta">
           <span class="nft-name">${char.name}</span>
-          <span class="nft-rate">+${char.rate}/клик</span>
+          <span class="nft-rate">+${char.rate}/кл</span>
         </div>
         <button class="equip-btn">${btnLabel}</button>
       `;
@@ -1169,7 +1175,7 @@
       const list = openFolder === 'owned' ? ownedChars : assemblyChars;
       document.getElementById('folder-status').textContent = openFolder === 'owned'
         ? `Мои NFT (${list.length})`
-        : `NFT на сборке (${list.length}) • Бонус: +${dupBonusRate.toFixed(1)}/клик`;
+        : `NFT на сборке (${list.length}) • +${dupBonusRate.toFixed(1)}/кл`;
 
       if (!list.length) {
         view.innerHTML = openFolder === 'owned'
@@ -1180,7 +1186,7 @@
 
       const grid = document.createElement('div');
       grid.className = 'nft-grid';
-      list.forEach(char => grid.appendChild(buildCharacterCard(char, openFolder)));
+      list.forEach(char => grid.appendChild(buildCharacterCard(char)));
       view.innerHTML = '';
       view.appendChild(grid);
     }
@@ -1194,10 +1200,9 @@
         ? CHARACTERS
         : CHARACTERS.filter(c => c.rarity === shopFilter);
 
-      filtered.forEach(char => grid.appendChild(buildCharacterCard(char, 'catalog')));
+      filtered.forEach(char => grid.appendChild(buildCharacterCard(char)));
     }
 
-    // Папки на экране NFT
     document.querySelectorAll('.folder-card-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const targetFolder = btn.dataset.folder;
@@ -1211,7 +1216,6 @@
       renderFoldersUI();
     });
 
-    // Перенесённая папка каталога NFT в Магазине
     document.getElementById('toggle-catalog-btn').addEventListener('click', () => {
       const panel = document.getElementById('shop-catalog-panel');
       const isOpen = panel.classList.toggle('open');
@@ -1233,7 +1237,6 @@
       });
     });
 
-    // Нижняя навигация
     document.querySelectorAll('.nav-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
@@ -1252,17 +1255,11 @@
       });
     });
 
-    // Тап по персонажу — добыча
+    // Тап по персонажу без начисления NFT за клики
     document.getElementById('hero-stage').addEventListener('click', () => {
-      const char = CHARACTERS.find(c => c.id === selectedId) || CHARACTERS[0];
-      const mult = isRainActive() ? 2 : 1;
-      balance += (char.rate + dupBonusRate) * mult;
-      saveState();
-      updateBalanceUI();
-      if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('medium');
+      if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
     });
 
-    // Сундук фрагментов
     document.getElementById('buy-chest-btn').addEventListener('click', () => {
       const pool = CHARACTERS.filter(c => !ownedIds.includes(c.id));
       if (!pool.length) {
@@ -1280,7 +1277,6 @@
       renderShopCatalog();
     });
 
-    // Событие «Ливень»
     document.getElementById('buy-rain-btn').addEventListener('click', () => {
       rainUntil = Math.max(Date.now(), rainUntil) + 15 * 60 * 1000;
       saveState();
@@ -1288,7 +1284,6 @@
       showToast('Ливень активирован: x2 добыча на 15 мин');
     });
 
-    // Ежедневная награда
     document.getElementById('claim-daily-btn').addEventListener('click', () => {
       const today = new Date().toISOString().slice(0, 10);
       if (lastDailyClaim === today) return;
@@ -1307,7 +1302,6 @@
       renderShopCatalog();
     });
 
-    // Реферальная ссылка
     document.getElementById('invite-btn').addEventListener('click', async () => {
       const refLink = `https://t.me/share/url?url=${encodeURIComponent(location.href)}`;
       try {
