@@ -35,7 +35,7 @@
     .bg-overlay {
       position: fixed;
       inset: 0;
-      background: radial-gradient(circle at 50% 42%, rgba(0,0,0,0.08), rgba(0,0,0,0.68));
+      background: radial-gradient(circle at 50% 58%, rgba(0,0,0,0.05), rgba(0,0,0,0.62));
       z-index: -1;
     }
 
@@ -115,12 +115,12 @@
       display: flex;
     }
 
-    /* ГЛАВНЫЙ ЭКРАН — парящий персонаж на круглой стойке */
+    /* ГЛАВНЫЙ ЭКРАН — персонаж стоит на земле без стойки и парения */
     #screen-mine {
       align-items: center;
-      justify-content: center;
-      padding-top: 56px;
-      padding-bottom: 92px;
+      justify-content: flex-end;
+      padding-top: 68px;
+      padding-bottom: 96px;
     }
 
     .hero-stage {
@@ -128,32 +128,22 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      width: min(84vw, 340px);
+      width: min(88vw, 360px);
       cursor: pointer;
       --rarity-color: #9ca3af;
       --rarity-glow: rgba(156, 163, 175, 0.55);
     }
 
-    @keyframes heroFloat {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-10px); }
-    }
-
-    @keyframes auraPulse {
-      0%, 100% { opacity: 0.72; transform: translateX(-50%) scale(0.97); }
-      50% { opacity: 1; transform: translateX(-50%) scale(1.05); }
-    }
-
     .hero-aura {
       position: absolute;
       left: 50%;
-      top: 14%;
-      width: 82%;
-      height: 68%;
+      top: 18%;
+      transform: translateX(-50%);
+      width: 84%;
+      height: 62%;
       border-radius: 50%;
       background: radial-gradient(circle, var(--rarity-glow) 0%, rgba(0, 0, 0, 0) 72%);
-      filter: blur(22px);
-      animation: auraPulse 3.2s ease-in-out infinite;
+      filter: blur(24px);
       pointer-events: none;
       z-index: 0;
     }
@@ -161,12 +151,12 @@
     .hero-figure-wrap {
       position: relative;
       z-index: 2;
-      width: min(74vw, 296px);
+      width: min(82vw, 336px);
       aspect-ratio: 3 / 4;
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      animation: heroFloat 3.4s ease-in-out infinite;
+      transition: transform 0.14s ease;
     }
 
     .hero-figure-wrap img {
@@ -175,71 +165,35 @@
       object-fit: contain;
       object-position: center bottom;
       display: block;
-      -webkit-mask-image: radial-gradient(ellipse 76% 84% at 50% 48%, #000 68%, rgba(0, 0, 0, 0.45) 88%, transparent 100%);
-      mask-image: radial-gradient(ellipse 76% 84% at 50% 48%, #000 68%, rgba(0, 0, 0, 0.45) 88%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 78% 88% at 50% 49%, #000 72%, rgba(0, 0, 0, 0.48) 90%, transparent 100%);
+      mask-image: radial-gradient(ellipse 78% 88% at 50% 49%, #000 72%, rgba(0, 0, 0, 0.48) 90%, transparent 100%);
       filter:
-        drop-shadow(0 0 18px var(--rarity-glow))
-        drop-shadow(0 16px 24px rgba(0, 0, 0, 0.85));
+        drop-shadow(0 0 16px var(--rarity-glow))
+        drop-shadow(0 12px 18px rgba(0, 0, 0, 0.9));
       transition: filter 0.3s ease;
     }
 
     .hero-stage:active .hero-figure-wrap {
-      transform: scale(0.97);
+      transform: scale(0.975);
     }
 
-    /* Круглая стойка (постамент) под персонажем */
-    .pedestal {
+    /* Контактная тень и подсветка на земле под стопами */
+    .ground-shadow {
       position: relative;
       z-index: 1;
-      width: min(76vw, 286px);
-      height: 68px;
-      margin-top: -18px;
+      width: min(68vw, 250px);
+      height: 28px;
+      margin-top: -12px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.92) 35%, var(--rarity-glow) 75%, rgba(0, 0, 0, 0) 100%);
+      box-shadow: 0 0 22px var(--rarity-glow);
       pointer-events: none;
-    }
-
-    .pedestal-ring {
-      position: absolute;
-      left: 50%;
-      top: 0;
-      transform: translateX(-50%);
-      width: 96%;
-      height: 44px;
-      border-radius: 50%;
-      border: 2px solid var(--rarity-color);
-      box-shadow:
-        0 0 22px var(--rarity-glow),
-        inset 0 0 18px var(--rarity-glow);
-      background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.08) 0%, rgba(12, 12, 18, 0.72) 72%);
-    }
-
-    .pedestal-body {
-      position: absolute;
-      left: 50%;
-      top: 12px;
-      transform: translateX(-50%);
-      width: 88%;
-      height: 44px;
-      border-radius: 50%;
-      background:
-        repeating-linear-gradient(
-          90deg,
-          rgba(255, 255, 255, 0.06) 0px,
-          rgba(255, 255, 255, 0.06) 4px,
-          rgba(0, 0, 0, 0.35) 4px,
-          rgba(0, 0, 0, 0.35) 10px
-        ),
-        linear-gradient(180deg, #2b2d33 0%, #15161a 65%, #0a0a0d 100%);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow:
-        0 14px 28px rgba(0, 0, 0, 0.92),
-        inset 0 3px 8px rgba(255, 255, 255, 0.12);
-      z-index: -1;
     }
 
     .hero-badge {
       position: relative;
       z-index: 3;
-      margin-top: 8px;
+      margin-top: 10px;
       padding: 7px 16px;
       border-radius: 999px;
       font-size: 11px;
@@ -484,10 +438,7 @@
       <div class="hero-figure-wrap">
         <img id="hero-img" src="assets/characters/char1.png" alt="Выбранный NFT" />
       </div>
-      <div class="pedestal" aria-hidden="true">
-        <div class="pedestal-body"></div>
-        <div class="pedestal-ring"></div>
-      </div>
+      <div class="ground-shadow" aria-hidden="true"></div>
       <div id="hero-badge" class="hero-badge">Обычный • Персонаж #1</div>
     </div>
   </div>
@@ -684,7 +635,7 @@
       });
     });
 
-    // Тап по персонажу / стойке на главном экране — добыча
+    // Тап по персонажу на главном экране — добыча
     document.getElementById('hero-stage').addEventListener('click', () => {
       const char = CHARACTERS.find(c => c.id === selectedId) || CHARACTERS[0];
       balance += char.rate;
