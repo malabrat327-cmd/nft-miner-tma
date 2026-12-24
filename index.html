@@ -351,16 +351,16 @@
       max-width: 320px;
     }
 
-    /* Нижняя навигация */
+    /* Нижняя навигация — полностью прозрачная внутри рамки */
     .bottom-nav {
       position: fixed;
       bottom: 12px;
       left: 14px;
       right: 14px;
       height: 66px;
-      background: rgba(12, 12, 18, 0.62);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: transparent;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
       border: 1px solid rgba(255, 215, 120, 0.28);
       border-radius: 20px;
       display: flex;
@@ -395,10 +395,11 @@
 
     .nav-btn.active {
       color: #ffd76a;
-      background: rgba(255, 215, 106, 0.12);
+      background: transparent;
     }
     .nav-btn.active img {
       transform: scale(1.12);
+      filter: drop-shadow(0 0 10px rgba(255, 215, 106, 0.75));
     }
   </style>
 </head>
