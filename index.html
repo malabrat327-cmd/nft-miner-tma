@@ -35,7 +35,7 @@
     .bg-overlay {
       position: fixed;
       inset: 0;
-      background: radial-gradient(circle at 50% 35%, rgba(0,0,0,0.15), rgba(0,0,0,0.68));
+      background: radial-gradient(circle at 50% 42%, rgba(0,0,0,0.08), rgba(0,0,0,0.68));
       z-index: -1;
     }
 
@@ -115,80 +115,147 @@
       display: flex;
     }
 
-    /* ГЛАВНЫЙ ЭКРАН — персонаж от центра к верху */
+    /* ГЛАВНЫЙ ЭКРАН — парящий персонаж на круглой стойке */
     #screen-mine {
       align-items: center;
-      justify-content: flex-start;
-      padding-top: 96px;
+      justify-content: center;
+      padding-top: 56px;
+      padding-bottom: 92px;
     }
 
-    .hero-slot {
+    .hero-stage {
+      position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
-      margin-top: 8px;
+      width: min(84vw, 340px);
+      cursor: pointer;
+      --rarity-color: #9ca3af;
+      --rarity-glow: rgba(156, 163, 175, 0.55);
     }
 
-    /* Позолоченная переливающаяся рамка (чуть темнее) */
-    @keyframes goldShimmer {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
+    @keyframes heroFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
     }
 
-    .gold-frame {
+    @keyframes auraPulse {
+      0%, 100% { opacity: 0.72; transform: translateX(-50%) scale(0.97); }
+      50% { opacity: 1; transform: translateX(-50%) scale(1.05); }
+    }
+
+    .hero-aura {
+      position: absolute;
+      left: 50%;
+      top: 14%;
+      width: 82%;
+      height: 68%;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--rarity-glow) 0%, rgba(0, 0, 0, 0) 72%);
+      filter: blur(22px);
+      animation: auraPulse 3.2s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-figure-wrap {
       position: relative;
-      width: min(68vw, 272px);
+      z-index: 2;
+      width: min(74vw, 296px);
       aspect-ratio: 3 / 4;
-      padding: 6px;
-      border-radius: 22px;
-      background: linear-gradient(125deg, #4b3404, #9c7418, #6b4c09, #c89d2a, #3b2703, #8c6614);
-      background-size: 300% 300%;
-      animation: goldShimmer 4.2s ease-in-out infinite;
-      box-shadow:
-        0 0 20px rgba(180, 132, 24, 0.38),
-        0 12px 32px rgba(0, 0, 0, 0.72),
-        inset 0 0 12px rgba(36, 24, 4, 0.78);
-    }
-
-    .gold-frame-inner {
-      width: 100%;
-      height: 100%;
-      border-radius: 17px;
-      overflow: hidden;
-      background: radial-gradient(circle at 50% 30%, rgba(180, 140, 45, 0.16), rgba(10, 10, 16, 0.9));
       display: flex;
-      align-items: center;
+      align-items: flex-end;
       justify-content: center;
-      position: relative;
+      animation: heroFloat 3.4s ease-in-out infinite;
     }
 
-    .gold-frame-inner img {
+    .hero-figure-wrap img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
+      object-position: center bottom;
       display: block;
+      -webkit-mask-image: radial-gradient(ellipse 76% 84% at 50% 48%, #000 68%, rgba(0, 0, 0, 0.45) 88%, transparent 100%);
+      mask-image: radial-gradient(ellipse 76% 84% at 50% 48%, #000 68%, rgba(0, 0, 0, 0.45) 88%, transparent 100%);
+      filter:
+        drop-shadow(0 0 18px var(--rarity-glow))
+        drop-shadow(0 16px 24px rgba(0, 0, 0, 0.85));
+      transition: filter 0.3s ease;
+    }
+
+    .hero-stage:active .hero-figure-wrap {
+      transform: scale(0.97);
+    }
+
+    /* Круглая стойка (постамент) под персонажем */
+    .pedestal {
+      position: relative;
+      z-index: 1;
+      width: min(76vw, 286px);
+      height: 68px;
+      margin-top: -18px;
+      pointer-events: none;
+    }
+
+    .pedestal-ring {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      transform: translateX(-50%);
+      width: 96%;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid var(--rarity-color);
+      box-shadow:
+        0 0 22px var(--rarity-glow),
+        inset 0 0 18px var(--rarity-glow);
+      background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.08) 0%, rgba(12, 12, 18, 0.72) 72%);
+    }
+
+    .pedestal-body {
+      position: absolute;
+      left: 50%;
+      top: 12px;
+      transform: translateX(-50%);
+      width: 88%;
+      height: 44px;
+      border-radius: 50%;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.06) 0px,
+          rgba(255, 255, 255, 0.06) 4px,
+          rgba(0, 0, 0, 0.35) 4px,
+          rgba(0, 0, 0, 0.35) 10px
+        ),
+        linear-gradient(180deg, #2b2d33 0%, #15161a 65%, #0a0a0d 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow:
+        0 14px 28px rgba(0, 0, 0, 0.92),
+        inset 0 3px 8px rgba(255, 255, 255, 0.12);
+      z-index: -1;
     }
 
     .hero-badge {
-      position: absolute;
-      left: 10px;
-      right: 10px;
-      bottom: 10px;
-      padding: 7px 12px;
-      border-radius: 12px;
+      position: relative;
+      z-index: 3;
+      margin-top: 8px;
+      padding: 7px 16px;
+      border-radius: 999px;
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.45px;
       text-align: center;
-      color: #ffe8a3;
-      background: linear-gradient(180deg, rgba(16, 14, 10, 0.65), rgba(10, 9, 6, 0.9));
-      border: 1px solid rgba(212, 168, 56, 0.55);
+      color: var(--rarity-color);
+      background: rgba(12, 12, 18, 0.78);
+      border: 1px solid var(--rarity-color);
+      box-shadow: 0 0 16px var(--rarity-glow);
       backdrop-filter: blur(8px);
       text-transform: uppercase;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      max-width: 100%;
     }
 
     /* ВКЛАДКА NFT */
@@ -318,11 +385,11 @@
     }
 
     /* Цвета редкостей */
-    .r-common    { --rarity-color: #9ca3af; --rarity-glow: rgba(156, 163, 175, 0.3); color: #d1d5db; }
-    .r-rare      { --rarity-color: #38bdf8; --rarity-glow: rgba(56, 189, 248, 0.4); color: #7dd3fc; }
-    .r-epic      { --rarity-color: #a855f7; --rarity-glow: rgba(168, 85, 247, 0.45); color: #d8b4fe; }
-    .r-legendary { --rarity-color: #f59e0b; --rarity-glow: rgba(245, 158, 11, 0.55); color: #fcd34d; }
-    .r-mythic    { --rarity-color: #ef4444; --rarity-glow: rgba(239, 68, 68, 0.6); color: #fca5a5; }
+    .r-common    { --rarity-color: #9ca3af; --rarity-glow: rgba(156, 163, 175, 0.55); color: #d1d5db; }
+    .r-rare      { --rarity-color: #38bdf8; --rarity-glow: rgba(56, 189, 248, 0.65); color: #7dd3fc; }
+    .r-epic      { --rarity-color: #a855f7; --rarity-glow: rgba(168, 85, 247, 0.72); color: #d8b4fe; }
+    .r-legendary { --rarity-color: #f59e0b; --rarity-glow: rgba(245, 158, 11, 0.78); color: #fcd34d; }
+    .r-mythic    { --rarity-color: #ef4444; --rarity-glow: rgba(239, 68, 68, 0.82); color: #fca5a5; }
 
     /* ВКЛАДКА МАГАЗИН */
     #screen-shop {
@@ -412,13 +479,16 @@
 
   <!-- ЭКРАН 1: ГЛАВНАЯ (ДОБЫЧА) -->
   <div id="screen-mine" class="screen active">
-    <div class="hero-slot">
-      <div class="gold-frame">
-        <div class="gold-frame-inner">
-          <img id="hero-img" src="assets/characters/char1.png" alt="Выбранный NFT" />
-          <div id="hero-badge" class="hero-badge">Обычный • Персонаж #1</div>
-        </div>
+    <div class="hero-stage r-common" id="hero-stage">
+      <div class="hero-aura"></div>
+      <div class="hero-figure-wrap">
+        <img id="hero-img" src="assets/characters/char1.png" alt="Выбранный NFT" />
       </div>
+      <div class="pedestal" aria-hidden="true">
+        <div class="pedestal-body"></div>
+        <div class="pedestal-ring"></div>
+      </div>
+      <div id="hero-badge" class="hero-badge">Обычный • Персонаж #1</div>
     </div>
   </div>
 
@@ -536,8 +606,10 @@
 
     function applySelectedHero() {
       const char = CHARACTERS.find(c => c.id === selectedId) || CHARACTERS[0];
-      document.getElementById('hero-img').src = `assets/characters/${char.id}.png`;
       const r = RARITIES[char.rarity];
+      const stage = document.getElementById('hero-stage');
+      stage.className = `hero-stage ${r.className}`;
+      document.getElementById('hero-img').src = `assets/characters/${char.id}.png`;
       const badge = document.getElementById('hero-badge');
       badge.textContent = `${r.badge} • ${char.name}`;
       localStorage.setItem('selectedNftId', char.id);
@@ -612,8 +684,8 @@
       });
     });
 
-    // Тап по карточке персонажа на главном экране — добыча
-    document.querySelector('.gold-frame').addEventListener('click', () => {
+    // Тап по персонажу / стойке на главном экране — добыча
+    document.getElementById('hero-stage').addEventListener('click', () => {
       const char = CHARACTERS.find(c => c.id === selectedId) || CHARACTERS[0];
       balance += char.rate;
       localStorage.setItem('nftBalance', balance.toString());
