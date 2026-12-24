@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>NFT Miner</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="https://unpkg.com/@tonconnect/sdk@latest/dist/tonconnect-sdk.min.js"></script>
   <style>
     * {
       box-sizing: border-box;
@@ -23,7 +24,6 @@
       width: 100vw;
     }
 
-    /* Фоновое изображение */
     #bg-image {
       position: fixed;
       inset: 0;
@@ -39,7 +39,6 @@
       z-index: -1;
     }
 
-    /* Частицы воды, падающие с веток (только на главном экране) */
     #water-canvas {
       position: fixed;
       inset: 0;
@@ -54,7 +53,6 @@
       visibility: hidden;
     }
 
-    /* Верхняя панель */
     .top-bar {
       position: fixed;
       top: 14px;
@@ -78,6 +76,7 @@
       border-radius: 999px;
       padding: 5px 14px 5px 6px;
       box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+      min-width: 0;
     }
 
     .profile-avatar {
@@ -93,25 +92,54 @@
       font-weight: 700;
       font-size: 14px;
       color: #ffd56b;
+      flex-shrink: 0;
     }
 
     .profile-info {
       display: flex;
       flex-direction: column;
       line-height: 1.15;
+      min-width: 0;
     }
 
     .profile-name {
       font-size: 13px;
       font-weight: 700;
       color: #fff;
-      max-width: 160px;
+      max-width: 120px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    /* Тост */
+    .wallet-btn {
+      flex-shrink: 0;
+      padding: 9px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 215, 120, 0.55);
+      background: rgba(15, 15, 22, 0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #ffd76a;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+      white-space: nowrap;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .wallet-btn.connected {
+      background: linear-gradient(135deg, rgba(255, 226, 138, 0.25), rgba(56, 189, 248, 0.22));
+      color: #e0f2fe;
+      border-color: rgba(56, 189, 248, 0.75);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.35);
+    }
+
+    .wallet-btn:active {
+      transform: scale(0.96);
+    }
+
     .toast {
       position: fixed;
       top: 66px;
@@ -137,7 +165,6 @@
       transform: translate3d(-50%, 0, 0);
     }
 
-    /* Экраны */
     .screen {
       position: fixed;
       inset: 0;
@@ -151,7 +178,6 @@
       display: flex;
     }
 
-    /* ГЛАВНЫЙ ЭКРАН */
     #screen-mine {
       align-items: center;
       justify-content: flex-end;
@@ -278,7 +304,6 @@
       max-width: 100%;
     }
 
-    /* ВКЛАДКА NFT: папки без общего списка */
     #screen-nft {
       padding-left: 12px;
       padding-right: 12px;
@@ -357,7 +382,6 @@
       line-height: 1.5;
     }
 
-    /* Компактная сетка 3 карточки в ряд */
     .nft-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -492,14 +516,12 @@
       border: 1px solid rgba(56, 189, 248, 0.42);
     }
 
-    /* Неоновые цвета редкостей */
     .r-common { --rarity-color: #cbd5e1; --rarity-neon-alt: #38bdf8; --rarity-glow: rgba(203, 213, 225, 0.42); --rarity-glow-alt: rgba(56, 189, 248, 0.36); color: #e2e8f0; }
     .r-rare { --rarity-color: #38bdf8; --rarity-neon-alt: #22d3ee; --rarity-glow: rgba(56, 189, 248, 0.48); --rarity-glow-alt: rgba(34, 211, 238, 0.44); color: #7dd3fc; }
     .r-epic { --rarity-color: #c084fc; --rarity-neon-alt: #e879f9; --rarity-glow: rgba(192, 132, 252, 0.52); --rarity-glow-alt: rgba(232, 121, 249, 0.46); color: #e9d5ff; }
     .r-legendary { --rarity-color: #fbbf24; --rarity-neon-alt: #fb923c; --rarity-glow: rgba(251, 191, 36, 0.54); --rarity-glow-alt: rgba(251, 146, 60, 0.46); color: #fde68a; }
     .r-mythic { --rarity-color: #f43f5e; --rarity-neon-alt: #a855f7; --rarity-glow: rgba(244, 63, 94, 0.56); --rarity-glow-alt: rgba(168, 85, 247, 0.48); color: #fda4af; }
 
-    /* ВКЛАДКА МАГАЗИН — только папка каталога NFT */
     #screen-shop {
       padding: 76px 12px 96px;
       overflow-y: auto;
@@ -576,7 +598,6 @@
       background: linear-gradient(135deg, #ffe28a, #d4af37);
     }
 
-    /* Нижняя навигация — только крупные значки без подписей */
     .bottom-nav {
       position: fixed;
       bottom: 12px;
@@ -626,14 +647,10 @@
 </head>
 <body>
 
-  <!-- Фоновое изображение -->
   <div id="bg-image" aria-hidden="true"></div>
   <div class="bg-overlay"></div>
-
-  <!-- Мелкие частицы воды, падающие с веток -->
   <canvas id="water-canvas" aria-hidden="true"></canvas>
 
-  <!-- Верхняя панель -->
   <div class="top-bar">
     <div class="profile-chip">
       <div id="avatar-box" class="profile-avatar">U</div>
@@ -641,12 +658,11 @@
         <span id="player-name" class="profile-name">Игрок</span>
       </div>
     </div>
+    <button id="wallet-btn" class="wallet-btn" type="button">Кошелёк</button>
   </div>
 
-  <!-- Тост -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <!-- ЭКРАН 1: ГЛАВНАЯ -->
   <div id="screen-mine" class="screen active">
     <div class="hero-stage r-common" id="hero-stage">
       <div class="hero-aura"></div>
@@ -658,7 +674,6 @@
     </div>
   </div>
 
-  <!-- ЭКРАН 2: ТОЛЬКО ПАПКИ NFT -->
   <div id="screen-nft" class="screen">
     <div class="folder-menu">
       <button class="folder-card-btn" data-folder="owned" id="folder-btn-owned">
@@ -683,7 +698,6 @@
     </div>
   </div>
 
-  <!-- ЭКРАН 3: МАГАЗИН — только папка каталога NFT -->
   <div id="screen-shop" class="screen">
     <div class="shop-grid">
       <div class="shop-card">
@@ -709,7 +723,6 @@
     </div>
   </div>
 
-  <!-- Нижняя навигация -->
   <nav class="bottom-nav">
     <button class="nav-btn active" data-target="screen-mine" aria-label="Добыча">
       <img src="assets/icons/mine.png" alt="" />
@@ -739,6 +752,74 @@
         }
       }
     }
+
+    const MANIFEST_URL = 'https://malabrat327-cmd.github.io/nft-miner-tma/tonconnect-manifest.json';
+    const walletBtn = document.getElementById('wallet-btn');
+    let connector = null;
+
+    function formatShortAddress(rawAddress) {
+      if (!rawAddress) return 'Кошелёк';
+      if (rawAddress.length <= 10) return rawAddress;
+      return `${rawAddress.slice(0, 5)}…${rawAddress.slice(-4)}`;
+    }
+
+    function updateWalletUI(wallet) {
+      const address = wallet && wallet.account && wallet.account.address;
+      if (address) {
+        walletBtn.textContent = formatShortAddress(address);
+        walletBtn.classList.add('connected');
+      } else {
+        walletBtn.textContent = 'Кошелёк';
+        walletBtn.classList.remove('connected');
+      }
+    }
+
+    function initTonConnect() {
+      const Sdk = window.TonConnectSDK;
+      if (!Sdk || !Sdk.TonConnect) return;
+
+      connector = new Sdk.TonConnect({ manifestUrl: MANIFEST_URL });
+      connector.restoreConnection().catch(() => {});
+      updateWalletUI(connector.wallet);
+
+      connector.onStatusChange((wallet) => {
+        updateWalletUI(wallet);
+        if (wallet && wallet.account) {
+          showToast(`Подключён: ${formatShortAddress(wallet.account.address)}`);
+        } else {
+          showToast('Кошелёк отключён');
+        }
+      });
+    }
+
+    walletBtn.addEventListener('click', async () => {
+      if (!connector) {
+        initTonConnect();
+      }
+      if (!connector) {
+        showToast('TonConnect загружается…');
+        return;
+      }
+      if (connector.wallet) {
+        await connector.disconnect();
+        return;
+      }
+      try {
+        const walletsList = await connector.getWallets();
+        const tonkeeper = walletsList.find(w => w.appName === 'tonkeeper') || walletsList[0];
+        const connectionSource = tonkeeper && tonkeeper.universalLink && tonkeeper.bridgeUrl
+          ? { universalLink: tonkeeper.universalLink, bridgeUrl: tonkeeper.bridgeUrl }
+          : tonkeeper;
+
+        const connectUrl = connector.connect(connectionSource);
+        if (connectUrl) {
+          if (tg && tg.openLink) tg.openLink(connectUrl);
+          else window.open(connectUrl, '_blank', 'noopener,noreferrer');
+        }
+      } catch (_) {
+        showToast('Не удалось открыть кошелёк');
+      }
+    });
 
     const RARITIES = {
       common:    { badge: 'Обычный',     className: 'r-common',    shards: 3,  shardCost: 40 },
@@ -1166,6 +1247,7 @@
       if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
     });
 
+    initTonConnect();
     initWaterDrops();
     syncWaterVisibility();
     applySelectedHero();
