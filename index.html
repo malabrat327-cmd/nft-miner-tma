@@ -429,7 +429,7 @@
           <img id="hero-img" src="assets/characters/char1.png" alt="Выбранный NFT" />
         </div>
       </div>
-      <div id="hero-badge" class="hero-badge">Обычный • char1</div>
+      <div id="hero-badge" class="hero-badge">Обычный • Персонаж #1</div>
     </div>
 
     <button class="mine-btn" id="mine-btn">⛏️ ДОБЫВАТЬ</button>
@@ -438,7 +438,7 @@
   <!-- ЭКРАН 2: NFT ПЕРСОНАЖИ -->
   <div id="screen-nft" class="screen">
     <div class="nft-filters" id="nft-filters">
-      <button class="filter-btn active" data-filter="all">Все</button>
+      <button class="filter-btn active" data-filter="all">Все (29)</button>
       <button class="filter-btn" data-filter="common">Обычные</button>
       <button class="filter-btn" data-filter="rare">Редкие</button>
       <button class="filter-btn" data-filter="epic">Эпические</button>
@@ -493,40 +493,50 @@
       }
     }
 
-    // 2. Список редкостей и персонажей (char1.png - char19.png)
+    // 2. Редкости и все 29 персонажей (char1.png - char29.png)
     const RARITIES = {
-      common:    { title: 'Обычные',     className: 'r-common' },
-      rare:      { title: 'Редкие',      className: 'r-rare' },
-      epic:      { title: 'Эпические',   className: 'r-epic' },
-      legendary: { title: 'Легендарные', className: 'r-legendary' },
-      mythic:    { title: 'Мифические',  className: 'r-mythic' }
+      common:    { title: 'Обычные',     badge: 'Обычный',    className: 'r-common' },
+      rare:      { title: 'Редкие',      badge: 'Редкий',     className: 'r-rare' },
+      epic:      { title: 'Эпические',   badge: 'Эпический',  className: 'r-epic' },
+      legendary: { title: 'Легендарные', badge: 'Легендарный',className: 'r-legendary' },
+      mythic:    { title: 'Мифические',  badge: 'Мифический', className: 'r-mythic' }
     };
 
     const CHARACTERS = [
-      // Обычные
+      // Обычные (6)
       { id: 'char1',  name: 'Персонаж #1',  rarity: 'common',    rate: 1 },
       { id: 'char2',  name: 'Персонаж #2',  rarity: 'common',    rate: 1 },
       { id: 'char3',  name: 'Персонаж #3',  rarity: 'common',    rate: 1.2 },
       { id: 'char4',  name: 'Персонаж #4',  rarity: 'common',    rate: 1.2 },
-      // Редкие
-      { id: 'char5',  name: 'Персонаж #5',  rarity: 'rare',      rate: 2.5 },
-      { id: 'char6',  name: 'Персонаж #6',  rarity: 'rare',      rate: 2.5 },
-      { id: 'char7',  name: 'Персонаж #7',  rarity: 'rare',      rate: 3 },
-      { id: 'char8',  name: 'Персонаж #8',  rarity: 'rare',      rate: 3 },
-      // Эпические
-      { id: 'char9',  name: 'Персонаж #9',  rarity: 'epic',      rate: 5 },
-      { id: 'char10', name: 'Персонаж #10', rarity: 'epic',      rate: 5.5 },
-      { id: 'char11', name: 'Персонаж #11', rarity: 'epic',      rate: 6 },
-      { id: 'char12', name: 'Персонаж #12', rarity: 'epic',      rate: 6.5 },
-      // Легендарные
-      { id: 'char13', name: 'Персонаж #13', rarity: 'legendary', rate: 10 },
-      { id: 'char14', name: 'Персонаж #14', rarity: 'legendary', rate: 11 },
-      { id: 'char15', name: 'Персонаж #15', rarity: 'legendary', rate: 12 },
-      { id: 'char16', name: 'Персонаж #16', rarity: 'legendary', rate: 14 },
-      // Мифические
-      { id: 'char17', name: 'Персонаж #17', rarity: 'mythic',    rate: 20 },
-      { id: 'char18', name: 'Персонаж #18', rarity: 'mythic',    rate: 25 },
-      { id: 'char19', name: 'Персонаж #19', rarity: 'mythic',    rate: 30 }
+      { id: 'char5',  name: 'Персонаж #5',  rarity: 'common',    rate: 1.5 },
+      { id: 'char6',  name: 'Персонаж #6',  rarity: 'common',    rate: 1.5 },
+      // Редкие (6)
+      { id: 'char7',  name: 'Персонаж #7',  rarity: 'rare',      rate: 2.5 },
+      { id: 'char8',  name: 'Персонаж #8',  rarity: 'rare',      rate: 2.5 },
+      { id: 'char9',  name: 'Персонаж #9',  rarity: 'rare',      rate: 3 },
+      { id: 'char10', name: 'Персонаж #10', rarity: 'rare',      rate: 3 },
+      { id: 'char11', name: 'Персонаж #11', rarity: 'rare',      rate: 3.5 },
+      { id: 'char12', name: 'Персонаж #12', rarity: 'rare',      rate: 3.5 },
+      // Эпические (6)
+      { id: 'char13', name: 'Персонаж #13', rarity: 'epic',      rate: 5 },
+      { id: 'char14', name: 'Персонаж #14', rarity: 'epic',      rate: 5.5 },
+      { id: 'char15', name: 'Персонаж #15', rarity: 'epic',      rate: 6 },
+      { id: 'char16', name: 'Персонаж #16', rarity: 'epic',      rate: 6.5 },
+      { id: 'char17', name: 'Персонаж #17', rarity: 'epic',      rate: 7 },
+      { id: 'char18', name: 'Персонаж #18', rarity: 'epic',      rate: 7.5 },
+      // Легендарные (6)
+      { id: 'char19', name: 'Персонаж #19', rarity: 'legendary', rate: 10 },
+      { id: 'char20', name: 'Персонаж #20', rarity: 'legendary', rate: 11 },
+      { id: 'char21', name: 'Персонаж #21', rarity: 'legendary', rate: 12 },
+      { id: 'char22', name: 'Персонаж #22', rarity: 'legendary', rate: 13 },
+      { id: 'char23', name: 'Персонаж #23', rarity: 'legendary', rate: 14 },
+      { id: 'char24', name: 'Персонаж #24', rarity: 'legendary', rate: 15 },
+      // Мифические (5)
+      { id: 'char25', name: 'Персонаж #25', rarity: 'mythic',    rate: 20 },
+      { id: 'char26', name: 'Персонаж #26', rarity: 'mythic',    rate: 22 },
+      { id: 'char27', name: 'Персонаж #27', rarity: 'mythic',    rate: 25 },
+      { id: 'char28', name: 'Персонаж #28', rarity: 'mythic',    rate: 28 },
+      { id: 'char29', name: 'Персонаж #29', rarity: 'mythic',    rate: 30 }
     ];
 
     let selectedId = localStorage.getItem('selectedNftId') || 'char1';
@@ -542,12 +552,7 @@
       document.getElementById('hero-img').src = `assets/characters/${char.id}.png`;
       const r = RARITIES[char.rarity];
       const badge = document.getElementById('hero-badge');
-      badge.textContent = `${r.title.slice(0, -2)}ий • ${char.name}`;
-      if (char.rarity === 'common') badge.textContent = `Обычный • ${char.name}`;
-      if (char.rarity === 'rare') badge.textContent = `Редкий • ${char.name}`;
-      if (char.rarity === 'epic') badge.textContent = `Эпический • ${char.name}`;
-      if (char.rarity === 'legendary') badge.textContent = `Легендарный • ${char.name}`;
-      if (char.rarity === 'mythic') badge.textContent = `Мифический • ${char.name}`;
+      badge.textContent = `${r.badge} • ${char.name}`;
       localStorage.setItem('selectedNftId', char.id);
     }
 
