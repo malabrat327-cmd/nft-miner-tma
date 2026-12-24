@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>NFT Miner</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <script src="https://unpkg.com/@tonconnect/sdk@latest/dist/tonconnect-sdk.min.js"></script>
+  <script src="https://unpkg.com/@tonconnect/ui@latest/dist/tonconnect-ui.min.js"></script>
   <style>
     * {
       box-sizing: border-box;
@@ -177,131 +177,11 @@
       filter: drop-shadow(0 0 8px rgba(255, 210, 77, 0.9));
     }
 
-    .wallet-btn {
+    .ton-connect-slot {
       flex-shrink: 0;
-      padding: 9px 13px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 215, 120, 0.55);
-      background: rgba(15, 15, 22, 0.72);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      color: #ffd76a;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
-      white-space: nowrap;
-      transition: transform 0.15s ease, box-shadow 0.2s ease;
-    }
-
-    .wallet-btn.connected {
-      background: linear-gradient(135deg, rgba(255, 226, 138, 0.25), rgba(56, 189, 248, 0.22));
-      color: #e0f2fe;
-      border-color: rgba(56, 189, 248, 0.75);
-      box-shadow: 0 0 14px rgba(56, 189, 248, 0.35);
-    }
-
-    .wallet-btn:active {
-      transform: scale(0.96);
-    }
-
-    .wallet-modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(5, 7, 12, 0.72);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      padding: 16px;
-      z-index: 60;
-    }
-    .wallet-modal-backdrop.open {
-      display: flex;
-    }
-
-    .wallet-modal {
-      width: 100%;
-      max-width: 440px;
-      background: rgba(16, 19, 29, 0.96);
-      border: 1px solid rgba(255, 215, 110, 0.45);
-      border-radius: 22px;
-      padding: 18px 16px 16px;
-      box-shadow: 0 16px 42px rgba(0, 0, 0, 0.7);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .wallet-modal-title {
-      font-size: 15px;
-      font-weight: 800;
-      color: #ffd76a;
-      text-align: center;
-    }
-
-    .wallet-modal-sub {
-      font-size: 12px;
-      color: #cbd5e1;
-      text-align: center;
-      margin-bottom: 4px;
-    }
-
-    .wallet-option-btn {
-      width: 100%;
-      padding: 13px 14px;
-      border-radius: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(255, 255, 255, 0.06);
-      color: #fff;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      transition: transform 0.14s ease, border-color 0.2s ease, background 0.2s ease;
-    }
-    .wallet-option-btn:active {
-      transform: scale(0.98);
-    }
-    .wallet-option-btn.tg-wallet {
-      border-color: rgba(56, 189, 248, 0.55);
-      background: rgba(56, 189, 248, 0.12);
-    }
-    .wallet-option-btn.tonkeeper {
-      border-color: rgba(255, 215, 110, 0.5);
-      background: rgba(255, 215, 110, 0.1);
-    }
-    .wallet-option-tag {
-      font-size: 10px;
-      color: #bae6fd;
-      font-weight: 700;
-    }
-
-    .wallet-disconnect-btn {
-      width: 100%;
-      padding: 11px;
-      border-radius: 12px;
-      border: 1px solid rgba(244, 63, 94, 0.45);
-      background: rgba(244, 63, 94, 0.14);
-      color: #fda4af;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .wallet-cancel-btn {
-      width: 100%;
-      padding: 10px;
-      border-radius: 12px;
-      border: none;
-      background: transparent;
-      color: #94a3b8;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
+      --tc-bg-color: rgba(15, 15, 22, 0.78);
+      --tc-button-color: #ffd76a;
+      --tc-border-radius: 999px;
     }
 
     .toast {
@@ -889,30 +769,7 @@
       </button>
     </div>
 
-    <button id="wallet-btn" class="wallet-btn" type="button">Кошелёк</button>
-  </div>
-
-  <div id="wallet-modal-backdrop" class="wallet-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="wallet-modal-title">
-    <div class="wallet-modal">
-      <div id="wallet-modal-title" class="wallet-modal-title">Выберите кошелёк</div>
-      <div id="wallet-modal-sub" class="wallet-modal-sub">Подключите кошелёк Telegram или Tonkeeper</div>
-
-      <button id="choose-tg-wallet-btn" class="wallet-option-btn tg-wallet" type="button">
-        <span>Telegram Wallet</span>
-        <span class="wallet-option-tag">TON Space / TG</span>
-      </button>
-
-      <button id="choose-tonkeeper-btn" class="wallet-option-btn tonkeeper" type="button">
-        <span>Tonkeeper</span>
-        <span class="wallet-option-tag">TON</span>
-      </button>
-
-      <button id="disconnect-wallet-btn" class="wallet-disconnect-btn" type="button" style="display:none;">
-        Отключить кошелёк
-      </button>
-
-      <button id="cancel-wallet-modal-btn" class="wallet-cancel-btn" type="button">Отмена</button>
-    </div>
+    <div id="ton-connect-btn" class="ton-connect-slot"></div>
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -1114,6 +971,12 @@
       toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
     }
 
+    function formatShortAddress(rawAddress) {
+      if (!rawAddress) return 'Кошелёк';
+      if (rawAddress.length <= 10) return rawAddress;
+      return `${rawAddress.slice(0, 5)}…${rawAddress.slice(-4)}`;
+    }
+
     function computeRating() {
       const ownedRate = CHARACTERS
         .filter(c => ownedIds.includes(c.id))
@@ -1225,128 +1088,33 @@
     }
 
     const MANIFEST_URL = 'https://malabrat327-cmd.github.io/nft-miner-tma/tonconnect-manifest.json';
-    const walletBtn = document.getElementById('wallet-btn');
-    const walletModalBackdrop = document.getElementById('wallet-modal-backdrop');
-    const disconnectWalletBtn = document.getElementById('disconnect-wallet-btn');
-    let connector = null;
+    let tonConnectUI = null;
 
-    function formatShortAddress(rawAddress) {
-      if (!rawAddress) return 'Кошелёк';
-      if (rawAddress.length <= 10) return rawAddress;
-      return `${rawAddress.slice(0, 5)}…${rawAddress.slice(-4)}`;
-    }
-
-    function updateWalletUI(address) {
-      if (address) {
-        walletBtn.textContent = formatShortAddress(address);
-        walletBtn.classList.add('connected');
-        disconnectWalletBtn.style.display = 'block';
-      } else {
-        walletBtn.textContent = 'Кошелёк';
-        walletBtn.classList.remove('connected');
-        disconnectWalletBtn.style.display = 'none';
+    function initTonConnectUI() {
+      const TCUI = window.TON_CONNECT_UI && window.TON_CONNECT_UI.TonConnectUI;
+      if (!TCUI) {
+        showToast('TonConnect UI не загрузился');
+        return;
       }
-    }
 
-    function openWalletModal() {
-      updateWalletUI(connector?.wallet?.account?.address || connectedWalletAddress);
-      walletModalBackdrop.classList.add('open');
-    }
+      tonConnectUI = new TCUI({
+        manifestUrl: MANIFEST_URL,
+        buttonRootId: 'ton-connect-btn',
+        uiPreferences: {
+          theme: 'DARK'
+        },
+        actionsConfiguration: {
+          twaReturnUrl: 'https://t.me/cryptosecret_bot'
+        }
+      });
 
-    function closeWalletModal() {
-      walletModalBackdrop.classList.remove('open');
-    }
-
-    function initTonConnect() {
-      const Sdk = window.TonConnectSDK;
-      if (!Sdk || !Sdk.TonConnect) return;
-
-      connector = new Sdk.TonConnect({ manifestUrl: MANIFEST_URL });
-      connector.restoreConnection().catch(() => {});
-      const currentAddr = connector.wallet?.account?.address || connectedWalletAddress;
-      updateWalletUI(currentAddr);
-
-      connector.onStatusChange((wallet) => {
+      tonConnectUI.onStatusChange((wallet) => {
         const addr = wallet?.account?.address || null;
         connectedWalletAddress = addr;
-        updateWalletUI(addr);
         saveState();
         showToast(addr ? `Подключён: ${formatShortAddress(addr)}` : 'Кошелёк отключён');
       });
     }
-
-    async function connectSpecificWallet(kind) {
-      if (!connector) initTonConnect();
-      if (!connector) {
-        showToast('TonConnect загружается…');
-        return;
-      }
-
-      try {
-        const walletsList = await connector.getWallets();
-        let chosen = null;
-
-        if (kind === 'telegram') {
-          chosen = walletsList.find(w =>
-            ['wallet', 'telegram-wallet', 'telegram'].includes((w.appName || '').toLowerCase()) ||
-            (w.name || '').toLowerCase().includes('telegram')
-          );
-        } else {
-          chosen = walletsList.find(w => (w.appName || '').toLowerCase() === 'tonkeeper');
-        }
-
-        if (!chosen) {
-          showToast(kind === 'telegram' ? 'Telegram Wallet не найден в списке' : 'Tonkeeper не найден в списке');
-          return;
-        }
-
-        const connectionSource = chosen.universalLink && chosen.bridgeUrl
-          ? { universalLink: chosen.universalLink, bridgeUrl: chosen.bridgeUrl }
-          : chosen;
-
-        const connectUrl = connector.connect(connectionSource);
-        closeWalletModal();
-
-        if (connectUrl) {
-          if (kind === 'telegram' && tg && tg.openTelegramLink && connectUrl.includes('t.me/')) {
-            tg.openTelegramLink(connectUrl);
-          } else if (tg && tg.openLink) {
-            tg.openLink(connectUrl);
-          } else {
-            window.open(connectUrl, '_blank', 'noopener,noreferrer');
-          }
-        }
-      } catch (_) {
-        showToast('Не удалось открыть кошелёк');
-      }
-    }
-
-    walletBtn.addEventListener('click', openWalletModal);
-    document.getElementById('cancel-wallet-modal-btn').addEventListener('click', closeWalletModal);
-    walletModalBackdrop.addEventListener('click', (e) => {
-      if (e.target === walletModalBackdrop) closeWalletModal();
-    });
-
-    document.getElementById('choose-tg-wallet-btn').addEventListener('click', () => {
-      connectSpecificWallet('telegram');
-    });
-
-    document.getElementById('choose-tonkeeper-btn').addEventListener('click', () => {
-      connectSpecificWallet('tonkeeper');
-    });
-
-    disconnectWalletBtn.addEventListener('click', async () => {
-      try {
-        if (connector && connector.wallet) {
-          await connector.disconnect();
-        }
-      } catch (_) {}
-      connectedWalletAddress = null;
-      updateWalletUI(null);
-      saveState();
-      closeWalletModal();
-      showToast('Кошелёк отключён');
-    });
 
     function getNeededShards(char) {
       return RARITIES[char.rarity].shards;
@@ -1680,7 +1448,7 @@
       if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
     });
 
-    initTonConnect();
+    initTonConnectUI();
     initWaterDrops();
     syncWaterVisibility();
     applySelectedHero();
