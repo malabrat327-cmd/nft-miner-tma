@@ -522,7 +522,8 @@
     .r-legendary { --rarity-color: #fbbf24; --rarity-neon-alt: #fb923c; --rarity-glow: rgba(251, 191, 36, 0.54); --rarity-glow-alt: rgba(251, 146, 60, 0.46); color: #fde68a; }
     .r-mythic { --rarity-color: #f43f5e; --rarity-neon-alt: #a855f7; --rarity-glow: rgba(244, 63, 94, 0.56); --rarity-glow-alt: rgba(168, 85, 247, 0.48); color: #fda4af; }
 
-    #screen-shop {
+    #screen-shop,
+    #screen-top {
       padding: 76px 12px 96px;
       overflow-y: auto;
     }
@@ -598,6 +599,54 @@
       background: linear-gradient(135deg, #ffe28a, #d4af37);
     }
 
+    .lb-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 520px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .lb-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: 14px;
+      background: rgba(15, 15, 22, 0.8);
+      border: 1px solid rgba(255, 215, 110, 0.28);
+      font-size: 12px;
+    }
+    .lb-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+    .lb-rank {
+      width: 24px;
+      font-weight: 800;
+      color: #ffd76a;
+      flex-shrink: 0;
+    }
+    .lb-user {
+      font-weight: 700;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .lb-wallet {
+      font-size: 10px;
+      color: #93c5fd;
+    }
+    .lb-score {
+      font-weight: 800;
+      color: #fde68a;
+      white-space: nowrap;
+    }
+
     .bottom-nav {
       position: fixed;
       bottom: 12px;
@@ -622,22 +671,25 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      width: 66px;
+      width: 62px;
       height: 58px;
       border-radius: 16px;
+      color: #ffd76a;
+      font-size: 12px;
+      font-weight: 800;
       transition: all 0.2s;
     }
 
     .nav-btn img {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       object-fit: contain;
       filter: drop-shadow(0 2px 6px rgba(0,0,0,0.65));
       transition: transform 0.2s, filter 0.2s;
     }
 
     .nav-btn.active {
-      background: transparent;
+      background: rgba(255, 215, 106, 0.14);
     }
     .nav-btn.active img {
       transform: scale(1.14);
@@ -723,6 +775,12 @@
     </div>
   </div>
 
+  <div id="screen-top" class="screen">
+    <div class="lb-list" id="leaderboard-list">
+      <div class="nft-hint-box">Загрузка рейтинга…</div>
+    </div>
+  </div>
+
   <nav class="bottom-nav">
     <button class="nav-btn active" data-target="screen-mine" aria-label="Добыча">
       <img src="assets/icons/mine.png" alt="" />
@@ -733,17 +791,56 @@
     <button class="nav-btn" data-target="screen-shop" aria-label="Магазин">
       <img src="assets/icons/shop.png" alt="" />
     </button>
+    <button class="nav-btn" data-target="screen-top" aria-label="Рейтинг">
+      ТОП
+    </button>
   </nav>
 
-  <script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
+    import {
+      getDatabase,
+      ref,
+      set,
+      get,
+      update,
+      onValue,
+      query,
+      orderByChild,
+      limitToLast,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyB-3VCuES9y_JEBlwr94zB4xbOjCALxlUU",
+      authDomain: "nft-miner-tma-461dc.firebaseapp.com",
+      databaseURL: "https://nft-miner-tma-461dc-default-rtdb.firebaseio.com",
+      projectId: "nft-miner-tma-461dc",
+      storageBucket: "nft-miner-tma-461dc.firebasestorage.app",
+      messagingSenderId: "499594335157",
+      appId: "1:499594335157:web:3ce76fb5588a58f6e5fffc",
+      measurementId: "G-8W6DJZJ4YV"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    try { getAnalytics(app); } catch (_) {}
+    const db = getDatabase(app);
+
     const tg = window.Telegram && window.Telegram.WebApp;
+    let tgUserId = 'guest';
+    let displayName = 'Игрок';
+
     if (tg) {
       tg.ready();
       tg.expand();
       const user = tg.initDataUnsafe && tg.initDataUnsafe.user;
       if (user) {
-        const displayName = user.username ? `@${user.username}` : [user.first_name, user.last_name].filter(Boolean).join(' ');
-        document.getElementById('player-name').textContent = displayName || 'Игрок';
+        tgUserId = String(user.id);
+        displayName = user.username
+          ? `@${user.username}`
+          : [user.first_name, user.last_name].filter(Boolean).join(' ') || 'Игрок';
+        document.getElementById('player-name').textContent = displayName;
         const avatarBox = document.getElementById('avatar-box');
         if (user.photo_url) {
           avatarBox.outerHTML = `<img id="avatar-box" class="profile-avatar" src="${user.photo_url}" alt="Avatar" />`;
@@ -752,74 +849,6 @@
         }
       }
     }
-
-    const MANIFEST_URL = 'https://malabrat327-cmd.github.io/nft-miner-tma/tonconnect-manifest.json';
-    const walletBtn = document.getElementById('wallet-btn');
-    let connector = null;
-
-    function formatShortAddress(rawAddress) {
-      if (!rawAddress) return 'Кошелёк';
-      if (rawAddress.length <= 10) return rawAddress;
-      return `${rawAddress.slice(0, 5)}…${rawAddress.slice(-4)}`;
-    }
-
-    function updateWalletUI(wallet) {
-      const address = wallet && wallet.account && wallet.account.address;
-      if (address) {
-        walletBtn.textContent = formatShortAddress(address);
-        walletBtn.classList.add('connected');
-      } else {
-        walletBtn.textContent = 'Кошелёк';
-        walletBtn.classList.remove('connected');
-      }
-    }
-
-    function initTonConnect() {
-      const Sdk = window.TonConnectSDK;
-      if (!Sdk || !Sdk.TonConnect) return;
-
-      connector = new Sdk.TonConnect({ manifestUrl: MANIFEST_URL });
-      connector.restoreConnection().catch(() => {});
-      updateWalletUI(connector.wallet);
-
-      connector.onStatusChange((wallet) => {
-        updateWalletUI(wallet);
-        if (wallet && wallet.account) {
-          showToast(`Подключён: ${formatShortAddress(wallet.account.address)}`);
-        } else {
-          showToast('Кошелёк отключён');
-        }
-      });
-    }
-
-    walletBtn.addEventListener('click', async () => {
-      if (!connector) {
-        initTonConnect();
-      }
-      if (!connector) {
-        showToast('TonConnect загружается…');
-        return;
-      }
-      if (connector.wallet) {
-        await connector.disconnect();
-        return;
-      }
-      try {
-        const walletsList = await connector.getWallets();
-        const tonkeeper = walletsList.find(w => w.appName === 'tonkeeper') || walletsList[0];
-        const connectionSource = tonkeeper && tonkeeper.universalLink && tonkeeper.bridgeUrl
-          ? { universalLink: tonkeeper.universalLink, bridgeUrl: tonkeeper.bridgeUrl }
-          : tonkeeper;
-
-        const connectUrl = connector.connect(connectionSource);
-        if (connectUrl) {
-          if (tg && tg.openLink) tg.openLink(connectUrl);
-          else window.open(connectUrl, '_blank', 'noopener,noreferrer');
-        }
-      } catch (_) {
-        showToast('Не удалось открыть кошелёк');
-      }
-    });
 
     const RARITIES = {
       common:    { badge: 'Обычный',     className: 'r-common',    shards: 3,  shardCost: 40 },
@@ -870,12 +899,14 @@
 
     let balance = parseFloat(localStorage.getItem('nftBalance') || '0');
     let dupBonusRate = parseFloat(localStorage.getItem('dupBonusRate') || '0');
+    let connectedWalletAddress = localStorage.getItem('tonWalletAddress') || null;
 
     let openFolder = null;
     let shopFilter = 'all';
     let isMineScreenActive = true;
     let clearWaterCanvas = null;
     let toastTimer = null;
+    let syncTimer = null;
 
     function showToast(text) {
       const el = document.getElementById('toast');
@@ -885,13 +916,180 @@
       toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
     }
 
+    function computeRating() {
+      const ownedRate = CHARACTERS
+        .filter(c => ownedIds.includes(c.id))
+        .reduce((sum, c) => sum + c.rate, 0);
+      return Number((ownedRate + dupBonusRate + balance * 0.05).toFixed(1));
+    }
+
     function saveState() {
       localStorage.setItem('ownedNftIds', JSON.stringify(ownedIds));
       localStorage.setItem('nftFragments', JSON.stringify(fragments));
       localStorage.setItem('selectedNftId', selectedId);
       localStorage.setItem('nftBalance', balance.toString());
       localStorage.setItem('dupBonusRate', dupBonusRate.toString());
+      if (connectedWalletAddress) localStorage.setItem('tonWalletAddress', connectedWalletAddress);
+      else localStorage.removeItem('tonWalletAddress');
+      scheduleFirebaseSync();
     }
+
+    function scheduleFirebaseSync() {
+      clearTimeout(syncTimer);
+      syncTimer = setTimeout(syncUserToFirebase, 350);
+    }
+
+    async function syncUserToFirebase() {
+      if (tgUserId === 'guest') return;
+      try {
+        await update(ref(db, `users/${tgUserId}`), {
+          username: displayName,
+          rating: computeRating(),
+          walletAddress: connectedWalletAddress,
+          ownedIds,
+          selectedId,
+          fragments,
+          balance,
+          dupBonusRate,
+          updatedAt: serverTimestamp()
+        });
+      } catch (_) {}
+    }
+
+    async function loadUserFromFirebase() {
+      if (tgUserId === 'guest') return;
+      try {
+        const snap = await get(ref(db, `users/${tgUserId}`));
+        if (!snap.exists()) {
+          await syncUserToFirebase();
+          return;
+        }
+        const data = snap.val();
+        if (Array.isArray(data.ownedIds) && data.ownedIds.length) {
+          ownedIds = data.ownedIds.includes('char1') ? data.ownedIds : ['char1', ...data.ownedIds];
+        }
+        if (data.fragments && typeof data.fragments === 'object') fragments = data.fragments;
+        if (typeof data.balance === 'number') balance = data.balance;
+        if (typeof data.dupBonusRate === 'number') dupBonusRate = data.dupBonusRate;
+        if (data.selectedId && ownedIds.includes(data.selectedId)) selectedId = data.selectedId;
+        if (data.walletAddress) connectedWalletAddress = data.walletAddress;
+
+        localStorage.setItem('ownedNftIds', JSON.stringify(ownedIds));
+        localStorage.setItem('nftFragments', JSON.stringify(fragments));
+        localStorage.setItem('selectedNftId', selectedId);
+        localStorage.setItem('nftBalance', balance.toString());
+        localStorage.setItem('dupBonusRate', dupBonusRate.toString());
+        if (connectedWalletAddress) localStorage.setItem('tonWalletAddress', connectedWalletAddress);
+
+        applySelectedHero();
+        renderFoldersUI();
+        renderShopCatalog();
+      } catch (_) {}
+    }
+
+    function initLeaderboard() {
+      const listEl = document.getElementById('leaderboard-list');
+      const topQuery = query(ref(db, 'users'), orderByChild('rating'), limitToLast(50));
+
+      onValue(topQuery, (snapshot) => {
+        const rows = [];
+        snapshot.forEach((child) => {
+          const val = child.val() || {};
+          rows.push({
+            id: child.key,
+            username: val.username || 'Игрок',
+            rating: Number(val.rating || 0),
+            walletAddress: val.walletAddress || null
+          });
+        });
+        rows.sort((a, b) => b.rating - a.rating);
+
+        if (!rows.length) {
+          listEl.innerHTML = '<div class="nft-hint-box">Рейтинг пока пуст.</div>';
+          return;
+        }
+
+        listEl.innerHTML = rows.map((item, idx) => `
+          <div class="lb-row">
+            <div class="lb-left">
+              <span class="lb-rank">#${idx + 1}</span>
+              <div style="min-width:0;">
+                <div class="lb-user">${item.username}</div>
+                <div class="lb-wallet">${item.walletAddress ? formatShortAddress(item.walletAddress) : 'Кошелёк не привязан'}</div>
+              </div>
+            </div>
+            <span class="lb-score">${item.rating.toFixed(1)}</span>
+          </div>
+        `).join('');
+      }, () => {
+        listEl.innerHTML = '<div class="nft-hint-box">Не удалось загрузить рейтинг. Проверьте правила Realtime Database.</div>';
+      });
+    }
+
+    const MANIFEST_URL = 'https://malabrat327-cmd.github.io/nft-miner-tma/tonconnect-manifest.json';
+    const walletBtn = document.getElementById('wallet-btn');
+    let connector = null;
+
+    function formatShortAddress(rawAddress) {
+      if (!rawAddress) return 'Кошелёк';
+      if (rawAddress.length <= 10) return rawAddress;
+      return `${rawAddress.slice(0, 5)}…${rawAddress.slice(-4)}`;
+    }
+
+    function updateWalletUI(address) {
+      if (address) {
+        walletBtn.textContent = formatShortAddress(address);
+        walletBtn.classList.add('connected');
+      } else {
+        walletBtn.textContent = 'Кошелёк';
+        walletBtn.classList.remove('connected');
+      }
+    }
+
+    function initTonConnect() {
+      const Sdk = window.TonConnectSDK;
+      if (!Sdk || !Sdk.TonConnect) return;
+
+      connector = new Sdk.TonConnect({ manifestUrl: MANIFEST_URL });
+      connector.restoreConnection().catch(() => {});
+      const currentAddr = connector.wallet?.account?.address || connectedWalletAddress;
+      updateWalletUI(currentAddr);
+
+      connector.onStatusChange((wallet) => {
+        const addr = wallet?.account?.address || null;
+        connectedWalletAddress = addr;
+        updateWalletUI(addr);
+        saveState();
+        showToast(addr ? `Подключён: ${formatShortAddress(addr)}` : 'Кошелёк отключён');
+      });
+    }
+
+    walletBtn.addEventListener('click', async () => {
+      if (!connector) initTonConnect();
+      if (!connector) {
+        showToast('TonConnect загружается…');
+        return;
+      }
+      if (connector.wallet) {
+        await connector.disconnect();
+        return;
+      }
+      try {
+        const walletsList = await connector.getWallets();
+        const tonkeeper = walletsList.find(w => w.appName === 'tonkeeper') || walletsList[0];
+        const connectionSource = tonkeeper && tonkeeper.universalLink && tonkeeper.bridgeUrl
+          ? { universalLink: tonkeeper.universalLink, bridgeUrl: tonkeeper.bridgeUrl }
+          : tonkeeper;
+
+        const connectUrl = connector.connect(connectionSource);
+        if (connectUrl) {
+          if (tg && tg.openLink) tg.openLink(connectUrl);
+          else window.open(connectUrl, '_blank', 'noopener,noreferrer');
+        }
+      } catch (_) {
+        showToast('Не удалось открыть кошелёк');
+      }
+    });
 
     function getNeededShards(char) {
       return RARITIES[char.rarity].shards;
@@ -984,9 +1182,7 @@
         };
       }
 
-      for (let i = 0; i < dropCount; i++) {
-        drops.push(spawnDrop(true));
-      }
+      for (let i = 0; i < dropCount; i++) drops.push(spawnDrop(true));
 
       let lastTime = performance.now();
 
@@ -1005,13 +1201,8 @@
           const d = drops[i];
           if (d.pauseTimer > 0) {
             d.pauseTimer -= dt;
-            ctx.beginPath();
-            ctx.arc(d.x, Math.max(12, d.y + 20), d.radius * 1.15, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(214, 245, 255, ${d.alpha * 0.7})`;
-            ctx.fill();
             continue;
           }
-
           d.vy += 420 * dt;
           d.x += d.vx * dt;
           d.y += d.vy * dt;
@@ -1029,21 +1220,10 @@
           ctx.moveTo(d.x, d.y - d.length);
           ctx.lineTo(d.x + d.vx * 0.015, d.y);
           ctx.stroke();
-
-          ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(1, d.alpha * 1.15)})`;
-          ctx.beginPath();
-          ctx.arc(d.x, d.y, d.radius * 0.85, 0, Math.PI * 2);
-          ctx.fill();
           ctx.restore();
 
           if (d.y >= d.groundY) {
-            splashes.push({
-              x: d.x,
-              y: d.groundY,
-              r: 1.5,
-              maxR: 8 + d.radius * 4.5,
-              alpha: d.alpha * 0.75
-            });
+            splashes.push({ x: d.x, y: d.groundY, r: 1.5, maxR: 8 + d.radius * 4.5, alpha: d.alpha * 0.75 });
             drops[i] = spawnDrop(false);
           }
         }
@@ -1077,8 +1257,7 @@
       const stage = document.getElementById('hero-stage');
       stage.className = `hero-stage ${r.className}`;
       document.getElementById('hero-img').src = `assets/characters/${char.id}.png`;
-      const badge = document.getElementById('hero-badge');
-      badge.textContent = `${r.badge} • ${char.name}`;
+      document.getElementById('hero-badge').textContent = `${r.badge} • ${char.name}`;
       localStorage.setItem('selectedNftId', char.id);
     }
 
@@ -1100,9 +1279,7 @@
         </div>
       ` : '';
 
-      const btnLabel = isOwned
-        ? (isSelected ? 'Активен' : 'Поставить')
-        : `${r.shardCost} NFT`;
+      const btnLabel = isOwned ? (isSelected ? 'Активен' : 'Поставить') : `${r.shardCost} NFT`;
 
       card.innerHTML = `
         <div class="nft-img-wrap">
@@ -1120,6 +1297,7 @@
         if (isOwned) {
           selectedId = char.id;
           applySelectedHero();
+          saveState();
           renderFoldersUI();
           renderShopCatalog();
           if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
@@ -1145,7 +1323,6 @@
 
       document.getElementById('folder-sub-owned').textContent = `Собрано: ${ownedChars.length}`;
       document.getElementById('folder-sub-assembly').textContent = `Фрагменты: ${assemblyChars.length}`;
-
       document.getElementById('folder-btn-owned').classList.toggle('active', openFolder === 'owned');
       document.getElementById('folder-btn-assembly').classList.toggle('active', openFolder === 'assembly');
 
@@ -1154,11 +1331,7 @@
 
       if (!openFolder) {
         toolbar.classList.remove('visible');
-        view.innerHTML = `
-          <div class="nft-hint-box">
-            Папки скрыты до выбора. Нажмите <b>Мои NFT</b> или <b>NFT на сборке</b>. Полный каталог перенесён в <b>Магазин</b>.
-          </div>
-        `;
+        view.innerHTML = `<div class="nft-hint-box">Папки скрыты до выбора. Нажмите <b>Мои NFT</b> или <b>NFT на сборке</b>. Полный каталог перенесён в <b>Магазин</b>.</div>`;
         return;
       }
 
@@ -1186,18 +1359,13 @@
       const grid = document.getElementById('shop-catalog-grid');
       if (!grid) return;
       grid.innerHTML = '';
-
-      const filtered = shopFilter === 'all'
-        ? CHARACTERS
-        : CHARACTERS.filter(c => c.rarity === shopFilter);
-
+      const filtered = shopFilter === 'all' ? CHARACTERS : CHARACTERS.filter(c => c.rarity === shopFilter);
       filtered.forEach(char => grid.appendChild(buildCharacterCard(char)));
     }
 
     document.querySelectorAll('.folder-card-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        const targetFolder = btn.dataset.folder;
-        openFolder = openFolder === targetFolder ? null : targetFolder;
+        openFolder = openFolder === btn.dataset.folder ? null : btn.dataset.folder;
         renderFoldersUI();
       });
     });
@@ -1244,6 +1412,8 @@
     });
 
     document.getElementById('hero-stage').addEventListener('click', () => {
+      balance = Number((balance + 1).toFixed(2));
+      saveState();
       if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
     });
 
@@ -1252,6 +1422,8 @@
     syncWaterVisibility();
     applySelectedHero();
     renderFoldersUI();
+    initLeaderboard();
+    loadUserFromFirebase();
   </script>
 </body>
 </html>
