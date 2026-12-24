@@ -23,13 +23,13 @@
       width: 100vw;
     }
 
-    /* Фоновое видео */
-    #bg-video {
+    /* Фоновое изображение */
+    #bg-image {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      background: url("assets/bg.jpg") center / cover no-repeat;
       z-index: -2;
     }
     .bg-overlay {
@@ -395,10 +395,8 @@
 </head>
 <body>
 
-  <!-- Фоновое видео -->
-  <video id="bg-video" autoplay loop muted playsinline>
-    <source src="assets/bg.mp4" type="video/mp4" />
-  </video>
+  <!-- Фоновое изображение -->
+  <div id="bg-image" aria-hidden="true"></div>
   <div class="bg-overlay"></div>
 
   <!-- Верхняя панель: ник и фото игрока -->
