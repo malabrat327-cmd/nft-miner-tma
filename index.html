@@ -115,7 +115,7 @@
       display: flex;
     }
 
-    /* ГЛАВНЫЙ ЭКРАН — персонаж стоит на земле без стойки, парения и пятна */
+    /* ГЛАВНЫЙ ЭКРАН — персонаж стоит на земле с анимированным неоновым свечением */
     #screen-mine {
       align-items: center;
       justify-content: flex-end;
@@ -131,19 +131,62 @@
       width: min(88vw, 360px);
       cursor: pointer;
       --rarity-color: #9ca3af;
-      --rarity-glow: rgba(156, 163, 175, 0.55);
+      --rarity-neon-alt: #38bdf8;
+      --rarity-glow: rgba(156, 163, 175, 0.72);
+      --rarity-glow-alt: rgba(56, 189, 248, 0.65);
+    }
+
+    @keyframes neonAuraShift {
+      0% {
+        opacity: 0.72;
+        transform: translateX(-50%) scale(0.96) rotate(0deg);
+        background: radial-gradient(circle, var(--rarity-glow) 0%, var(--rarity-glow-alt) 48%, rgba(0, 0, 0, 0) 76%);
+      }
+      50% {
+        opacity: 1;
+        transform: translateX(-50%) scale(1.08) rotate(180deg);
+        background: radial-gradient(circle, var(--rarity-glow-alt) 0%, var(--rarity-glow) 52%, rgba(0, 0, 0, 0) 78%);
+      }
+      100% {
+        opacity: 0.72;
+        transform: translateX(-50%) scale(0.96) rotate(360deg);
+        background: radial-gradient(circle, var(--rarity-glow) 0%, var(--rarity-glow-alt) 48%, rgba(0, 0, 0, 0) 76%);
+      }
+    }
+
+    @keyframes neonHeroGlow {
+      0%, 100% {
+        filter:
+          drop-shadow(0 0 12px var(--rarity-glow))
+          drop-shadow(0 0 26px var(--rarity-glow-alt))
+          hue-rotate(0deg);
+      }
+      50% {
+        filter:
+          drop-shadow(0 0 20px var(--rarity-glow-alt))
+          drop-shadow(0 0 38px var(--rarity-glow))
+          hue-rotate(28deg);
+      }
+    }
+
+    @keyframes neonBadgePulse {
+      0%, 100% {
+        box-shadow: 0 0 14px var(--rarity-glow), inset 0 0 8px var(--rarity-glow-alt);
+      }
+      50% {
+        box-shadow: 0 0 24px var(--rarity-glow-alt), inset 0 0 12px var(--rarity-glow);
+      }
     }
 
     .hero-aura {
       position: absolute;
       left: 50%;
-      top: 18%;
-      transform: translateX(-50%);
-      width: 84%;
-      height: 62%;
+      top: 16%;
+      width: 92%;
+      height: 66%;
       border-radius: 50%;
-      background: radial-gradient(circle, var(--rarity-glow) 0%, rgba(0, 0, 0, 0) 72%);
-      filter: blur(24px);
+      filter: blur(26px);
+      animation: neonAuraShift 5.2s ease-in-out infinite;
       pointer-events: none;
       z-index: 0;
     }
@@ -167,8 +210,7 @@
       display: block;
       -webkit-mask-image: radial-gradient(ellipse 78% 88% at 50% 49%, #000 72%, rgba(0, 0, 0, 0.48) 90%, transparent 100%);
       mask-image: radial-gradient(ellipse 78% 88% at 50% 49%, #000 72%, rgba(0, 0, 0, 0.48) 90%, transparent 100%);
-      filter: drop-shadow(0 0 16px var(--rarity-glow));
-      transition: filter 0.3s ease;
+      animation: neonHeroGlow 3.6s ease-in-out infinite;
     }
 
     .hero-stage:active .hero-figure-wrap {
@@ -188,7 +230,7 @@
       color: var(--rarity-color);
       background: rgba(12, 12, 18, 0.78);
       border: 1px solid var(--rarity-color);
-      box-shadow: 0 0 16px var(--rarity-glow);
+      animation: neonBadgePulse 3.2s ease-in-out infinite;
       backdrop-filter: blur(8px);
       text-transform: uppercase;
       white-space: nowrap;
@@ -323,12 +365,42 @@
       color: #140f02;
     }
 
-    /* Цвета редкостей */
-    .r-common    { --rarity-color: #9ca3af; --rarity-glow: rgba(156, 163, 175, 0.55); color: #d1d5db; }
-    .r-rare      { --rarity-color: #38bdf8; --rarity-glow: rgba(56, 189, 248, 0.65); color: #7dd3fc; }
-    .r-epic      { --rarity-color: #a855f7; --rarity-glow: rgba(168, 85, 247, 0.72); color: #d8b4fe; }
-    .r-legendary { --rarity-color: #f59e0b; --rarity-glow: rgba(245, 158, 11, 0.78); color: #fcd34d; }
-    .r-mythic    { --rarity-color: #ef4444; --rarity-glow: rgba(239, 68, 68, 0.82); color: #fca5a5; }
+    /* Неоновые цвета редкостей */
+    .r-common {
+      --rarity-color: #cbd5e1;
+      --rarity-neon-alt: #38bdf8;
+      --rarity-glow: rgba(203, 213, 225, 0.72);
+      --rarity-glow-alt: rgba(56, 189, 248, 0.65);
+      color: #e2e8f0;
+    }
+    .r-rare {
+      --rarity-color: #38bdf8;
+      --rarity-neon-alt: #22d3ee;
+      --rarity-glow: rgba(56, 189, 248, 0.85);
+      --rarity-glow-alt: rgba(34, 211, 238, 0.82);
+      color: #7dd3fc;
+    }
+    .r-epic {
+      --rarity-color: #c084fc;
+      --rarity-neon-alt: #e879f9;
+      --rarity-glow: rgba(192, 132, 252, 0.88);
+      --rarity-glow-alt: rgba(232, 121, 249, 0.82);
+      color: #e9d5ff;
+    }
+    .r-legendary {
+      --rarity-color: #fbbf24;
+      --rarity-neon-alt: #fb923c;
+      --rarity-glow: rgba(251, 191, 36, 0.9);
+      --rarity-glow-alt: rgba(251, 146, 60, 0.82);
+      color: #fde68a;
+    }
+    .r-mythic {
+      --rarity-color: #f43f5e;
+      --rarity-neon-alt: #a855f7;
+      --rarity-glow: rgba(244, 63, 94, 0.92);
+      --rarity-glow-alt: rgba(168, 85, 247, 0.84);
+      color: #fda4af;
+    }
 
     /* ВКЛАДКА МАГАЗИН */
     #screen-shop {
