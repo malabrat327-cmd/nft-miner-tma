@@ -130,7 +130,7 @@
       display: flex;
     }
 
-    /* ГЛАВНЫЙ ЭКРАН — умеренное переливающееся неоновое свечение */
+    /* ГЛАВНЫЙ ЭКРАН — плавное перетекающее неоновое свечение без рывков */
     #screen-mine {
       align-items: center;
       justify-content: flex-end;
@@ -151,36 +151,34 @@
       --rarity-glow-alt: rgba(56, 189, 248, 0.36);
     }
 
-    @keyframes neonAuraShift {
-      0% {
-        opacity: 0.34;
-        transform: translateX(-50%) scale(0.92) rotate(0deg);
-        background: radial-gradient(circle, var(--rarity-glow) 0%, var(--rarity-glow-alt) 42%, rgba(0, 0, 0, 0) 74%);
+    @keyframes auraCrossfadeA {
+      0%, 100% {
+        opacity: 0.55;
+        transform: translate3d(-50%, 0, 0) scale(0.97);
       }
       50% {
-        opacity: 0.56;
-        transform: translateX(-50%) scale(1.02) rotate(180deg);
-        background: radial-gradient(circle, var(--rarity-glow-alt) 0%, var(--rarity-glow) 46%, rgba(0, 0, 0, 0) 76%);
-      }
-      100% {
-        opacity: 0.34;
-        transform: translateX(-50%) scale(0.92) rotate(360deg);
-        background: radial-gradient(circle, var(--rarity-glow) 0%, var(--rarity-glow-alt) 42%, rgba(0, 0, 0, 0) 74%);
+        opacity: 0.16;
+        transform: translate3d(-50%, 0, 0) scale(1.03);
       }
     }
 
-    @keyframes neonHeroGlow {
+    @keyframes auraCrossfadeB {
       0%, 100% {
-        filter:
-          drop-shadow(0 0 6px var(--rarity-glow))
-          drop-shadow(0 0 13px var(--rarity-glow-alt))
-          hue-rotate(0deg);
+        opacity: 0.18;
+        transform: translate3d(-50%, 0, 0) scale(1.03);
       }
       50% {
-        filter:
-          drop-shadow(0 0 10px var(--rarity-glow-alt))
-          drop-shadow(0 0 18px var(--rarity-glow))
-          hue-rotate(16deg);
+        opacity: 0.58;
+        transform: translate3d(-50%, 0, 0) scale(0.98);
+      }
+    }
+
+    @keyframes rimBreath {
+      0%, 100% {
+        opacity: 0.72;
+      }
+      50% {
+        opacity: 1;
       }
     }
 
@@ -193,17 +191,28 @@
       }
     }
 
-    .hero-aura {
+    .hero-aura,
+    .hero-aura-alt {
       position: absolute;
       left: 50%;
       top: 22%;
-      width: 68%;
-      height: 52%;
+      width: 72%;
+      height: 54%;
       border-radius: 50%;
       filter: blur(28px);
-      animation: neonAuraShift 6.2s ease-in-out infinite;
       pointer-events: none;
       z-index: 0;
+      will-change: transform, opacity;
+    }
+
+    .hero-aura {
+      background: radial-gradient(circle, var(--rarity-glow) 0%, rgba(0, 0, 0, 0) 74%);
+      animation: auraCrossfadeA 6s ease-in-out infinite;
+    }
+
+    .hero-aura-alt {
+      background: radial-gradient(circle, var(--rarity-glow-alt) 0%, rgba(0, 0, 0, 0) 76%);
+      animation: auraCrossfadeB 6s ease-in-out infinite;
     }
 
     .hero-figure-wrap {
@@ -215,6 +224,20 @@
       align-items: flex-end;
       justify-content: center;
       transition: transform 0.14s ease;
+      will-change: transform;
+    }
+
+    .hero-figure-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 6% 10% 4%;
+      border-radius: 46%;
+      background: radial-gradient(ellipse at 50% 48%, var(--rarity-glow-alt) 0%, rgba(0, 0, 0, 0) 72%);
+      filter: blur(22px);
+      animation: rimBreath 5s ease-in-out infinite;
+      pointer-events: none;
+      z-index: -1;
+      will-change: opacity;
     }
 
     .hero-figure-wrap img {
@@ -225,7 +248,7 @@
       display: block;
       -webkit-mask-image: radial-gradient(ellipse 78% 88% at 50% 49%, #000 72%, rgba(0, 0, 0, 0.48) 90%, transparent 100%);
       mask-image: radial-gradient(ellipse 78% 88% at 50% 49%, #000 72%, rgba(0, 0, 0, 0.48) 90%, transparent 100%);
-      animation: neonHeroGlow 4.4s ease-in-out infinite;
+      filter: drop-shadow(0 0 8px var(--rarity-glow));
     }
 
     .hero-stage:active .hero-figure-wrap {
@@ -245,7 +268,7 @@
       color: var(--rarity-color);
       background: rgba(12, 12, 18, 0.78);
       border: 1px solid var(--rarity-color);
-      animation: neonBadgePulse 3.8s ease-in-out infinite;
+      animation: neonBadgePulse 4.5s ease-in-out infinite;
       backdrop-filter: blur(8px);
       text-transform: uppercase;
       white-space: nowrap;
@@ -510,6 +533,7 @@
   <div id="screen-mine" class="screen active">
     <div class="hero-stage r-common" id="hero-stage">
       <div class="hero-aura"></div>
+      <div class="hero-aura-alt"></div>
       <div class="hero-figure-wrap">
         <img id="hero-img" src="assets/characters/char1.png" alt="Выбранный NFT" />
       </div>
