@@ -105,16 +105,10 @@
       font-size: 13px;
       font-weight: 700;
       color: #fff;
-      max-width: 140px;
+      max-width: 160px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-    }
-
-    .profile-balance {
-      font-size: 11px;
-      color: #ffd56b;
-      font-weight: 600;
     }
 
     /* Тост */
@@ -150,7 +144,7 @@
       display: none;
       flex-direction: column;
       padding-top: 68px;
-      padding-bottom: 88px;
+      padding-bottom: 92px;
       overflow: hidden;
     }
     .screen.active {
@@ -162,7 +156,7 @@
       align-items: center;
       justify-content: flex-end;
       padding-top: 68px;
-      padding-bottom: 96px;
+      padding-bottom: 98px;
     }
 
     .hero-stage {
@@ -582,18 +576,18 @@
       background: linear-gradient(135deg, #ffe28a, #d4af37);
     }
 
-    /* Нижняя навигация */
+    /* Нижняя навигация — только крупные значки без подписей */
     .bottom-nav {
       position: fixed;
       bottom: 12px;
       left: 14px;
       right: 14px;
-      height: 66px;
+      height: 72px;
       background: transparent;
       backdrop-filter: none;
       -webkit-backdrop-filter: none;
       border: 1px solid rgba(255, 215, 120, 0.28);
-      border-radius: 20px;
+      border-radius: 22px;
       display: flex;
       align-items: center;
       justify-content: space-around;
@@ -604,33 +598,29 @@
       background: transparent;
       border: none;
       display: flex;
-      flex-direction: column;
       align-items: center;
-      gap: 3px;
-      color: rgba(255, 255, 255, 0.65);
-      font-size: 11px;
-      font-weight: 600;
+      justify-content: center;
       cursor: pointer;
-      padding: 6px 18px;
-      border-radius: 14px;
+      width: 66px;
+      height: 58px;
+      border-radius: 16px;
       transition: all 0.2s;
     }
 
     .nav-btn img {
-      width: 28px;
-      height: 28px;
+      width: 44px;
+      height: 44px;
       object-fit: contain;
-      filter: drop-shadow(0 2px 6px rgba(0,0,0,0.6));
-      transition: transform 0.2s;
+      filter: drop-shadow(0 2px 6px rgba(0,0,0,0.65));
+      transition: transform 0.2s, filter 0.2s;
     }
 
     .nav-btn.active {
-      color: #ffd76a;
       background: transparent;
     }
     .nav-btn.active img {
-      transform: scale(1.12);
-      filter: drop-shadow(0 0 10px rgba(255, 215, 106, 0.75));
+      transform: scale(1.14);
+      filter: drop-shadow(0 0 12px rgba(255, 215, 106, 0.85));
     }
   </style>
 </head>
@@ -649,7 +639,6 @@
       <div id="avatar-box" class="profile-avatar">U</div>
       <div class="profile-info">
         <span id="player-name" class="profile-name">Игрок</span>
-        <span id="player-balance" class="profile-balance">0.00 NFT</span>
       </div>
     </div>
   </div>
@@ -722,17 +711,14 @@
 
   <!-- Нижняя навигация -->
   <nav class="bottom-nav">
-    <button class="nav-btn active" data-target="screen-mine">
-      <img src="assets/icons/mine.png" alt="Добыча" />
-      <span>Добыча</span>
+    <button class="nav-btn active" data-target="screen-mine" aria-label="Добыча">
+      <img src="assets/icons/mine.png" alt="" />
     </button>
-    <button class="nav-btn" data-target="screen-nft">
-      <img src="assets/icons/nft.png" alt="NFT" />
-      <span>NFT</span>
+    <button class="nav-btn" data-target="screen-nft" aria-label="NFT">
+      <img src="assets/icons/nft.png" alt="" />
     </button>
-    <button class="nav-btn" data-target="screen-shop">
-      <img src="assets/icons/shop.png" alt="Магазин" />
-      <span>Магазин</span>
+    <button class="nav-btn" data-target="screen-shop" aria-label="Магазин">
+      <img src="assets/icons/shop.png" alt="" />
     </button>
   </nav>
 
@@ -1004,10 +990,6 @@
       requestAnimationFrame(tick);
     }
 
-    function updateBalanceUI() {
-      document.getElementById('player-balance').textContent = `${balance.toFixed(2)} NFT`;
-    }
-
     function applySelectedHero() {
       const char = CHARACTERS.find(c => c.id === selectedId) || CHARACTERS[0];
       const r = RARITIES[char.rarity];
@@ -1067,7 +1049,7 @@
           return;
         }
         balance -= r.shardCost;
-        updateBalanceUI();
+        saveState();
         addFragments(char, 1, 'Куплено');
         renderFoldersUI();
         renderShopCatalog();
@@ -1186,7 +1168,6 @@
 
     initWaterDrops();
     syncWaterVisibility();
-    updateBalanceUI();
     applySelectedHero();
     renderFoldersUI();
   </script>
