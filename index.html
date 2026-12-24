@@ -59,10 +59,18 @@
       left: 14px;
       right: 14px;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
       gap: 8px;
       z-index: 20;
+    }
+
+    .profile-column {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      min-width: 0;
     }
 
     .profile-chip {
@@ -110,6 +118,63 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+
+    @keyframes trophyFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes trophyNeonPulse {
+      0%, 100% {
+        box-shadow:
+          0 0 12px rgba(255, 208, 77, 0.48),
+          0 0 22px rgba(56, 189, 248, 0.22),
+          inset 0 0 8px rgba(255, 226, 138, 0.22);
+      }
+      50% {
+        box-shadow:
+          0 0 18px rgba(255, 208, 77, 0.78),
+          0 0 30px rgba(56, 189, 248, 0.36),
+          inset 0 0 12px rgba(255, 226, 138, 0.36);
+      }
+    }
+
+    .top-trophy-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      border: 1px solid rgba(255, 215, 110, 0.65);
+      background: radial-gradient(circle at 35% 25%, rgba(255, 226, 138, 0.22), rgba(14, 18, 28, 0.84));
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      animation: trophyFloat 2.8s ease-in-out infinite, trophyNeonPulse 3.6s ease-in-out infinite;
+      transition: transform 0.16s ease, border-color 0.2s ease;
+    }
+
+    .top-trophy-btn:active {
+      transform: scale(0.92);
+    }
+
+    .top-trophy-btn.active {
+      border-color: #7dd3fc;
+    }
+
+    .top-trophy-btn img {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 8px rgba(255, 210, 77, 0.9));
+    }
+
+    .top-trophy-fallback {
+      width: 26px;
+      height: 26px;
+      color: #ffd76a;
+      filter: drop-shadow(0 0 8px rgba(255, 210, 77, 0.9));
     }
 
     .wallet-btn {
@@ -170,7 +235,7 @@
       inset: 0;
       display: none;
       flex-direction: column;
-      padding-top: 68px;
+      padding-top: 124px;
       padding-bottom: 92px;
       overflow: hidden;
     }
@@ -181,7 +246,7 @@
     #screen-mine {
       align-items: center;
       justify-content: flex-end;
-      padding-top: 68px;
+      padding-top: 124px;
       padding-bottom: 98px;
     }
 
@@ -524,7 +589,7 @@
 
     #screen-shop,
     #screen-top {
-      padding: 76px 12px 96px;
+      padding: 128px 12px 96px;
       overflow-y: auto;
     }
     .shop-grid {
@@ -671,7 +736,7 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      width: 62px;
+      width: 68px;
       height: 58px;
       border-radius: 16px;
       color: #ffd76a;
@@ -704,12 +769,27 @@
   <canvas id="water-canvas" aria-hidden="true"></canvas>
 
   <div class="top-bar">
-    <div class="profile-chip">
-      <div id="avatar-box" class="profile-avatar">U</div>
-      <div class="profile-info">
-        <span id="player-name" class="profile-name">Игрок</span>
+    <div class="profile-column">
+      <div class="profile-chip">
+        <div id="avatar-box" class="profile-avatar">U</div>
+        <div class="profile-info">
+          <span id="player-name" class="profile-name">Игрок</span>
+        </div>
       </div>
+
+      <button id="top-trophy-btn" class="top-trophy-btn nav-trigger" data-target="screen-top" type="button" aria-label="Рейтинг ТОП">
+        <img
+          id="trophy-img"
+          src="assets/icons/trophy.png"
+          alt="ТОП"
+          onerror="this.style.display='none'; document.getElementById('trophy-svg').style.display='block';"
+        />
+        <svg id="trophy-svg" class="top-trophy-fallback" viewBox="0 0 24 24" fill="currentColor" style="display:none;" aria-hidden="true">
+          <path d="M6 4h12v3h3a1 1 0 0 1 1 1v1a5 5 0 0 1-4 4.9V15a4 4 0 0 1-3 3.87V21h3v2H6v-2h3v-2.13A4 4 0 0 1 6 15v-1.1A5 5 0 0 1 2 9V8a1 1 0 0 1 1-1h3V4zm0 5H4a3 3 0 0 0 2 2.83V9zm14 0h-2v2.83A3 3 0 0 0 20 9z"/>
+        </svg>
+      </button>
     </div>
+
     <button id="wallet-btn" class="wallet-btn" type="button">Кошелёк</button>
   </div>
 
@@ -782,17 +862,14 @@
   </div>
 
   <nav class="bottom-nav">
-    <button class="nav-btn active" data-target="screen-mine" aria-label="Добыча">
+    <button class="nav-btn nav-trigger active" data-target="screen-mine" aria-label="Добыча">
       <img src="assets/icons/mine.png" alt="" />
     </button>
-    <button class="nav-btn" data-target="screen-nft" aria-label="NFT">
+    <button class="nav-btn nav-trigger" data-target="screen-nft" aria-label="NFT">
       <img src="assets/icons/nft.png" alt="" />
     </button>
-    <button class="nav-btn" data-target="screen-shop" aria-label="Магазин">
+    <button class="nav-btn nav-trigger" data-target="screen-shop" aria-label="Магазин">
       <img src="assets/icons/shop.png" alt="" />
-    </button>
-    <button class="nav-btn" data-target="screen-top" aria-label="Рейтинг">
-      ТОП
     </button>
   </nav>
 
@@ -802,7 +879,6 @@
     import {
       getDatabase,
       ref,
-      set,
       get,
       update,
       onValue,
@@ -1363,6 +1439,20 @@
       filtered.forEach(char => grid.appendChild(buildCharacterCard(char)));
     }
 
+    function navigateToScreen(target) {
+      document.querySelectorAll('.nav-trigger').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.target === target);
+      });
+      document.querySelectorAll('.screen').forEach(s => {
+        s.classList.toggle('active', s.id === target);
+      });
+      syncWaterVisibility();
+      if (target === 'screen-nft') renderFoldersUI();
+      if (target === 'screen-shop' && document.getElementById('shop-catalog-panel').classList.contains('open')) {
+        renderShopCatalog();
+      }
+    }
+
     document.querySelectorAll('.folder-card-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         openFolder = openFolder === btn.dataset.folder ? null : btn.dataset.folder;
@@ -1384,7 +1474,7 @@
 
     document.getElementById('go-assembly-btn').addEventListener('click', () => {
       openFolder = 'assembly';
-      document.querySelector('[data-target="screen-nft"]').click();
+      navigateToScreen('screen-nft');
     });
 
     document.querySelectorAll('#shop-filters .filter-btn').forEach(btn => {
@@ -1396,18 +1486,10 @@
       });
     });
 
-    document.querySelectorAll('.nav-btn').forEach(btn => {
+    document.querySelectorAll('.nav-trigger').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const target = btn.dataset.target;
-        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-        document.getElementById(target).classList.add('active');
-        syncWaterVisibility();
-        if (target === 'screen-nft') renderFoldersUI();
-        if (target === 'screen-shop' && document.getElementById('shop-catalog-panel').classList.contains('open')) {
-          renderShopCatalog();
-        }
+        navigateToScreen(btn.dataset.target);
+        if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
       });
     });
 
