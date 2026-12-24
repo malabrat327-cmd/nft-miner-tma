@@ -39,49 +39,14 @@
       z-index: -1;
     }
 
-    /* Падающие мерцающие мутные огоньки */
-    .embers-layer {
+    /* Частицы воды, падающие с веток */
+    #water-canvas {
       position: fixed;
       inset: 0;
-      overflow: hidden;
+      width: 100%;
+      height: 100%;
       pointer-events: none;
       z-index: 1;
-      --rarity-color: #cbd5e1;
-      --rarity-neon-alt: #38bdf8;
-      --rarity-glow: rgba(203, 213, 225, 0.55);
-      --rarity-glow-alt: rgba(56, 189, 248, 0.5);
-    }
-
-    .ember {
-      position: absolute;
-      top: -12vh;
-      border-radius: 50%;
-      filter: blur(var(--ember-blur, 3px));
-      opacity: 0;
-      background: radial-gradient(circle, #fff 0%, var(--rarity-color) 45%, var(--rarity-neon-alt) 100%);
-      box-shadow: 0 0 12px var(--rarity-glow);
-      animation: emberFall var(--ember-duration, 9s) linear var(--ember-delay, 0s) infinite;
-    }
-
-    @keyframes emberFall {
-      0% {
-        transform: translate3d(0, -6vh, 0) scale(0.65);
-        opacity: 0;
-      }
-      15% {
-        opacity: var(--ember-opacity, 0.65);
-      }
-      50% {
-        transform: translate3d(var(--ember-drift, 18px), 48vh, 0) scale(1.1);
-        opacity: calc(var(--ember-opacity, 0.65) * 0.45);
-      }
-      82% {
-        opacity: var(--ember-opacity, 0.65);
-      }
-      100% {
-        transform: translate3d(calc(var(--ember-drift, 18px) * -0.4), 106vh, 0) scale(0.75);
-        opacity: 0;
-      }
     }
 
     /* Верхняя панель: профиль слева */
@@ -522,8 +487,8 @@
   <div id="bg-image" aria-hidden="true"></div>
   <div class="bg-overlay"></div>
 
-  <!-- Падающие мерцающие мутные огоньки -->
-  <div id="embers-layer" class="embers-layer r-common" aria-hidden="true"></div>
+  <!-- Мелкие частицы воды, падающие с веток -->
+  <canvas id="water-canvas" aria-hidden="true"></canvas>
 
   <!-- Верхняя панель: ник и фото игрока -->
   <div class="top-bar">
@@ -655,23 +620,143 @@
     let balance = parseFloat(localStorage.getItem('nftBalance') || '0');
     let currentFilter = 'all';
 
-    function initEmbers() {
-      const layer = document.getElementById('embers-layer');
-      const count = 24;
-      for (let i = 0; i < count; i++) {
-        const ember = document.createElement('span');
-        ember.className = 'ember';
-        const size = 6 + Math.random() * 14;
-        ember.style.width = `${size}px`;
-        ember.style.height = `${size}px`;
-        ember.style.left = `${Math.random() * 100}%`;
-        ember.style.setProperty('--ember-blur', `${3 + Math.random() * 6}px`);
-        ember.style.setProperty('--ember-opacity', `${0.32 + Math.random() * 0.42}`);
-        ember.style.setProperty('--ember-duration', `${7 + Math.random() * 8}s`);
-        ember.style.setProperty('--ember-delay', `${-Math.random() * 12}s`);
-        ember.style.setProperty('--ember-drift', `${(Math.random() - 0.5) * 70}px`);
-        layer.appendChild(ember);
+    // 3. Эффект мелких частиц воды, падающих с веток деревьев
+    function initWaterDrops() {
+      const canvas = document.getElementById('water-canvas');
+      const ctx = canvas.getContext('2d');
+      let width = 0;
+      let height = 0;
+      let dpr = 1;
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
+
+      resize();
+      window.addEventListener('resize', resize);
+
+      const drops = [];
+      const splashes = [];
+      const dropCount = 46;
+
+      function spawnDrop(randomY = false) {
+        // Чаще падают ближе к кроне по бокам и над сценой, как с веток
+        const edgeBias = Math.random() < 0.58;
+        const x = edgeBias
+          ? (Math.random() < 0.5 ? Math.random() * width * 0.34 : width * (0.66 + Math.random() * 0.34))
+          : Math.random() * width;
+
+        const layer = Math.random(); // 0..1 глубина
+        const length = 8 + layer * 14;
+        const radius = 0.85 + layer * 1.15;
+        const speedY = 230 + layer * 290;
+        const driftX = (Math.random() - 0.5) * 18;
+        const alpha = 0.24 + layer * 0.44;
+        const groundY = height * (0.72 + Math.random() * 0.16);
+
+        return {
+          x,
+          y: randomY ? Math.random() * groundY : -16 - Math.random() * height * 0.28,
+          length,
+          radius,
+          vy: speedY,
+          vx: driftX,
+          alpha,
+          groundY,
+          pauseTimer: Math.random() < 0.22 ? 0.25 + Math.random() * 0.9 : 0
+        };
+      }
+
+      for (let i = 0; i < dropCount; i++) {
+        drops.push(spawnDrop(true));
+      }
+
+      let lastTime = performance.now();
+
+      function tick(now) {
+        const dt = Math.min((now - lastTime) / 1000, 0.05);
+        lastTime = now;
+
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = 0; i < drops.length; i++) {
+          const d = drops[i];
+
+          if (d.pauseTimer > 0) {
+            d.pauseTimer -= dt;
+            // Едва заметная капля на ветке перед срывом
+            ctx.beginPath();
+            ctx.arc(d.x, Math.max(12, d.y + 20), d.radius * 1.15, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(214, 245, 255, ${d.alpha * 0.7})`;
+            ctx.fill();
+            continue;
+          }
+
+          d.vy += 420 * dt;
+          d.x += d.vx * dt;
+          d.y += d.vy * dt;
+
+          // Градиентный водяной след с бликом
+          const grad = ctx.createLinearGradient(d.x, d.y - d.length, d.x, d.y);
+          grad.addColorStop(0, 'rgba(186, 235, 255, 0)');
+          grad.addColorStop(0.65, `rgba(186, 235, 255, ${d.alpha * 0.65})`);
+          grad.addColorStop(1, `rgba(240, 252, 255, ${d.alpha})`);
+
+          ctx.save();
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = d.radius * 1.45;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(d.x, d.y - d.length);
+          ctx.lineTo(d.x + d.vx * 0.015, d.y);
+          ctx.stroke();
+
+          // Маленький влажный блик в голове капли
+          ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(1, d.alpha * 1.15)})`;
+          ctx.beginPath();
+          ctx.arc(d.x, d.y, d.radius * 0.85, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+
+          if (d.y >= d.groundY) {
+            splashes.push({
+              x: d.x,
+              y: d.groundY,
+              r: 1.5,
+              maxR: 8 + d.radius * 4.5,
+              alpha: d.alpha * 0.75
+            });
+            drops[i] = spawnDrop(false);
+          }
+        }
+
+        // Мягкие кольца от капель на земле
+        for (let i = splashes.length - 1; i >= 0; i--) {
+          const s = splashes[i];
+          s.r += 24 * dt;
+          s.alpha -= 1.65 * dt;
+          if (s.alpha <= 0 || s.r >= s.maxR) {
+            splashes.splice(i, 1);
+            continue;
+          }
+          ctx.save();
+          ctx.strokeStyle = `rgba(210, 244, 255, ${s.alpha})`;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.ellipse(s.x, s.y, s.r * 1.6, s.r * 0.45, 0, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        requestAnimationFrame(tick);
+      }
+
+      requestAnimationFrame(tick);
     }
 
     function updateBalanceUI() {
@@ -682,9 +767,7 @@
       const char = CHARACTERS.find(c => c.id === selectedId) || CHARACTERS[0];
       const r = RARITIES[char.rarity];
       const stage = document.getElementById('hero-stage');
-      const embers = document.getElementById('embers-layer');
       stage.className = `hero-stage ${r.className}`;
-      embers.className = `embers-layer ${r.className}`;
       document.getElementById('hero-img').src = `assets/characters/${char.id}.png`;
       const badge = document.getElementById('hero-badge');
       badge.textContent = `${r.badge} • ${char.name}`;
@@ -770,7 +853,7 @@
     });
 
     // Запуск
-    initEmbers();
+    initWaterDrops();
     updateBalanceUI();
     applySelectedHero();
     renderNftList();
