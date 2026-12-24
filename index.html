@@ -108,7 +108,7 @@
       display: none;
       flex-direction: column;
       padding-top: 68px;
-      padding-bottom: 104px;
+      padding-bottom: 88px;
       overflow: hidden;
     }
     .screen.active {
@@ -338,7 +338,7 @@
     #screen-shop {
       align-items: center;
       justify-content: center;
-      padding: 80px 24px 108px;
+      padding: 80px 24px 100px;
       text-align: center;
     }
     .shop-box {
@@ -351,99 +351,54 @@
       max-width: 320px;
     }
 
-    /* Парящие кнопки без рамок */
-    @keyframes floatIcon {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-6px); }
-    }
-
-    @keyframes activeGlow {
-      0%, 100% { filter: drop-shadow(0 0 14px rgba(255, 222, 122, 0.92)) drop-shadow(0 6px 16px rgba(0, 0, 0, 0.9)); }
-      50% { filter: drop-shadow(0 0 24px rgba(255, 232, 155, 1)) drop-shadow(0 8px 20px rgba(255, 200, 70, 0.55)); }
-    }
-
+    /* Нижняя навигация */
     .bottom-nav {
       position: fixed;
-      bottom: 16px;
-      left: 16px;
-      right: 16px;
-      height: 76px;
-      background: none;
-      border: none;
-      box-shadow: none;
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
+      bottom: 12px;
+      left: 14px;
+      right: 14px;
+      height: 66px;
+      background: rgba(12, 12, 18, 0.62);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 215, 120, 0.28);
+      border-radius: 20px;
       display: flex;
       align-items: center;
-      justify-content: space-evenly;
+      justify-content: space-around;
       z-index: 30;
-      pointer-events: none;
     }
 
     .nav-btn {
-      pointer-events: auto;
-      position: relative;
       background: transparent;
       border: none;
-      outline: none;
-      box-shadow: none;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
+      gap: 3px;
+      color: rgba(255, 255, 255, 0.65);
+      font-size: 11px;
+      font-weight: 600;
       cursor: pointer;
-      width: 74px;
-      height: 74px;
-      animation: floatIcon 3.2s ease-in-out infinite;
-      transition: transform 0.22s ease;
-    }
-
-    .nav-btn:nth-child(2) {
-      animation-delay: -1.05s;
-    }
-    .nav-btn:nth-child(3) {
-      animation-delay: -2.1s;
-    }
-
-    .nav-btn::before {
-      content: "";
-      position: absolute;
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 215, 106, 0.48) 0%, rgba(255, 215, 106, 0) 72%);
-      opacity: 0;
-      transform: scale(0.75);
-      transition: opacity 0.25s ease, transform 0.25s ease;
-      pointer-events: none;
+      padding: 6px 18px;
+      border-radius: 14px;
+      transition: all 0.2s;
     }
 
     .nav-btn img {
-      position: relative;
-      z-index: 1;
-      width: 52px;
-      height: 52px;
+      width: 28px;
+      height: 28px;
       object-fit: contain;
-      opacity: 0.78;
-      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.9));
-      transition: width 0.22s ease, height 0.22s ease, opacity 0.22s ease, filter 0.22s ease;
-    }
-
-    .nav-btn:active {
-      transform: scale(0.92);
+      filter: drop-shadow(0 2px 6px rgba(0,0,0,0.6));
+      transition: transform 0.2s;
     }
 
     .nav-btn.active {
-      transform: translateY(-4px) scale(1.08);
-    }
-    .nav-btn.active::before {
-      opacity: 1;
-      transform: scale(1.18);
+      color: #ffd76a;
+      background: rgba(255, 215, 106, 0.12);
     }
     .nav-btn.active img {
-      width: 60px;
-      height: 60px;
-      opacity: 1;
-      animation: activeGlow 2.1s ease-in-out infinite;
+      transform: scale(1.12);
     }
   </style>
 </head>
@@ -503,16 +458,19 @@
     </div>
   </div>
 
-  <!-- Парящая нижняя навигация без рамок -->
-  <nav class="bottom-nav" aria-label="Навигация">
-    <button class="nav-btn active" data-target="screen-mine" aria-label="Добыча">
+  <!-- Нижняя панель навигации -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-target="screen-mine">
       <img src="assets/icons/mine.png" alt="Добыча" />
+      <span>Добыча</span>
     </button>
-    <button class="nav-btn" data-target="screen-nft" aria-label="NFT">
+    <button class="nav-btn" data-target="screen-nft">
       <img src="assets/icons/nft.png" alt="NFT" />
+      <span>NFT</span>
     </button>
-    <button class="nav-btn" data-target="screen-shop" aria-label="Магазин">
+    <button class="nav-btn" data-target="screen-shop">
       <img src="assets/icons/shop.png" alt="Магазин" />
+      <span>Магазин</span>
     </button>
   </nav>
 
@@ -664,7 +622,6 @@
         const target = btn.dataset.target;
         document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
         document.getElementById(target).classList.add('active');
-        if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
       });
     });
 
