@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>NFT Miner</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #fff;
+      background: #0d0d12;
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+    }
+
+    /* Фоновое видео */
+    #bg-video {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -2;
+    }
+    .bg-overlay {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 50% 35%, rgba(0,0,0,0.15), rgba(0,0,0,0.68));
+      z-index: -1;
+    }
+
+    /* Верхняя панель: профиль слева */
+    .top-bar {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 20;
+    }
+
+    .profile-chip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(15, 15, 22, 0.58);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 215, 120, 0.38);
+      border-radius: 999px;
+      padding: 5px 14px 5px 6px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    .profile-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid #ffd56b;
+      background: #232333;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+      color: #ffd56b;
+    }
+
+    .profile-info {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .profile-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      max-width: 140px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .profile-balance {
+      font-size: 11px;
+      color: #ffd56b;
+      font-weight: 600;
+    }
+
+    /* Экраны */
+    .screen {
+      position: fixed;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      padding-top: 68px;
+      padding-bottom: 88px;
+      overflow: hidden;
+    }
+    .screen.active {
+      display: flex;
+    }
+
+    /* ГЛАВНЫЙ ЭКРАН — персонаж от центра к верху */
+    #screen-mine {
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: 86px;
+    }
+
+    .hero-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    /* Позолоченная переливающаяся рамка */
+    @keyframes goldShimmer {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .gold-frame {
+      position: relative;
+      width: min(64vw, 250px);
+      aspect-ratio: 3 / 4;
+      padding: 6px;
+      border-radius: 22px;
+      background: linear-gradient(125deg, #b8860b, #ffe999, #d4af37, #fff4c4, #8f6506, #ffd76a);
+      background-size: 300% 300%;
+      animation: goldShimmer 3.8s ease-in-out infinite;
+      box-shadow:
+        0 0 24px rgba(255, 210, 90, 0.55),
+        0 10px 30px rgba(0, 0, 0, 0.65),
+        inset 0 0 10px rgba(255, 245, 200, 0.65);
+    }
+
+    .gold-frame-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 17px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 30%, rgba(255, 220, 130, 0.16), rgba(10, 10, 16, 0.85));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .gold-frame-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-badge {
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      background: rgba(12, 12, 18, 0.72);
+      border: 1px solid rgba(255, 215, 110, 0.55);
+      backdrop-filter: blur(8px);
+      text-transform: uppercase;
+    }
+
+    .mine-btn {
+      margin-top: auto;
+      margin-bottom: 14px;
+      padding: 13px 38px;
+      border-radius: 999px;
+      border: 1px solid #ffe28a;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.9), rgba(150, 105, 10, 0.9));
+      color: #140f02;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      box-shadow: 0 0 22px rgba(255, 210, 80, 0.45);
+      cursor: pointer;
+    }
+    .mine-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* ВКЛАДКА NFT */
+    #screen-nft {
+      padding-left: 14px;
+      padding-right: 14px;
+    }
+
+    .nft-filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 6px;
+      scrollbar-width: none;
+    }
+    .nft-filters::-webkit-scrollbar { display: none; }
+
+    .filter-btn {
+      flex-shrink: 0;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(15, 15, 22, 0.65);
+      color: #ddd;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      border-color: #ffd56b;
+      color: #140f02;
+      background: linear-gradient(135deg, #ffe28a, #d4af37);
+    }
+
+    .nft-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding-bottom: 16px;
+    }
+
+    .rarity-section {
+      margin-bottom: 18px;
+    }
+
+    .rarity-title {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 10px;
+      padding-left: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nft-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .nft-card {
+      background: rgba(15, 15, 22, 0.72);
+      backdrop-filter: blur(8px);
+      border-radius: 14px;
+      padding: 7px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      border: 2px solid var(--rarity-color, #9ca3af);
+      box-shadow: 0 0 12px var(--rarity-glow, rgba(156,163,175,0.25));
+    }
+
+    .nft-card.selected {
+      box-shadow: 0 0 18px rgba(255, 215, 90, 0.75);
+      border-color: #ffd76a;
+    }
+
+    .nft-img-wrap {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 10px;
+      overflow: hidden;
+      background: rgba(0, 0, 0, 0.45);
+    }
+
+    .nft-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .nft-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+    }
+
+    .nft-name {
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .nft-rate {
+      color: #ffd56b;
+      font-weight: 600;
+    }
+
+    .equip-btn {
+      width: 100%;
+      padding: 7px;
+      border-radius: 8px;
+      border: none;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+    }
+    .nft-card.selected .equip-btn {
+      background: linear-gradient(135deg, #ffe28a, #d4af37);
+      color: #140f02;
+    }
+
+    /* Цвета редкостей */
+    .r-common    { --rarity-color: #9ca3af; --rarity-glow: rgba(156, 163, 175, 0.3); color: #d1d5db; }
+    .r-rare      { --rarity-color: #38bdf8; --rarity-glow: rgba(56, 189, 248, 0.4); color: #7dd3fc; }
+    .r-epic      { --rarity-color: #a855f7; --rarity-glow: rgba(168, 85, 247, 0.45); color: #d8b4fe; }
+    .r-legendary { --rarity-color: #f59e0b; --rarity-glow: rgba(245, 158, 11, 0.55); color: #fcd34d; }
+    .r-mythic    { --rarity-color: #ef4444; --rarity-glow: rgba(239, 68, 68, 0.6); color: #fca5a5; }
+
+    /* ВКЛАДКА МАГАЗИН */
+    #screen-shop {
+      align-items: center;
+      justify-content: center;
+      padding: 80px 24px 100px;
+      text-align: center;
+    }
+    .shop-box {
+      background: rgba(15, 15, 22, 0.68);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 215, 110, 0.35);
+      border-radius: 18px;
+      padding: 24px;
+      width: 100%;
+      max-width: 320px;
+    }
+
+    /* Нижняя навигация */
+    .bottom-nav {
+      position: fixed;
+      bottom: 12px;
+      left: 14px;
+      right: 14px;
+      height: 66px;
+      background: rgba(12, 12, 18, 0.62);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 215, 120, 0.28);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      z-index: 30;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      color: rgba(255, 255, 255, 0.65);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 6px 18px;
+      border-radius: 14px;
+      transition: all 0.2s;
+    }
+
+    .nav-btn img {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 6px rgba(0,0,0,0.6));
+      transition: transform 0.2s;
+    }
+
+    .nav-btn.active {
+      color: #ffd76a;
+      background: rgba(255, 215, 106, 0.12);
+    }
+    .nav-btn.active img {
+      transform: scale(1.12);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Фоновое видео -->
+  <video id="bg-video" autoplay loop muted playsinline>
+    <source src="assets/bg.mp4" type="video/mp4" />
+  </video>
+  <div class="bg-overlay"></div>
+
+  <!-- Верхняя панель: ник и фото игрока -->
+  <div class="top-bar">
+    <div class="profile-chip">
+      <div id="avatar-box" class="profile-avatar">U</div>
+      <div class="profile-info">
+        <span id="player-name" class="profile-name">Игрок</span>
+        <span id="player-balance" class="profile-balance">0.00 NFT</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ЭКРАН 1: ГЛАВНАЯ (ДОБЫЧА) -->
+  <div id="screen-mine" class="screen active">
+    <div class="hero-slot">
+      <div class="gold-frame">
+        <div class="gold-frame-inner">
+          <img id="hero-img" src="assets/characters/char1.png" alt="Выбранный NFT" />
+        </div>
+      </div>
+      <div id="hero-badge" class="hero-badge">Обычный • char1</div>
+    </div>
+
+    <button class="mine-btn" id="mine-btn">⛏️ ДОБЫВАТЬ</button>
+  </div>
+
+  <!-- ЭКРАН 2: NFT ПЕРСОНАЖИ -->
+  <div id="screen-nft" class="screen">
+    <div class="nft-filters" id="nft-filters">
+      <button class="filter-btn active" data-filter="all">Все</button>
+      <button class="filter-btn" data-filter="common">Обычные</button>
+      <button class="filter-btn" data-filter="rare">Редкие</button>
+      <button class="filter-btn" data-filter="epic">Эпические</button>
+      <button class="filter-btn" data-filter="legendary">Легендарные</button>
+      <button class="filter-btn" data-filter="mythic">Мифические</button>
+    </div>
+    <div class="nft-scroll" id="nft-list"></div>
+  </div>
+
+  <!-- ЭКРАН 3: МАГАЗИН -->
+  <div id="screen-shop" class="screen">
+    <div class="shop-box">
+      <h3 style="color:#ffd76a; margin-bottom:8px;">Магазин</h3>
+      <p style="font-size:13px; color:#ddd; line-height:1.45;">
+        Здесь можно добавить сундуки с NFT, ускорители добычи и покупки за Telegram Stars.
+      </p>
+    </div>
+  </div>
+
+  <!-- Нижняя панель навигации -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-target="screen-mine">
+      <img src="assets/icons/mine.png" alt="Добыча" />
+      <span>Добыча</span>
+    </button>
+    <button class="nav-btn" data-target="screen-nft">
+      <img src="assets/icons/nft.png" alt="NFT" />
+      <span>NFT</span>
+    </button>
+    <button class="nav-btn" data-target="screen-shop">
+      <img src="assets/icons/shop.png" alt="Магазин" />
+      <span>Магазин</span>
+    </button>
+  </nav>
+
+  <script>
+    // 1. Инициализация Telegram WebApp
+    const tg = window.Telegram && window.Telegram.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+      const user = tg.initDataUnsafe && tg.initDataUnsafe.user;
+      if (user) {
+        const displayName = user.username ? `@${user.username}` : [user.first_name, user.last_name].filter(Boolean).join(' ');
+        document.getElementById('player-name').textContent = displayName || 'Игрок';
+        const avatarBox = document.getElementById('avatar-box');
+        if (user.photo_url) {
+          avatarBox.outerHTML = `<img id="avatar-box" class="profile-avatar" src="${user.photo_url}" alt="Avatar" />`;
+        } else {
+          avatarBox.textContent = (user.first_name || 'U')[0].toUpperCase();
+        }
+      }
+    }
+
+    // 2. Список редкостей и персонажей (char1.png - char19.png)
+    const RARITIES = {
+      common:    { title: 'Обычные',     className: 'r-common' },
+      rare:      { title: 'Редкие',      className: 'r-rare' },
+      epic:      { title: 'Эпические',   className: 'r-epic' },
+      legendary: { title: 'Легендарные', className: 'r-legendary' },
+      mythic:    { title: 'Мифические',  className: 'r-mythic' }
+    };
+
+    const CHARACTERS = [
+      // Обычные
+      { id: 'char1',  name: 'Персонаж #1',  rarity: 'common',    rate: 1 },
+      { id: 'char2',  name: 'Персонаж #2',  rarity: 'common',    rate: 1 },
+      { id: 'char3',  name: 'Персонаж #3',  rarity: 'common',    rate: 1.2 },
+      { id: 'char4',  name: 'Персонаж #4',  rarity: 'common',    rate: 1.2 },
+      // Редкие
+      { id: 'char5',  name: 'Персонаж #5',  rarity: 'rare',      rate: 2.5 },
+      { id: 'char6',  name: 'Персонаж #6',  rarity: 'rare',      rate: 2.5 },
+      { id: 'char7',  name: 'Персонаж #7',  rarity: 'rare',      rate: 3 },
+      { id: 'char8',  name: 'Персонаж #8',  rarity: 'rare',      rate: 3 },
+      // Эпические
+      { id: 'char9',  name: 'Персонаж #9',  rarity: 'epic',      rate: 5 },
+      { id: 'char10', name: 'Персонаж #10', rarity: 'epic',      rate: 5.5 },
+      { id: 'char11', name: 'Персонаж #11', rarity: 'epic',      rate: 6 },
+      { id: 'char12', name: 'Персонаж #12', rarity: 'epic',      rate: 6.5 },
+      // Легендарные
+      { id: 'char13', name: 'Персонаж #13', rarity: 'legendary', rate: 10 },
+      { id: 'char14', name: 'Персонаж #14', rarity: 'legendary', rate: 11 },
+      { id: 'char15', name: 'Персонаж #15', rarity: 'legendary', rate: 12 },
+      { id: 'char16', name: 'Персонаж #16', rarity: 'legendary', rate: 14 },
+      // Мифические
+      { id: 'char17', name: 'Персонаж #17', rarity: 'mythic',    rate: 20 },
+      { id: 'char18', name: 'Персонаж #18', rarity: 'mythic',    rate: 25 },
+      { id: 'char19', name: 'Персонаж #19', rarity: 'mythic',    rate: 30 }
+    ];
+
+    let selectedId = localStorage.getItem('selectedNftId') || 'char1';
+    let balance = parseFloat(localStorage.getItem('nftBalance') || '0');
+    let currentFilter = 'all';
+
+    function updateBalanceUI() {
+      document.getElementById('player-balance').textContent = `${balance.toFixed(2)} NFT`;
+    }
+
+    function applySelectedHero() {
+      const char = CHARACTERS.find(c => c.id === selectedId) || CHARACTERS[0];
+      document.getElementById('hero-img').src = `assets/characters/${char.id}.png`;
+      const r = RARITIES[char.rarity];
+      const badge = document.getElementById('hero-badge');
+      badge.textContent = `${r.title.slice(0, -2)}ий • ${char.name}`;
+      if (char.rarity === 'common') badge.textContent = `Обычный • ${char.name}`;
+      if (char.rarity === 'rare') badge.textContent = `Редкий • ${char.name}`;
+      if (char.rarity === 'epic') badge.textContent = `Эпический • ${char.name}`;
+      if (char.rarity === 'legendary') badge.textContent = `Легендарный • ${char.name}`;
+      if (char.rarity === 'mythic') badge.textContent = `Мифический • ${char.name}`;
+      localStorage.setItem('selectedNftId', char.id);
+    }
+
+    function renderNftList() {
+      const container = document.getElementById('nft-list');
+      container.innerHTML = '';
+
+      const order = ['common', 'rare', 'epic', 'legendary', 'mythic'];
+      order.forEach(rarityKey => {
+        if (currentFilter !== 'all' && currentFilter !== rarityKey) return;
+        const items = CHARACTERS.filter(c => c.rarity === rarityKey);
+        if (!items.length) return;
+
+        const r = RARITIES[rarityKey];
+        const section = document.createElement('div');
+        section.className = `rarity-section ${r.className}`;
+        section.innerHTML = `<div class="rarity-title">● ${r.title} (${items.length})</div>`;
+
+        const grid = document.createElement('div');
+        grid.className = 'nft-grid';
+
+        items.forEach(char => {
+          const isSelected = char.id === selectedId;
+          const card = document.createElement('div');
+          card.className = `nft-card ${r.className} ${isSelected ? 'selected' : ''}`;
+          card.innerHTML = `
+            <div class="nft-img-wrap">
+              <img src="assets/characters/${char.id}.png" alt="${char.name}" loading="lazy" />
+            </div>
+            <div class="nft-meta">
+              <span class="nft-name">${char.name}</span>
+              <span class="nft-rate">+${char.rate}/клик</span>
+            </div>
+            <button class="equip-btn" data-id="${char.id}">
+              ${isSelected ? 'На главном экране' : 'Поставить'}
+            </button>
+          `;
+          card.querySelector('.equip-btn').addEventListener('click', () => {
+            selectedId = char.id;
+            applySelectedHero();
+            renderNftList();
+            if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
+          });
+          grid.appendChild(card);
+        });
+
+        section.appendChild(grid);
+        container.appendChild(section);
+      });
+    }
+
+    // Фильтры во вкладке NFT
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        renderNftList();
+      });
+    });
+
+    // Навигация снизу
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const target = btn.dataset.target;
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById(target).classList.add('active');
+      });
+    });
+
+    // Кнопка добычи
+    document.getElementById('mine-btn').addEventListener('click', () => {
+      const char = CHARACTERS.find(c => c.id === selectedId) || CHARACTERS[0];
+      balance += char.rate;
+      localStorage.setItem('nftBalance', balance.toString());
+      updateBalanceUI();
+      if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('medium');
+    });
+
+    // Запуск
+    updateBalanceUI();
+    applySelectedHero();
+    renderNftList();
+  </script>
+</body>
+</html>
