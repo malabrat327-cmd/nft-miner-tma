@@ -115,7 +115,7 @@
       display: flex;
     }
 
-    /* ГЛАВНЫЙ ЭКРАН — персонаж стоит на земле без стойки и парения */
+    /* ГЛАВНЫЙ ЭКРАН — персонаж стоит на земле без стойки, парения и пятна */
     #screen-mine {
       align-items: center;
       justify-content: flex-end;
@@ -167,27 +167,12 @@
       display: block;
       -webkit-mask-image: radial-gradient(ellipse 78% 88% at 50% 49%, #000 72%, rgba(0, 0, 0, 0.48) 90%, transparent 100%);
       mask-image: radial-gradient(ellipse 78% 88% at 50% 49%, #000 72%, rgba(0, 0, 0, 0.48) 90%, transparent 100%);
-      filter:
-        drop-shadow(0 0 16px var(--rarity-glow))
-        drop-shadow(0 12px 18px rgba(0, 0, 0, 0.9));
+      filter: drop-shadow(0 0 16px var(--rarity-glow));
       transition: filter 0.3s ease;
     }
 
     .hero-stage:active .hero-figure-wrap {
       transform: scale(0.975);
-    }
-
-    /* Контактная тень и подсветка на земле под стопами */
-    .ground-shadow {
-      position: relative;
-      z-index: 1;
-      width: min(68vw, 250px);
-      height: 28px;
-      margin-top: -12px;
-      border-radius: 50%;
-      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.92) 35%, var(--rarity-glow) 75%, rgba(0, 0, 0, 0) 100%);
-      box-shadow: 0 0 22px var(--rarity-glow);
-      pointer-events: none;
     }
 
     .hero-badge {
@@ -438,7 +423,6 @@
       <div class="hero-figure-wrap">
         <img id="hero-img" src="assets/characters/char1.png" alt="Выбранный NFT" />
       </div>
-      <div class="ground-shadow" aria-hidden="true"></div>
       <div id="hero-badge" class="hero-badge">Обычный • Персонаж #1</div>
     </div>
   </div>
