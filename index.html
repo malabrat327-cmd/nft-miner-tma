@@ -179,9 +179,26 @@
 
     .ton-connect-slot {
       flex-shrink: 0;
-      --tc-bg-color: rgba(15, 15, 22, 0.78);
-      --tc-button-color: #ffd76a;
-      --tc-border-radius: 999px;
+    }
+
+    .ton-connect-slot button,
+    .ton-connect-slot [data-tc-button="true"] {
+      height: 34px !important;
+      min-height: 34px !important;
+      padding: 0 12px !important;
+      border-radius: 12px !important;
+      border: 1.5px solid #090b10 !important;
+      background: rgba(15, 18, 26, 0.88) !important;
+      color: #ffd76a !important;
+      font-size: 11px !important;
+      font-weight: 800 !important;
+      letter-spacing: 0.4px !important;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55) !important;
+    }
+
+    .ton-connect-slot svg {
+      width: 14px !important;
+      height: 14px !important;
     }
 
     .toast {
@@ -972,9 +989,21 @@
     }
 
     function formatShortAddress(rawAddress) {
-      if (!rawAddress) return 'Кошелёк';
+      if (!rawAddress) return 'TON';
       if (rawAddress.length <= 10) return rawAddress;
-      return `${rawAddress.slice(0, 5)}…${rawAddress.slice(-4)}`;
+      return `${rawAddress.slice(0, 4)}…${rawAddress.slice(-3)}`;
+    }
+
+    function applyTonButtonLabel(address) {
+      const slot = document.getElementById('ton-connect-btn');
+      if (!slot) return;
+      const label = address ? formatShortAddress(address) : 'TON';
+      const nodes = slot.querySelectorAll('span, div');
+      nodes.forEach((node) => {
+        if (node.children.length === 0 && node.textContent && /connect|wallet|ton/i.test(node.textContent.trim())) {
+          node.textContent = label;
+        }
+      });
     }
 
     function computeRating() {
@@ -1108,10 +1137,20 @@
         }
       });
 
+      const slot = document.getElementById('ton-connect-btn');
+      const observer = new MutationObserver(() => {
+        applyTonButtonLabel(tonConnectUI?.wallet?.account?.address || connectedWalletAddress);
+      });
+      if (slot) {
+        observer.observe(slot, { childList: true, subtree: true });
+      }
+      setTimeout(() => applyTonButtonLabel(tonConnectUI?.wallet?.account?.address || connectedWalletAddress), 120);
+
       tonConnectUI.onStatusChange((wallet) => {
         const addr = wallet?.account?.address || null;
         connectedWalletAddress = addr;
         saveState();
+        applyTonButtonLabel(addr);
         showToast(addr ? `Подключён: ${formatShortAddress(addr)}` : 'Кошелёк отключён');
       });
     }
