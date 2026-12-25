@@ -177,31 +177,33 @@
       filter: drop-shadow(0 0 8px rgba(255, 210, 77, 0.9));
     }
 
-    .ton-connect-slot {
+    /* Маленькая кнопка TonConnect в чёрной рамке */
+    .ton-wallet-wrap {
       flex-shrink: 0;
-      min-width: 68px;
+      padding: 2px;
+      border-radius: 12px;
+      border: 1.5px solid #050608;
+      background: rgba(10, 12, 18, 0.72);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
     }
 
-    .ton-fallback-btn,
-    .ton-connect-slot button,
-    .ton-connect-slot [data-tc-button="true"] {
-      height: 34px !important;
-      min-height: 34px !important;
-      padding: 0 12px !important;
-      border-radius: 12px !important;
-      border: 1.5px solid #090b10 !important;
-      background: rgba(15, 18, 26, 0.9) !important;
+    .ton-wallet-wrap button,
+    .ton-wallet-wrap [data-tc-button="true"] {
+      height: 30px !important;
+      min-height: 30px !important;
+      padding: 0 11px !important;
+      border-radius: 9px !important;
+      border: 1px solid #050608 !important;
+      background: rgba(16, 19, 28, 0.88) !important;
       color: #ffd76a !important;
       font-size: 11px !important;
       font-weight: 800 !important;
       letter-spacing: 0.4px !important;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55) !important;
       cursor: pointer;
     }
 
-    .ton-connect-slot svg {
-      width: 14px !important;
-      height: 14px !important;
+    .ton-wallet-wrap svg {
+      display: none !important;
     }
 
     .toast {
@@ -711,32 +713,36 @@
       white-space: nowrap;
     }
 
+    /* Прозрачная нижняя панель с кнопками в рамке */
     .bottom-nav {
       position: fixed;
       bottom: 12px;
       left: 14px;
       right: 14px;
-      height: 72px;
-      background: rgba(15, 15, 22, 0.62);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 215, 120, 0.28);
+      height: 70px;
+      background: transparent;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      border: 1px solid rgba(255, 215, 120, 0.34);
       border-radius: 22px;
       display: flex;
       align-items: center;
       justify-content: space-around;
+      gap: 10px;
+      padding: 0 10px;
       z-index: 30;
     }
 
     .nav-btn {
       background: transparent;
-      border: none;
+      border: 1px solid rgba(255, 215, 120, 0.34);
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      width: 68px;
-      height: 58px;
+      flex: 1;
+      max-width: 96px;
+      height: 52px;
       border-radius: 16px;
       color: #ffd76a;
       font-size: 11px;
@@ -745,19 +751,21 @@
     }
 
     .nav-btn img {
-      width: 42px;
-      height: 42px;
+      width: 36px;
+      height: 36px;
       object-fit: contain;
       filter: drop-shadow(0 2px 6px rgba(0,0,0,0.65));
       transition: transform 0.2s, filter 0.2s;
     }
 
     .nav-btn.active {
-      background: rgba(255, 215, 106, 0.14);
+      background: rgba(255, 215, 106, 0.08);
+      border-color: #ffd76a;
+      box-shadow: 0 0 12px rgba(255, 215, 106, 0.28);
     }
     .nav-btn.active img {
-      transform: scale(1.14);
-      filter: drop-shadow(0 0 12px rgba(255, 215, 106, 0.85));
+      transform: scale(1.1);
+      filter: drop-shadow(0 0 10px rgba(255, 215, 106, 0.85));
     }
   </style>
 </head>
@@ -789,7 +797,9 @@
       </button>
     </div>
 
-    <div id="ton-connect-btn" class="ton-connect-slot"></div>
+    <div class="ton-wallet-wrap">
+      <div id="ton-wallet-box"></div>
+    </div>
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -1091,7 +1101,6 @@
         applySelectedHero();
         renderFoldersUI();
         renderShopCatalog();
-        renderFallbackTonButton();
       } catch (_) {}
     }
 
@@ -1137,36 +1146,32 @@
     const MANIFEST_URL = 'https://malabrat327-cmd.github.io/nft-miner-tma/tonconnect-manifest.json';
     let tonConnectUI = null;
 
-    function renderFallbackTonButton() {
-      const slot = document.getElementById('ton-connect-btn');
-      if (!slot) return;
-      const label = connectedWalletAddress ? formatShortAddress(connectedWalletAddress) : 'TON';
-      slot.innerHTML = `<button type="button" class="ton-fallback-btn" id="ton-fallback-btn">${label}</button>`;
-      document.getElementById('ton-fallback-btn')?.addEventListener('click', () => {
-        if (tonConnectUI) {
-          tonConnectUI.openModal().catch(() => showToast('Не удалось открыть окно TonConnect'));
-        } else {
-          initTonConnectUI();
-          showToast('Подключаем TonConnect…');
-        }
-      });
+    function syncWalletButtonLabel() {
+      const btn = document.querySelector('#ton-wallet-box button');
+      if (!btn) return;
+      const addr = tonConnectUI?.wallet?.account?.address || connectedWalletAddress;
+      btn.textContent = addr ? formatShortAddress(addr) : 'TON';
     }
 
-    async function initTonConnectUI() {
-      renderFallbackTonButton();
+    function mountFreshTonConnect() {
+      const box = document.getElementById('ton-wallet-box');
+      if (!box) return;
+      box.innerHTML = '';
+
       const TCUI = window.TON_CONNECT_UI && window.TON_CONNECT_UI.TonConnectUI;
-      if (!TCUI) return;
+      if (!TCUI) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = 'TON';
+        btn.addEventListener('click', () => showToast('Скрипт TonConnect не загрузился'));
+        box.appendChild(btn);
+        return;
+      }
 
-      try {
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 3000);
-        const manifestCheck = await fetch(MANIFEST_URL, { cache: 'no-store', signal: controller.signal });
-        clearTimeout(timer);
-        if (!manifestCheck.ok) return;
-
+      if (!tonConnectUI) {
         tonConnectUI = new TCUI({
           manifestUrl: MANIFEST_URL,
-          buttonRootId: 'ton-connect-btn',
+          buttonRootId: 'ton-wallet-box',
           uiPreferences: { theme: 'DARK' },
           actionsConfiguration: { twaReturnUrl: 'https://t.me/cryptosecret_bot' }
         });
@@ -1174,22 +1179,13 @@
         tonConnectUI.onStatusChange((wallet) => {
           connectedWalletAddress = wallet?.account?.address || null;
           saveState();
-          const btn = document.querySelector('#ton-connect-btn button');
-          if (btn) btn.textContent = connectedWalletAddress ? formatShortAddress(connectedWalletAddress) : 'TON';
+          syncWalletButtonLabel();
           showToast(connectedWalletAddress ? `Подключён: ${formatShortAddress(connectedWalletAddress)}` : 'Кошелёк отключён');
         });
-
-        setTimeout(() => {
-          const btn = document.querySelector('#ton-connect-btn button');
-          if (!btn || /loading|загруз/i.test(btn.textContent || '')) {
-            renderFallbackTonButton();
-          } else if (!connectedWalletAddress) {
-            btn.textContent = 'TON';
-          }
-        }, 2500);
-      } catch (_) {
-        renderFallbackTonButton();
       }
+
+      setTimeout(syncWalletButtonLabel, 80);
+      setTimeout(syncWalletButtonLabel, 400);
     }
 
     function getNeededShards(char) {
@@ -1529,8 +1525,7 @@
     renderFoldersUI();
     initWaterDrops();
     syncWaterVisibility();
-    renderFallbackTonButton();
-    initTonConnectUI();
+    mountFreshTonConnect();
     initLeaderboard();
     loadUserFromFirebase();
   </script>
