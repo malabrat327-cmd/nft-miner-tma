@@ -179,8 +179,10 @@
 
     .ton-connect-slot {
       flex-shrink: 0;
+      min-width: 68px;
     }
 
+    .ton-fallback-btn,
     .ton-connect-slot button,
     .ton-connect-slot [data-tc-button="true"] {
       height: 34px !important;
@@ -188,12 +190,13 @@
       padding: 0 12px !important;
       border-radius: 12px !important;
       border: 1.5px solid #090b10 !important;
-      background: rgba(15, 18, 26, 0.88) !important;
+      background: rgba(15, 18, 26, 0.9) !important;
       color: #ffd76a !important;
       font-size: 11px !important;
       font-weight: 800 !important;
       letter-spacing: 0.4px !important;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55) !important;
+      cursor: pointer;
     }
 
     .ton-connect-slot svg {
@@ -714,9 +717,9 @@
       left: 14px;
       right: 14px;
       height: 72px;
-      background: transparent;
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
+      background: rgba(15, 15, 22, 0.62);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border: 1px solid rgba(255, 215, 120, 0.28);
       border-radius: 22px;
       display: flex;
@@ -736,7 +739,7 @@
       height: 58px;
       border-radius: 16px;
       color: #ffd76a;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 800;
       transition: all 0.2s;
     }
@@ -796,7 +799,12 @@
       <div class="hero-aura"></div>
       <div class="hero-aura-alt"></div>
       <div class="hero-figure-wrap">
-        <img id="hero-img" src="assets/characters/char1.png" alt="Выбранный NFT" />
+        <img
+          id="hero-img"
+          src="assets/characters/char1.png"
+          alt="Выбранный NFT"
+          onerror="this.onerror=null; this.src='assets/icons/nft.png';"
+        />
       </div>
       <div id="hero-badge" class="hero-badge">Обычный • Железный Страж</div>
     </div>
@@ -859,13 +867,13 @@
 
   <nav class="bottom-nav">
     <button class="nav-btn nav-trigger active" data-target="screen-mine" aria-label="Добыча">
-      <img src="assets/icons/mine.png" alt="" />
+      <img src="assets/icons/mine.png" alt="Добыча" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'MINE'}))" />
     </button>
     <button class="nav-btn nav-trigger" data-target="screen-nft" aria-label="NFT">
-      <img src="assets/icons/nft.png" alt="" />
+      <img src="assets/icons/nft.png" alt="NFT" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'NFT'}))" />
     </button>
     <button class="nav-btn nav-trigger" data-target="screen-shop" aria-label="Магазин">
-      <img src="assets/icons/shop.png" alt="" />
+      <img src="assets/icons/shop.png" alt="Магазин" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'SHOP'}))" />
     </button>
   </nav>
 
@@ -903,9 +911,25 @@
     let tgUserId = 'guest';
     let displayName = 'Игрок';
 
+    function setAvatarFallback(initial) {
+      const box = document.getElementById('avatar-box');
+      if (!box) return;
+      if (box.tagName === 'IMG') {
+        const div = document.createElement('div');
+        div.id = 'avatar-box';
+        div.className = 'profile-avatar';
+        div.textContent = initial;
+        box.replaceWith(div);
+      } else {
+        box.textContent = initial;
+      }
+    }
+
     if (tg) {
-      tg.ready();
-      tg.expand();
+      try {
+        tg.ready();
+        tg.expand();
+      } catch (_) {}
       const user = tg.initDataUnsafe && tg.initDataUnsafe.user;
       if (user) {
         tgUserId = String(user.id);
@@ -913,11 +937,16 @@
           ? `@${user.username}`
           : [user.first_name, user.last_name].filter(Boolean).join(' ') || 'Игрок';
         document.getElementById('player-name').textContent = displayName;
-        const avatarBox = document.getElementById('avatar-box');
+        const initial = (user.first_name || 'U')[0].toUpperCase();
+        setAvatarFallback(initial);
         if (user.photo_url) {
-          avatarBox.outerHTML = `<img id="avatar-box" class="profile-avatar" src="${user.photo_url}" alt="Avatar" />`;
-        } else {
-          avatarBox.textContent = (user.first_name || 'U')[0].toUpperCase();
+          const img = document.createElement('img');
+          img.id = 'avatar-box';
+          img.className = 'profile-avatar';
+          img.src = user.photo_url;
+          img.alt = 'Avatar';
+          img.onerror = () => setAvatarFallback(initial);
+          document.getElementById('avatar-box').replaceWith(img);
         }
       }
     }
@@ -931,35 +960,35 @@
     };
 
     const CHARACTERS = [
-      { id: 'char1',  name: 'Железный Страж',       rarity: 'common',    rate: 1 },
-      { id: 'char2',  name: 'Валькирия Шипов',      rarity: 'common',    rate: 1 },
-      { id: 'char3',  name: 'Розовая Фурия',        rarity: 'common',    rate: 1.2 },
-      { id: 'char4',  name: 'Серебряный Клинок',    rarity: 'common',    rate: 1.2 },
-      { id: 'char5',  name: 'Лесной Следопыт',      rarity: 'common',    rate: 1.5 },
-      { id: 'char6',  name: 'Каменный Стражник',    rarity: 'common',    rate: 1.5 },
-      { id: 'char7',  name: 'Грозовой Лучник',      rarity: 'rare',      rate: 2.5 },
-      { id: 'char8',  name: 'Речной Странник',      rarity: 'rare',      rate: 2.5 },
-      { id: 'char9',  name: 'Мшистый Маг',          rarity: 'rare',      rate: 3 },
-      { id: 'char10', name: 'Костяной Рыцарь',      rarity: 'rare',      rate: 3 },
-      { id: 'char11', name: 'Теневой Охотник',      rarity: 'rare',      rate: 3.5 },
-      { id: 'char12', name: 'Янтарный Берсерк',     rarity: 'rare',      rate: 3.5 },
-      { id: 'char13', name: 'Сумеречный Ассасин',   rarity: 'epic',      rate: 5 },
-      { id: 'char14', name: 'Лунная Жрица',         rarity: 'epic',      rate: 5.5 },
-      { id: 'char15', name: 'Кровавый Паладин',     rarity: 'epic',      rate: 6 },
-      { id: 'char16', name: 'Огненный Страж',       rarity: 'epic',      rate: 6.5 },
-      { id: 'char17', name: 'Вихрь Клинка',         rarity: 'epic',      rate: 7 },
-      { id: 'char18', name: 'Ведьма Чащи',          rarity: 'epic',      rate: 7.5 },
-      { id: 'char19', name: 'Золотой Воевода',      rarity: 'legendary', rate: 10 },
-      { id: 'char20', name: 'Король Бури',          rarity: 'legendary', rate: 11 },
-      { id: 'char21', name: 'Повелитель Корней',    rarity: 'legendary', rate: 12 },
-      { id: 'char22', name: 'Солнечный Крестоносец',rarity: 'legendary', rate: 13 },
-      { id: 'char23', name: 'Хранитель Безмолвия',  rarity: 'legendary', rate: 14 },
-      { id: 'char24', name: 'Призрачный Император', rarity: 'legendary', rate: 15 },
-      { id: 'char25', name: 'Алый Разрушитель',     rarity: 'mythic',    rate: 20 },
-      { id: 'char26', name: 'Владыка Бездны',       rarity: 'mythic',    rate: 22 },
-      { id: 'char27', name: 'Небесный Серафим',     rarity: 'mythic',    rate: 25 },
-      { id: 'char28', name: 'Тёмный Архонт',        rarity: 'mythic',    rate: 28 },
-      { id: 'char29', name: 'Вечный Титан',         rarity: 'mythic',    rate: 30 }
+      { id: 'char1',  name: 'Железный Страж',        rarity: 'common',    rate: 1 },
+      { id: 'char2',  name: 'Валькирия Шипов',       rarity: 'common',    rate: 1 },
+      { id: 'char3',  name: 'Розовая Фурия',         rarity: 'common',    rate: 1.2 },
+      { id: 'char4',  name: 'Серебряный Клинок',     rarity: 'common',    rate: 1.2 },
+      { id: 'char5',  name: 'Лесной Следопыт',       rarity: 'common',    rate: 1.5 },
+      { id: 'char6',  name: 'Каменный Стражник',     rarity: 'common',    rate: 1.5 },
+      { id: 'char7',  name: 'Грозовой Лучник',       rarity: 'rare',      rate: 2.5 },
+      { id: 'char8',  name: 'Речной Странник',       rarity: 'rare',      rate: 2.5 },
+      { id: 'char9',  name: 'Мшистый Маг',           rarity: 'rare',      rate: 3 },
+      { id: 'char10', name: 'Костяной Рыцарь',       rarity: 'rare',      rate: 3 },
+      { id: 'char11', name: 'Теневой Охотник',       rarity: 'rare',      rate: 3.5 },
+      { id: 'char12', name: 'Янтарный Берсерк',      rarity: 'rare',      rate: 3.5 },
+      { id: 'char13', name: 'Сумеречный Ассасин',    rarity: 'epic',      rate: 5 },
+      { id: 'char14', name: 'Лунная Жрица',          rarity: 'epic',      rate: 5.5 },
+      { id: 'char15', name: 'Кровавый Паладин',      rarity: 'epic',      rate: 6 },
+      { id: 'char16', name: 'Огненный Страж',        rarity: 'epic',      rate: 6.5 },
+      { id: 'char17', name: 'Вихрь Клинка',          rarity: 'epic',      rate: 7 },
+      { id: 'char18', name: 'Ведьма Чащи',           rarity: 'epic',      rate: 7.5 },
+      { id: 'char19', name: 'Золотой Воевода',       rarity: 'legendary', rate: 10 },
+      { id: 'char20', name: 'Король Бури',           rarity: 'legendary', rate: 11 },
+      { id: 'char21', name: 'Повелитель Корней',     rarity: 'legendary', rate: 12 },
+      { id: 'char22', name: 'Солнечный Крестоносец', rarity: 'legendary', rate: 13 },
+      { id: 'char23', name: 'Хранитель Безмолвия',   rarity: 'legendary', rate: 14 },
+      { id: 'char24', name: 'Призрачный Император',  rarity: 'legendary', rate: 15 },
+      { id: 'char25', name: 'Алый Разрушитель',      rarity: 'mythic',    rate: 20 },
+      { id: 'char26', name: 'Владыка Бездны',        rarity: 'mythic',    rate: 22 },
+      { id: 'char27', name: 'Небесный Серафим',      rarity: 'mythic',    rate: 25 },
+      { id: 'char28', name: 'Тёмный Архонт',         rarity: 'mythic',    rate: 28 },
+      { id: 'char29', name: 'Вечный Титан',          rarity: 'mythic',    rate: 30 }
     ];
 
     let ownedIds = JSON.parse(localStorage.getItem('ownedNftIds') || '["char1"]');
@@ -992,18 +1021,6 @@
       if (!rawAddress) return 'TON';
       if (rawAddress.length <= 10) return rawAddress;
       return `${rawAddress.slice(0, 4)}…${rawAddress.slice(-3)}`;
-    }
-
-    function applyTonButtonLabel(address) {
-      const slot = document.getElementById('ton-connect-btn');
-      if (!slot) return;
-      const label = address ? formatShortAddress(address) : 'TON';
-      const nodes = slot.querySelectorAll('span, div');
-      nodes.forEach((node) => {
-        if (node.children.length === 0 && node.textContent && /connect|wallet|ton/i.test(node.textContent.trim())) {
-          node.textContent = label;
-        }
-      });
     }
 
     function computeRating() {
@@ -1054,13 +1071,13 @@
           await syncUserToFirebase();
           return;
         }
-        const data = snap.val();
+        const data = snap.val() || {};
         if (Array.isArray(data.ownedIds) && data.ownedIds.length) {
           ownedIds = data.ownedIds.includes('char1') ? data.ownedIds : ['char1', ...data.ownedIds];
         }
         if (data.fragments && typeof data.fragments === 'object') fragments = data.fragments;
-        if (typeof data.balance === 'number') balance = data.balance;
-        if (typeof data.dupBonusRate === 'number') dupBonusRate = data.dupBonusRate;
+        if (typeof data.balance === 'number' && !Number.isNaN(data.balance)) balance = data.balance;
+        if (typeof data.dupBonusRate === 'number' && !Number.isNaN(data.dupBonusRate)) dupBonusRate = data.dupBonusRate;
         if (data.selectedId && ownedIds.includes(data.selectedId)) selectedId = data.selectedId;
         if (data.walletAddress) connectedWalletAddress = data.walletAddress;
 
@@ -1074,6 +1091,7 @@
         applySelectedHero();
         renderFoldersUI();
         renderShopCatalog();
+        renderFallbackTonButton();
       } catch (_) {}
     }
 
@@ -1119,40 +1137,59 @@
     const MANIFEST_URL = 'https://malabrat327-cmd.github.io/nft-miner-tma/tonconnect-manifest.json';
     let tonConnectUI = null;
 
-    function initTonConnectUI() {
-      const TCUI = window.TON_CONNECT_UI && window.TON_CONNECT_UI.TonConnectUI;
-      if (!TCUI) {
-        showToast('TonConnect UI не загрузился');
-        return;
-      }
-
-      tonConnectUI = new TCUI({
-        manifestUrl: MANIFEST_URL,
-        buttonRootId: 'ton-connect-btn',
-        uiPreferences: {
-          theme: 'DARK'
-        },
-        actionsConfiguration: {
-          twaReturnUrl: 'https://t.me/cryptosecret_bot'
+    function renderFallbackTonButton() {
+      const slot = document.getElementById('ton-connect-btn');
+      if (!slot) return;
+      const label = connectedWalletAddress ? formatShortAddress(connectedWalletAddress) : 'TON';
+      slot.innerHTML = `<button type="button" class="ton-fallback-btn" id="ton-fallback-btn">${label}</button>`;
+      document.getElementById('ton-fallback-btn')?.addEventListener('click', () => {
+        if (tonConnectUI) {
+          tonConnectUI.openModal().catch(() => showToast('Не удалось открыть окно TonConnect'));
+        } else {
+          initTonConnectUI();
+          showToast('Подключаем TonConnect…');
         }
       });
+    }
 
-      const slot = document.getElementById('ton-connect-btn');
-      const observer = new MutationObserver(() => {
-        applyTonButtonLabel(tonConnectUI?.wallet?.account?.address || connectedWalletAddress);
-      });
-      if (slot) {
-        observer.observe(slot, { childList: true, subtree: true });
+    async function initTonConnectUI() {
+      renderFallbackTonButton();
+      const TCUI = window.TON_CONNECT_UI && window.TON_CONNECT_UI.TonConnectUI;
+      if (!TCUI) return;
+
+      try {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 3000);
+        const manifestCheck = await fetch(MANIFEST_URL, { cache: 'no-store', signal: controller.signal });
+        clearTimeout(timer);
+        if (!manifestCheck.ok) return;
+
+        tonConnectUI = new TCUI({
+          manifestUrl: MANIFEST_URL,
+          buttonRootId: 'ton-connect-btn',
+          uiPreferences: { theme: 'DARK' },
+          actionsConfiguration: { twaReturnUrl: 'https://t.me/cryptosecret_bot' }
+        });
+
+        tonConnectUI.onStatusChange((wallet) => {
+          connectedWalletAddress = wallet?.account?.address || null;
+          saveState();
+          const btn = document.querySelector('#ton-connect-btn button');
+          if (btn) btn.textContent = connectedWalletAddress ? formatShortAddress(connectedWalletAddress) : 'TON';
+          showToast(connectedWalletAddress ? `Подключён: ${formatShortAddress(connectedWalletAddress)}` : 'Кошелёк отключён');
+        });
+
+        setTimeout(() => {
+          const btn = document.querySelector('#ton-connect-btn button');
+          if (!btn || /loading|загруз/i.test(btn.textContent || '')) {
+            renderFallbackTonButton();
+          } else if (!connectedWalletAddress) {
+            btn.textContent = 'TON';
+          }
+        }, 2500);
+      } catch (_) {
+        renderFallbackTonButton();
       }
-      setTimeout(() => applyTonButtonLabel(tonConnectUI?.wallet?.account?.address || connectedWalletAddress), 120);
-
-      tonConnectUI.onStatusChange((wallet) => {
-        const addr = wallet?.account?.address || null;
-        connectedWalletAddress = addr;
-        saveState();
-        applyTonButtonLabel(addr);
-        showToast(addr ? `Подключён: ${formatShortAddress(addr)}` : 'Кошелёк отключён');
-      });
     }
 
     function getNeededShards(char) {
@@ -1320,7 +1357,8 @@
       const r = RARITIES[char.rarity];
       const stage = document.getElementById('hero-stage');
       stage.className = `hero-stage ${r.className}`;
-      document.getElementById('hero-img').src = `assets/characters/${char.id}.png`;
+      const heroImg = document.getElementById('hero-img');
+      heroImg.src = `assets/characters/${char.id}.png`;
       document.getElementById('hero-badge').textContent = `${r.badge} • ${char.name}`;
       localStorage.setItem('selectedNftId', char.id);
     }
@@ -1347,7 +1385,7 @@
 
       card.innerHTML = `
         <div class="nft-img-wrap">
-          <img src="assets/characters/${char.id}.png" alt="${char.name}" loading="lazy" />
+          <img src="assets/characters/${char.id}.png" alt="${char.name}" loading="lazy" onerror="this.onerror=null;this.src='assets/icons/nft.png';" />
           ${overlayHtml}
         </div>
         <div class="nft-meta">
@@ -1487,11 +1525,12 @@
       if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
     });
 
-    initTonConnectUI();
-    initWaterDrops();
-    syncWaterVisibility();
     applySelectedHero();
     renderFoldersUI();
+    initWaterDrops();
+    syncWaterVisibility();
+    renderFallbackTonButton();
+    initTonConnectUI();
     initLeaderboard();
     loadUserFromFirebase();
   </script>
