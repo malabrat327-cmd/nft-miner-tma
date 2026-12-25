@@ -177,28 +177,30 @@
       filter: drop-shadow(0 0 8px rgba(255, 210, 77, 0.9));
     }
 
-    /* Маленькая кнопка TonConnect в чёрной рамке */
     .ton-wallet-wrap {
       flex-shrink: 0;
-      padding: 2px;
-      border-radius: 12px;
-      border: 1.5px solid #050608;
-      background: rgba(10, 12, 18, 0.72);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
+      border-radius: 999px;
+      border: 1px solid rgba(255, 215, 120, 0.38);
+      background: rgba(15, 15, 22, 0.58);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
     }
 
     .ton-wallet-wrap button,
     .ton-wallet-wrap [data-tc-button="true"] {
-      height: 30px !important;
-      min-height: 30px !important;
-      padding: 0 11px !important;
-      border-radius: 9px !important;
-      border: 1px solid #050608 !important;
-      background: rgba(16, 19, 28, 0.88) !important;
+      height: 34px !important;
+      min-height: 34px !important;
+      padding: 0 13px !important;
+      border-radius: 999px !important;
+      border: none !important;
+      background: transparent !important;
       color: #ffd76a !important;
       font-size: 11px !important;
       font-weight: 800 !important;
       letter-spacing: 0.4px !important;
+      box-shadow: none !important;
       cursor: pointer;
     }
 
@@ -713,7 +715,6 @@
       white-space: nowrap;
     }
 
-    /* Прозрачная нижняя панель с кнопками в рамке */
     .bottom-nav {
       position: fixed;
       bottom: 12px;
@@ -735,7 +736,8 @@
 
     .nav-btn {
       background: transparent;
-      border: 1px solid rgba(255, 215, 120, 0.34);
+      border: none;
+      box-shadow: none;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -759,12 +761,12 @@
     }
 
     .nav-btn.active {
-      background: rgba(255, 215, 106, 0.08);
-      border-color: #ffd76a;
-      box-shadow: 0 0 12px rgba(255, 215, 106, 0.28);
+      background: transparent;
+      border: none;
+      box-shadow: none;
     }
     .nav-btn.active img {
-      transform: scale(1.1);
+      transform: scale(1.12);
       filter: drop-shadow(0 0 10px rgba(255, 215, 106, 0.85));
     }
   </style>
