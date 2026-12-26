@@ -29,28 +29,15 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      background: url("assets/bg.jpg") center / cover no-repeat;
+      background: #0d0d12 center / cover no-repeat;
       z-index: -2;
     }
+
     .bg-overlay {
       position: fixed;
       inset: 0;
-      background: radial-gradient(circle at 50% 58%, rgba(0,0,0,0.05), rgba(0,0,0,0.62));
+      background: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.55));
       z-index: -1;
-    }
-
-    #water-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 1;
-      transition: opacity 0.18s ease;
-    }
-    #water-canvas.hidden {
-      opacity: 0;
-      visibility: hidden;
     }
 
     .top-bar {
@@ -113,7 +100,7 @@
       font-size: 13px;
       font-weight: 700;
       color: #fff;
-      max-width: 120px;
+      max-width: 140px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -140,11 +127,6 @@
 
     .top-trophy-btn:active {
       transform: scale(0.92);
-    }
-
-    .top-trophy-btn.active img {
-      transform: scale(1.12);
-      filter: drop-shadow(0 0 12px rgba(125, 211, 252, 0.95));
     }
 
     .top-trophy-btn img {
@@ -213,565 +195,18 @@
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
       transition: opacity 0.22s ease, transform 0.22s ease;
     }
+
     .toast.show {
       opacity: 1;
       transform: translate3d(-50%, 0, 0);
     }
 
-    .screen {
+    #game-root {
       position: fixed;
       inset: 0;
-      display: none;
-      flex-direction: column;
-      padding-top: 84px;
-      padding-bottom: 96px;
-      overflow: hidden;
-    }
-    .screen.active {
-      display: flex;
-    }
-
-    #screen-mine {
-      align-items: center;
-      justify-content: flex-end;
-      padding-top: 84px;
-      padding-bottom: 102px;
-    }
-
-    .hero-stage {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      width: min(88vw, 360px);
-      cursor: pointer;
-      --rarity-color: #9ca3af;
-      --rarity-neon-alt: #38bdf8;
-      --rarity-glow: rgba(156, 163, 175, 0.42);
-      --rarity-glow-alt: rgba(56, 189, 248, 0.36);
-    }
-
-    @keyframes auraCrossfadeA {
-      0%, 100% { opacity: 0.55; transform: translate3d(-50%, 0, 0) scale(0.97); }
-      50% { opacity: 0.16; transform: translate3d(-50%, 0, 0) scale(1.03); }
-    }
-
-    @keyframes auraCrossfadeB {
-      0%, 100% { opacity: 0.18; transform: translate3d(-50%, 0, 0) scale(1.03); }
-      50% { opacity: 0.58; transform: translate3d(-50%, 0, 0) scale(0.98); }
-    }
-
-    @keyframes rimBreath {
-      0%, 100% { opacity: 0.72; }
-      50% { opacity: 1; }
-    }
-
-    @keyframes neonBadgePulse {
-      0%, 100% { box-shadow: 0 0 8px var(--rarity-glow); }
-      50% { box-shadow: 0 0 14px var(--rarity-glow-alt); }
-    }
-
-    @keyframes heroBreathing {
-      0%, 100% {
-        transform: translate3d(0, 0, 0) scaleX(1) scaleY(1);
-      }
-      50% {
-        transform: translate3d(0, -3px, 0) scaleX(0.992) scaleY(1.016);
-      }
-    }
-
-    .hero-aura,
-    .hero-aura-alt {
-      position: absolute;
-      left: 50%;
-      top: 22%;
-      width: 72%;
-      height: 54%;
-      border-radius: 50%;
-      filter: blur(28px);
-      pointer-events: none;
-      z-index: 0;
-      will-change: transform, opacity;
-    }
-
-    .hero-aura {
-      background: radial-gradient(circle, var(--rarity-glow) 0%, rgba(0, 0, 0, 0) 74%);
-      animation: auraCrossfadeA 6s ease-in-out infinite;
-    }
-
-    .hero-aura-alt {
-      background: radial-gradient(circle, var(--rarity-glow-alt) 0%, rgba(0, 0, 0, 0) 76%);
-      animation: auraCrossfadeB 6s ease-in-out infinite;
-    }
-
-    .hero-figure-wrap {
-      position: relative;
-      z-index: 2;
-      width: min(82vw, 336px);
-      aspect-ratio: 3 / 4;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      transform-origin: center bottom;
-      transition: transform 0.14s ease;
-      will-change: transform;
-    }
-
-    .hero-figure-wrap::after {
-      content: "";
-      position: absolute;
-      inset: 6% 10% 4%;
-      border-radius: 46%;
-      background: radial-gradient(ellipse at 50% 48%, var(--rarity-glow-alt) 0%, rgba(0, 0, 0, 0) 72%);
-      filter: blur(22px);
-      animation: rimBreath 5s ease-in-out infinite;
-      pointer-events: none;
-      z-index: -1;
-      will-change: opacity;
-    }
-
-    .hero-figure-wrap img {
       width: 100%;
       height: 100%;
-      object-fit: contain;
-      object-position: center bottom;
-      display: block;
-      transform-origin: center bottom;
-      animation: heroBreathing 4.6s ease-in-out infinite;
-      will-change: transform;
-      -webkit-mask-image: radial-gradient(ellipse 78% 88% at 50% 49%, #000 72%, rgba(0, 0, 0, 0.48) 90%, transparent 100%);
-      mask-image: radial-gradient(ellipse 78% 88% at 50% 49%, #000 72%, rgba(0, 0, 0, 0.48) 90%, transparent 100%);
-      filter: drop-shadow(0 0 8px var(--rarity-glow));
-    }
-
-    .hero-stage:active .hero-figure-wrap {
-      transform: scale(0.975);
-    }
-
-    .hero-badge {
-      position: relative;
-      z-index: 3;
-      margin-top: 10px;
-      padding: 7px 16px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.45px;
-      text-align: center;
-      color: var(--rarity-color);
-      background: rgba(12, 12, 18, 0.78);
-      border: 1px solid var(--rarity-color);
-      animation: neonBadgePulse 4.5s ease-in-out infinite;
-      backdrop-filter: blur(8px);
-      text-transform: uppercase;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 100%;
-    }
-
-    #screen-nft {
-      padding-left: 12px;
-      padding-right: 12px;
-    }
-
-    .folder-menu {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    .folder-card-btn {
-      padding: 13px 11px;
-      border-radius: 15px;
-      border: 1px solid rgba(255, 215, 110, 0.32);
-      background: rgba(15, 15, 22, 0.78);
-      backdrop-filter: blur(10px);
-      color: #fff;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 4px;
-      text-align: left;
-    }
-
-    .folder-card-btn.active {
-      border-color: #ffd56b;
-      background: linear-gradient(145deg, rgba(255, 226, 138, 0.22), rgba(212, 175, 55, 0.14));
-      box-shadow: 0 0 16px rgba(255, 215, 106, 0.28);
-    }
-
-    .folder-card-title { font-size: 13px; font-weight: 800; color: #ffd76a; }
-    .folder-card-sub { font-size: 11px; color: #d1d5db; }
-
-    .folder-toolbar {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-      padding: 7px 10px;
-      border-radius: 12px;
-      background: rgba(15, 15, 22, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      font-size: 11px;
-    }
-    .folder-toolbar.visible { display: flex; }
-
-    .close-folder-btn {
-      padding: 4px 9px;
-      border-radius: 8px;
-      border: 1px solid rgba(255, 215, 110, 0.38);
-      background: rgba(255, 255, 255, 0.08);
-      color: #ffd76a;
-      font-size: 10px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .nft-scroll {
-      flex: 1;
-      overflow-y: auto;
-      padding-bottom: 16px;
-    }
-
-    .nft-hint-box {
-      background: rgba(15, 15, 22, 0.68);
-      border: 1px dashed rgba(255, 215, 110, 0.32);
-      border-radius: 16px;
-      padding: 20px 16px;
-      text-align: center;
-      color: #d1d5db;
-      font-size: 12px;
-      line-height: 1.5;
-    }
-
-    .nft-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
-    }
-
-    .nft-card {
-      background: rgba(15, 15, 22, 0.8);
-      backdrop-filter: blur(6px);
-      border-radius: 10px;
-      padding: 4px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      border: 1.5px solid var(--rarity-color, #9ca3af);
-      box-shadow: 0 0 8px var(--rarity-glow, rgba(156,163,175,0.2));
-      min-width: 0;
-    }
-
-    .nft-card.selected {
-      box-shadow: 0 0 12px rgba(255, 215, 90, 0.72);
-      border-color: #ffd76a;
-    }
-
-    .nft-card.assembling {
-      border-style: dashed;
-      background: rgba(10, 15, 18, 0.88);
-      box-shadow: none;
-    }
-
-    .nft-img-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 3 / 4;
-      border-radius: 7px;
-      overflow: hidden;
-      background: radial-gradient(circle at 50% 45%, rgba(22, 42, 34, 0.6), rgba(4, 6, 8, 0.96));
-    }
-
-    .nft-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .nft-card.assembling .nft-img-wrap img {
-      filter: grayscale(0.75) brightness(0.45) contrast(1.15);
-    }
-
-    .frag-overlay {
-      position: absolute;
-      left: 3px;
-      right: 3px;
-      bottom: 3px;
-      padding: 3px 4px;
-      border-radius: 6px;
-      background: rgba(8, 12, 16, 0.9);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .frag-text {
-      font-size: 8.5px;
-      font-weight: 700;
-      color: #f3f4f6;
-      display: flex;
-      justify-content: space-between;
-      gap: 2px;
-    }
-
-    .frag-bar {
-      width: 100%;
-      height: 3.5px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
-      overflow: hidden;
-    }
-
-    .frag-bar > i {
-      display: block;
-      height: 100%;
-      background: linear-gradient(90deg, var(--rarity-color), #ffd76a);
-      border-radius: 999px;
-    }
-
-    .nft-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 1px;
-      font-size: 9.5px;
-      line-height: 1.15;
-    }
-
-    .nft-name {
-      font-weight: 700;
-      color: #fff;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .nft-rate {
-      color: #ffd56b;
-      font-weight: 600;
-      font-size: 9px;
-    }
-
-    .equip-btn {
-      width: 100%;
-      padding: 5px 3px;
-      border-radius: 6px;
-      border: none;
-      font-size: 9px;
-      font-weight: 700;
-      cursor: pointer;
-      background: rgba(255, 255, 255, 0.14);
-      color: #fff;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .nft-card.selected .equip-btn {
-      background: linear-gradient(135deg, #ffe28a, #d4af37);
-      color: #140f02;
-    }
-    .nft-card.assembling .equip-btn {
-      background: rgba(56, 189, 248, 0.18);
-      color: #bae6fd;
-      border: 1px solid rgba(56, 189, 248, 0.42);
-    }
-
-    .r-common { --rarity-color: #cbd5e1; --rarity-neon-alt: #38bdf8; --rarity-glow: rgba(203, 213, 225, 0.42); --rarity-glow-alt: rgba(56, 189, 248, 0.36); color: #e2e8f0; }
-    .r-rare { --rarity-color: #38bdf8; --rarity-neon-alt: #22d3ee; --rarity-glow: rgba(56, 189, 248, 0.48); --rarity-glow-alt: rgba(34, 211, 238, 0.44); color: #7dd3fc; }
-    .r-epic { --rarity-color: #c084fc; --rarity-neon-alt: #e879f9; --rarity-glow: rgba(192, 132, 252, 0.52); --rarity-glow-alt: rgba(232, 121, 249, 0.46); color: #e9d5ff; }
-    .r-legendary { --rarity-color: #fbbf24; --rarity-neon-alt: #fb923c; --rarity-glow: rgba(251, 191, 36, 0.54); --rarity-glow-alt: rgba(251, 146, 60, 0.46); color: #fde68a; }
-    .r-mythic { --rarity-color: #f43f5e; --rarity-neon-alt: #a855f7; --rarity-glow: rgba(244, 63, 94, 0.56); --rarity-glow-alt: rgba(168, 85, 247, 0.48); color: #fda4af; }
-
-    #screen-shop,
-    #screen-top {
-      padding: 84px 12px 96px;
-      overflow-y: auto;
-    }
-    .shop-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      max-width: 520px;
-      width: 100%;
-      margin: 0 auto;
-    }
-    .shop-card {
-      background: rgba(15, 15, 22, 0.78);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 215, 110, 0.34);
-      border-radius: 16px;
-      padding: 14px;
-      text-align: left;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .shop-card h4 { color: #ffd76a; font-size: 14px; }
-    .shop-card p { font-size: 12px; color: #d1d5db; line-height: 1.4; }
-    .shop-btn {
-      align-self: flex-start;
-      padding: 8px 14px;
-      border-radius: 10px;
-      border: none;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      background: linear-gradient(135deg, #ffe28a, #d4af37);
-      color: #140f02;
-    }
-    .shop-btn.secondary {
-      background: rgba(56, 189, 248, 0.18);
-      color: #bae6fd;
-      border: 1px solid rgba(56, 189, 248, 0.45);
-    }
-
-    .shop-catalog-panel {
-      display: none;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 4px;
-    }
-    .shop-catalog-panel.open { display: flex; }
-
-    .shop-filters {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      scrollbar-width: none;
-    }
-    .shop-filters::-webkit-scrollbar { display: none; }
-
-    .filter-btn {
-      flex-shrink: 0;
-      padding: 6px 11px;
-      border-radius: 999px;
-      border: 1px solid rgba(255,255,255,0.2);
-      background: rgba(15, 15, 22, 0.65);
-      color: #ddd;
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .filter-btn.active {
-      border-color: #ffd56b;
-      color: #140f02;
-      background: linear-gradient(135deg, #ffe28a, #d4af37);
-    }
-
-    .lb-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      max-width: 520px;
-      width: 100%;
-      margin: 0 auto;
-    }
-    .lb-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 11px 13px;
-      border-radius: 14px;
-      background: rgba(15, 15, 22, 0.8);
-      border: 1px solid rgba(255, 215, 110, 0.28);
-      font-size: 12px;
-    }
-    .lb-left {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      min-width: 0;
-    }
-    .lb-rank {
-      width: 24px;
-      font-weight: 800;
-      color: #ffd76a;
-      flex-shrink: 0;
-    }
-    .lb-user {
-      font-weight: 700;
-      color: #fff;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .lb-wallet {
-      font-size: 10px;
-      color: #93c5fd;
-    }
-    .lb-score {
-      font-weight: 800;
-      color: #fde68a;
-      white-space: nowrap;
-    }
-
-    .bottom-nav {
-      position: fixed;
-      bottom: 12px;
-      left: 14px;
-      right: 14px;
-      height: 76px;
-      background: transparent;
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      border: 1px solid rgba(255, 215, 120, 0.34);
-      border-radius: 22px;
-      display: flex;
-      align-items: center;
-      justify-content: space-around;
-      gap: 10px;
-      padding: 0 10px;
-      z-index: 30;
-    }
-
-    .nav-btn {
-      background: transparent;
-      border: none;
-      box-shadow: none;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      flex: 1;
-      max-width: 104px;
-      height: 62px;
-      border-radius: 16px;
-      color: #ffd76a;
-      font-size: 11px;
-      font-weight: 800;
-      transition: all 0.2s;
-    }
-
-    .nav-btn img {
-      width: 48px;
-      height: 48px;
-      object-fit: contain;
-      filter: drop-shadow(0 2px 6px rgba(0,0,0,0.65));
-      transition: transform 0.2s, filter 0.2s;
-    }
-
-    .nav-btn[data-target="screen-shop"] img {
-      width: 96px;
-      height: 96px;
-      max-width: none;
-    }
-
-    .nav-btn.active {
-      background: transparent;
-      border: none;
-      box-shadow: none;
-    }
-    .nav-btn.active img {
-      transform: scale(1.1);
-      filter: drop-shadow(0 0 10px rgba(255, 215, 106, 0.85));
+      z-index: 1;
     }
   </style>
 </head>
@@ -779,7 +214,6 @@
 
   <div id="bg-image" aria-hidden="true"></div>
   <div class="bg-overlay"></div>
-  <canvas id="water-canvas" aria-hidden="true"></canvas>
 
   <div class="top-bar">
     <div class="profile-row">
@@ -790,7 +224,7 @@
         </div>
       </div>
 
-      <button id="top-trophy-btn" class="top-trophy-btn nav-trigger" data-target="screen-top" type="button" aria-label="Рейтинг ТОП">
+      <button id="top-trophy-btn" class="top-trophy-btn" type="button" aria-label="Рейтинг ТОП">
         <img
           id="trophy-img"
           src="assets/cubok.png"
@@ -810,122 +244,30 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <div id="screen-mine" class="screen active">
-    <div class="hero-stage r-common" id="hero-stage">
-      <div class="hero-aura"></div>
-      <div class="hero-aura-alt"></div>
-      <div class="hero-figure-wrap">
-        <img
-          id="hero-img"
-          src="assets/characters/char1.png"
-          alt="Выбранный NFT"
-          onerror="this.onerror=null; this.src='assets/icons/nft.png';"
-        />
-      </div>
-      <div id="hero-badge" class="hero-badge">Обычный • Железный Страж</div>
-    </div>
-  </div>
-
-  <div id="screen-nft" class="screen">
-    <div class="folder-menu">
-      <button class="folder-card-btn" data-folder="owned" id="folder-btn-owned">
-        <span class="folder-card-title">Мои NFT</span>
-        <span class="folder-card-sub" id="folder-sub-owned">Собрано: 1</span>
-      </button>
-      <button class="folder-card-btn" data-folder="assembly" id="folder-btn-assembly">
-        <span class="folder-card-title">NFT на сборке</span>
-        <span class="folder-card-sub" id="folder-sub-assembly">Фрагменты: 28</span>
-      </button>
-    </div>
-
-    <div class="folder-toolbar" id="folder-toolbar">
-      <span id="folder-status">Папка</span>
-      <button class="close-folder-btn" id="close-folder-btn">Скрыть</button>
-    </div>
-
-    <div class="nft-scroll" id="nft-folder-view">
-      <div class="nft-hint-box">
-        Папки скрыты до выбора. Нажмите <b>Мои NFT</b> или <b>NFT на сборке</b>. Полный каталог перенесён в <b>Магазин</b>.
-      </div>
-    </div>
-  </div>
-
-  <div id="screen-shop" class="screen">
-    <div class="shop-grid">
-      <div class="shop-card">
-        <h4>Папка «Каталог NFT» (29)</h4>
-        <p>Все персонажи перенесены сюда. Выкупайте фрагменты за NFT или переходите в сборку.</p>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button class="shop-btn" id="toggle-catalog-btn">Открыть папку NFT</button>
-          <button class="shop-btn secondary" id="go-assembly-btn">К «NFT на сборке»</button>
-        </div>
-      </div>
-
-      <div class="shop-catalog-panel" id="shop-catalog-panel">
-        <div class="shop-filters" id="shop-filters">
-          <button class="filter-btn active" data-filter="all">Все (29)</button>
-          <button class="filter-btn" data-filter="common">Обычные</button>
-          <button class="filter-btn" data-filter="rare">Редкие</button>
-          <button class="filter-btn" data-filter="epic">Эпические</button>
-          <button class="filter-btn" data-filter="legendary">Легендарные</button>
-          <button class="filter-btn" data-filter="mythic">Мифические</button>
-        </div>
-        <div class="nft-grid" id="shop-catalog-grid"></div>
-      </div>
-    </div>
-  </div>
-
-  <div id="screen-top" class="screen">
-    <div class="lb-list" id="leaderboard-list">
-      <div class="nft-hint-box">Загрузка рейтинга…</div>
-    </div>
-  </div>
-
-  <nav class="bottom-nav">
-    <button class="nav-btn nav-trigger active" data-target="screen-mine" aria-label="Добыча">
-      <img src="assets/icons/mine.png" alt="Добыча" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'MINE'}))" />
-    </button>
-    <button class="nav-btn nav-trigger" data-target="screen-nft" aria-label="NFT">
-      <img src="assets/icons/nft.png" alt="NFT" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'NFT'}))" />
-    </button>
-    <button class="nav-btn nav-trigger" data-target="screen-shop" aria-label="Магазин">
-      <img src="assets/icons/shop.png" alt="Магазин" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'SHOP'}))" />
-    </button>
-  </nav>
+  <main id="game-root"></main>
 
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-    import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
-    import {
-      getDatabase,
-      ref,
-      get,
-      update,
-      onValue,
-      query,
-      orderByChild,
-      limitToLast,
-      serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyB-3VCuES9y_JEBlwr94zB4xbOjCALxlUU",
-      authDomain: "nft-miner-tma-461dc.firebaseapp.com",
-      databaseURL: "https://nft-miner-tma-461dc-default-rtdb.firebaseio.com",
-      projectId: "nft-miner-tma-461dc",
-      storageBucket: "nft-miner-tma-461dc.firebasestorage.app",
-      messagingSenderId: "499594335157",
-      appId: "1:499594335157:web:3ce76fb5588a58f6e5fffc",
-      measurementId: "G-8W6DJZJ4YV"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    try { getAnalytics(app); } catch (_) {}
-    const db = getDatabase(app);
-
+    const MANIFEST_URL = 'https://malabrat327-cmd.github.io/nft-miner-tma/tonconnect-manifest.json';
     const tg = window.Telegram && window.Telegram.WebApp;
-    let tgUserId = 'guest';
-    let displayName = 'Игрок';
+
+    let connectedWalletAddress = localStorage.getItem('tonWalletAddress') || null;
+    let tonConnectUI = null;
+    let toastTimer = null;
+
+    function showToast(text) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = text;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+    }
+
+    function formatShortAddress(rawAddress) {
+      if (!rawAddress) return 'TON';
+      if (rawAddress.length <= 10) return rawAddress;
+      return `${rawAddress.slice(0, 4)}…${rawAddress.slice(-3)}`;
+    }
 
     function setAvatarFallback(initial) {
       const box = document.getElementById('avatar-box');
@@ -941,216 +283,34 @@
       }
     }
 
-    if (tg) {
+    function initTelegramProfile() {
+      if (!tg) return;
       try {
         tg.ready();
         tg.expand();
       } catch (_) {}
+
       const user = tg.initDataUnsafe && tg.initDataUnsafe.user;
-      if (user) {
-        tgUserId = String(user.id);
-        displayName = user.username
-          ? `@${user.username}`
-          : [user.first_name, user.last_name].filter(Boolean).join(' ') || 'Игрок';
-        document.getElementById('player-name').textContent = displayName;
-        const initial = (user.first_name || 'U')[0].toUpperCase();
-        setAvatarFallback(initial);
-        if (user.photo_url) {
-          const img = document.createElement('img');
-          img.id = 'avatar-box';
-          img.className = 'profile-avatar';
-          img.src = user.photo_url;
-          img.alt = 'Avatar';
-          img.onerror = () => setAvatarFallback(initial);
-          document.getElementById('avatar-box').replaceWith(img);
-        }
+      if (!user) return;
+
+      const displayName = user.username
+        ? `@${user.username}`
+        : [user.first_name, user.last_name].filter(Boolean).join(' ') || 'Игрок';
+      document.getElementById('player-name').textContent = displayName;
+
+      const initial = (user.first_name || 'U')[0].toUpperCase();
+      setAvatarFallback(initial);
+
+      if (user.photo_url) {
+        const img = document.createElement('img');
+        img.id = 'avatar-box';
+        img.className = 'profile-avatar';
+        img.src = user.photo_url;
+        img.alt = 'Avatar';
+        img.onerror = () => setAvatarFallback(initial);
+        document.getElementById('avatar-box').replaceWith(img);
       }
     }
-
-    const RARITIES = {
-      common:    { badge: 'Обычный',     className: 'r-common',    shards: 3,  shardCost: 40 },
-      rare:      { badge: 'Редкий',      className: 'r-rare',      shards: 5,  shardCost: 90 },
-      epic:      { badge: 'Эпический',   className: 'r-epic',      shards: 7,  shardCost: 180 },
-      legendary: { badge: 'Легендарный', className: 'r-legendary', shards: 10, shardCost: 350 },
-      mythic:    { badge: 'Мифический',  className: 'r-mythic',    shards: 14, shardCost: 650 }
-    };
-
-    const CHARACTERS = [
-      { id: 'char1',  name: 'Железный Страж',        rarity: 'common',    rate: 1 },
-      { id: 'char2',  name: 'Валькирия Шипов',       rarity: 'common',    rate: 1 },
-      { id: 'char3',  name: 'Розовая Фурия',         rarity: 'common',    rate: 1.2 },
-      { id: 'char4',  name: 'Серебряный Клинок',     rarity: 'common',    rate: 1.2 },
-      { id: 'char5',  name: 'Лесной Следопыт',       rarity: 'common',    rate: 1.5 },
-      { id: 'char6',  name: 'Каменный Стражник',     rarity: 'common',    rate: 1.5 },
-      { id: 'char7',  name: 'Грозовой Лучник',       rarity: 'rare',      rate: 2.5 },
-      { id: 'char8',  name: 'Речной Странник',       rarity: 'rare',      rate: 2.5 },
-      { id: 'char9',  name: 'Мшистый Маг',           rarity: 'rare',      rate: 3 },
-      { id: 'char10', name: 'Костяной Рыцарь',       rarity: 'rare',      rate: 3 },
-      { id: 'char11', name: 'Теневой Охотник',       rarity: 'rare',      rate: 3.5 },
-      { id: 'char12', name: 'Янтарный Берсерк',      rarity: 'rare',      rate: 3.5 },
-      { id: 'char13', name: 'Сумеречный Ассасин',    rarity: 'epic',      rate: 5 },
-      { id: 'char14', name: 'Лунная Жрица',          rarity: 'epic',      rate: 5.5 },
-      { id: 'char15', name: 'Кровавый Паладин',      rarity: 'epic',      rate: 6 },
-      { id: 'char16', name: 'Огненный Страж',        rarity: 'epic',      rate: 6.5 },
-      { id: 'char17', name: 'Вихрь Клинка',          rarity: 'epic',      rate: 7 },
-      { id: 'char18', name: 'Ведьма Чащи',           rarity: 'epic',      rate: 7.5 },
-      { id: 'char19', name: 'Золотой Воевода',       rarity: 'legendary', rate: 10 },
-      { id: 'char20', name: 'Король Бури',           rarity: 'legendary', rate: 11 },
-      { id: 'char21', name: 'Повелитель Корней',     rarity: 'legendary', rate: 12 },
-      { id: 'char22', name: 'Солнечный Крестоносец', rarity: 'legendary', rate: 13 },
-      { id: 'char23', name: 'Хранитель Безмолвия',   rarity: 'legendary', rate: 14 },
-      { id: 'char24', name: 'Призрачный Император',  rarity: 'legendary', rate: 15 },
-      { id: 'char25', name: 'Алый Разрушитель',      rarity: 'mythic',    rate: 20 },
-      { id: 'char26', name: 'Владыка Бездны',        rarity: 'mythic',    rate: 22 },
-      { id: 'char27', name: 'Небесный Серафим',      rarity: 'mythic',    rate: 25 },
-      { id: 'char28', name: 'Тёмный Архонт',         rarity: 'mythic',    rate: 28 },
-      { id: 'char29', name: 'Вечный Титан',          rarity: 'mythic',    rate: 30 }
-    ];
-
-    let ownedIds = JSON.parse(localStorage.getItem('ownedNftIds') || '["char1"]');
-    if (!ownedIds.includes('char1')) ownedIds.unshift('char1');
-
-    let fragments = JSON.parse(localStorage.getItem('nftFragments') || '{}');
-    let selectedId = localStorage.getItem('selectedNftId') || 'char1';
-    if (!ownedIds.includes(selectedId)) selectedId = 'char1';
-
-    let balance = parseFloat(localStorage.getItem('nftBalance') || '0');
-    let dupBonusRate = parseFloat(localStorage.getItem('dupBonusRate') || '0');
-    let connectedWalletAddress = localStorage.getItem('tonWalletAddress') || null;
-
-    let openFolder = null;
-    let shopFilter = 'all';
-    let isMineScreenActive = true;
-    let clearWaterCanvas = null;
-    let toastTimer = null;
-    let syncTimer = null;
-
-    function showToast(text) {
-      const el = document.getElementById('toast');
-      el.textContent = text;
-      el.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
-    }
-
-    function formatShortAddress(rawAddress) {
-      if (!rawAddress) return 'TON';
-      if (rawAddress.length <= 10) return rawAddress;
-      return `${rawAddress.slice(0, 4)}…${rawAddress.slice(-3)}`;
-    }
-
-    function computeRating() {
-      const ownedRate = CHARACTERS
-        .filter(c => ownedIds.includes(c.id))
-        .reduce((sum, c) => sum + c.rate, 0);
-      return Number((ownedRate + dupBonusRate + balance * 0.05).toFixed(1));
-    }
-
-    function saveState() {
-      localStorage.setItem('ownedNftIds', JSON.stringify(ownedIds));
-      localStorage.setItem('nftFragments', JSON.stringify(fragments));
-      localStorage.setItem('selectedNftId', selectedId);
-      localStorage.setItem('nftBalance', balance.toString());
-      localStorage.setItem('dupBonusRate', dupBonusRate.toString());
-      if (connectedWalletAddress) localStorage.setItem('tonWalletAddress', connectedWalletAddress);
-      else localStorage.removeItem('tonWalletAddress');
-      scheduleFirebaseSync();
-    }
-
-    function scheduleFirebaseSync() {
-      clearTimeout(syncTimer);
-      syncTimer = setTimeout(syncUserToFirebase, 350);
-    }
-
-    async function syncUserToFirebase() {
-      if (tgUserId === 'guest') return;
-      try {
-        await update(ref(db, `users/${tgUserId}`), {
-          username: displayName,
-          rating: computeRating(),
-          walletAddress: connectedWalletAddress,
-          ownedIds,
-          selectedId,
-          fragments,
-          balance,
-          dupBonusRate,
-          updatedAt: serverTimestamp()
-        });
-      } catch (_) {}
-    }
-
-    async function loadUserFromFirebase() {
-      if (tgUserId === 'guest') return;
-      try {
-        const snap = await get(ref(db, `users/${tgUserId}`));
-        if (!snap.exists()) {
-          await syncUserToFirebase();
-          return;
-        }
-        const data = snap.val() || {};
-        if (Array.isArray(data.ownedIds) && data.ownedIds.length) {
-          ownedIds = data.ownedIds.includes('char1') ? data.ownedIds : ['char1', ...data.ownedIds];
-        }
-        if (data.fragments && typeof data.fragments === 'object') fragments = data.fragments;
-        if (typeof data.balance === 'number' && !Number.isNaN(data.balance)) balance = data.balance;
-        if (typeof data.dupBonusRate === 'number' && !Number.isNaN(data.dupBonusRate)) dupBonusRate = data.dupBonusRate;
-        if (data.selectedId && ownedIds.includes(data.selectedId)) selectedId = data.selectedId;
-        if (data.walletAddress) connectedWalletAddress = data.walletAddress;
-
-        localStorage.setItem('ownedNftIds', JSON.stringify(ownedIds));
-        localStorage.setItem('nftFragments', JSON.stringify(fragments));
-        localStorage.setItem('selectedNftId', selectedId);
-        localStorage.setItem('nftBalance', balance.toString());
-        localStorage.setItem('dupBonusRate', dupBonusRate.toString());
-        if (connectedWalletAddress) localStorage.setItem('tonWalletAddress', connectedWalletAddress);
-
-        applySelectedHero();
-        renderFoldersUI();
-        renderShopCatalog();
-      } catch (_) {}
-    }
-
-    function initLeaderboard() {
-      const listEl = document.getElementById('leaderboard-list');
-      const topQuery = query(ref(db, 'users'), orderByChild('rating'), limitToLast(50));
-
-      onValue(topQuery, (snapshot) => {
-        const rows = [];
-        snapshot.forEach((child) => {
-          const val = child.val() || {};
-          rows.push({
-            id: child.key,
-            username: val.username || 'Игрок',
-            rating: Number(val.rating || 0),
-            walletAddress: val.walletAddress || null
-          });
-        });
-        rows.sort((a, b) => b.rating - a.rating);
-
-        if (!rows.length) {
-          listEl.innerHTML = '<div class="nft-hint-box">Рейтинг пока пуст.</div>';
-          return;
-        }
-
-        listEl.innerHTML = rows.map((item, idx) => `
-          <div class="lb-row">
-            <div class="lb-left">
-              <span class="lb-rank">#${idx + 1}</span>
-              <div style="min-width:0;">
-                <div class="lb-user">${item.username}</div>
-                <div class="lb-wallet">${item.walletAddress ? formatShortAddress(item.walletAddress) : 'Кошелёк не привязан'}</div>
-              </div>
-            </div>
-            <span class="lb-score">${item.rating.toFixed(1)}</span>
-          </div>
-        `).join('');
-      }, () => {
-        listEl.innerHTML = '<div class="nft-hint-box">Не удалось загрузить рейтинг. Проверьте правила Realtime Database.</div>';
-      });
-    }
-
-    const MANIFEST_URL = 'https://malabrat327-cmd.github.io/nft-miner-tma/tonconnect-manifest.json';
-    let tonConnectUI = null;
 
     function syncWalletButtonLabel() {
       const btn = document.querySelector('#ton-wallet-box button');
@@ -1159,7 +319,7 @@
       btn.textContent = addr ? formatShortAddress(addr) : 'TON';
     }
 
-    function mountFreshTonConnect() {
+    function mountTonConnect() {
       const box = document.getElementById('ton-wallet-box');
       if (!box) return;
       box.innerHTML = '';
@@ -1184,7 +344,8 @@
 
         tonConnectUI.onStatusChange((wallet) => {
           connectedWalletAddress = wallet?.account?.address || null;
-          saveState();
+          if (connectedWalletAddress) localStorage.setItem('tonWalletAddress', connectedWalletAddress);
+          else localStorage.removeItem('tonWalletAddress');
           syncWalletButtonLabel();
           showToast(connectedWalletAddress ? `Подключён: ${formatShortAddress(connectedWalletAddress)}` : 'Кошелёк отключён');
         });
@@ -1194,346 +355,13 @@
       setTimeout(syncWalletButtonLabel, 400);
     }
 
-    function getNeededShards(char) {
-      return RARITIES[char.rarity].shards;
-    }
-
-    function addFragments(char, count = 1, sourceLabel = 'Фрагмент') {
-      if (ownedIds.includes(char.id)) {
-        dupBonusRate += 0.5;
-        saveState();
-        showToast(`${char.name} уже собран: +0.5/клик`);
-        return;
-      }
-      const needed = getNeededShards(char);
-      const nextCount = Math.min(needed, (fragments[char.id] || 0) + count);
-      fragments[char.id] = nextCount;
-
-      if (nextCount >= needed) {
-        ownedIds.push(char.id);
-        fragments[char.id] = needed;
-        saveState();
-        showToast(`Собрано! ${char.name} перенесён в «Мои NFT»`);
-        if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
-      } else {
-        saveState();
-        showToast(`${sourceLabel}: ${char.name} (${nextCount}/${needed})`);
-      }
-    }
-
-    function syncWaterVisibility() {
-      const canvas = document.getElementById('water-canvas');
-      isMineScreenActive = document.getElementById('screen-mine').classList.contains('active');
-      canvas.classList.toggle('hidden', !isMineScreenActive);
-      if (!isMineScreenActive && typeof clearWaterCanvas === 'function') {
-        clearWaterCanvas();
-      }
-    }
-
-    function initWaterDrops() {
-      const canvas = document.getElementById('water-canvas');
-      const ctx = canvas.getContext('2d');
-      let width = 0;
-      let height = 0;
-      let dpr = 1;
-
-      function resize() {
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
-        width = window.innerWidth;
-        height = window.innerHeight;
-        canvas.width = Math.floor(width * dpr);
-        canvas.height = Math.floor(height * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      }
-
-      resize();
-      window.addEventListener('resize', resize);
-
-      const drops = [];
-      const splashes = [];
-      const dropCount = 46;
-
-      clearWaterCanvas = () => {
-        ctx.clearRect(0, 0, width, height);
-        splashes.length = 0;
-      };
-
-      function spawnDrop(randomY = false) {
-        const edgeBias = Math.random() < 0.58;
-        const x = edgeBias
-          ? (Math.random() < 0.5 ? Math.random() * width * 0.34 : width * (0.66 + Math.random() * 0.34))
-          : Math.random() * width;
-
-        const layer = Math.random();
-        const length = 8 + layer * 14;
-        const radius = 0.85 + layer * 1.15;
-        const speedY = 230 + layer * 290;
-        const driftX = (Math.random() - 0.5) * 18;
-        const alpha = 0.24 + layer * 0.44;
-        const groundY = height * (0.72 + Math.random() * 0.16);
-
-        return {
-          x,
-          y: randomY ? Math.random() * groundY : -16 - Math.random() * height * 0.28,
-          length,
-          radius,
-          vy: speedY,
-          vx: driftX,
-          alpha,
-          groundY,
-          pauseTimer: Math.random() < 0.22 ? 0.25 + Math.random() * 0.9 : 0
-        };
-      }
-
-      for (let i = 0; i < dropCount; i++) drops.push(spawnDrop(true));
-
-      let lastTime = performance.now();
-
-      function tick(now) {
-        const dt = Math.min((now - lastTime) / 1000, 0.05);
-        lastTime = now;
-
-        if (!isMineScreenActive) {
-          requestAnimationFrame(tick);
-          return;
-        }
-
-        ctx.clearRect(0, 0, width, height);
-
-        for (let i = 0; i < drops.length; i++) {
-          const d = drops[i];
-          if (d.pauseTimer > 0) {
-            d.pauseTimer -= dt;
-            continue;
-          }
-          d.vy += 420 * dt;
-          d.x += d.vx * dt;
-          d.y += d.vy * dt;
-
-          const grad = ctx.createLinearGradient(d.x, d.y - d.length, d.x, d.y);
-          grad.addColorStop(0, 'rgba(186, 235, 255, 0)');
-          grad.addColorStop(0.65, `rgba(186, 235, 255, ${d.alpha * 0.65})`);
-          grad.addColorStop(1, `rgba(240, 252, 255, ${d.alpha})`);
-
-          ctx.save();
-          ctx.strokeStyle = grad;
-          ctx.lineWidth = d.radius * 1.45;
-          ctx.lineCap = 'round';
-          ctx.beginPath();
-          ctx.moveTo(d.x, d.y - d.length);
-          ctx.lineTo(d.x + d.vx * 0.015, d.y);
-          ctx.stroke();
-          ctx.restore();
-
-          if (d.y >= d.groundY) {
-            splashes.push({ x: d.x, y: d.groundY, r: 1.5, maxR: 8 + d.radius * 4.5, alpha: d.alpha * 0.75 });
-            drops[i] = spawnDrop(false);
-          }
-        }
-
-        for (let i = splashes.length - 1; i >= 0; i--) {
-          const s = splashes[i];
-          s.r += 24 * dt;
-          s.alpha -= 1.65 * dt;
-          if (s.alpha <= 0 || s.r >= s.maxR) {
-            splashes.splice(i, 1);
-            continue;
-          }
-          ctx.save();
-          ctx.strokeStyle = `rgba(210, 244, 255, ${s.alpha})`;
-          ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.ellipse(s.x, s.y, s.r * 1.6, s.r * 0.45, 0, 0, Math.PI * 2);
-          ctx.stroke();
-          ctx.restore();
-        }
-
-        requestAnimationFrame(tick);
-      }
-
-      requestAnimationFrame(tick);
-    }
-
-    function applySelectedHero() {
-      const char = CHARACTERS.find(c => c.id === selectedId) || CHARACTERS[0];
-      const r = RARITIES[char.rarity];
-      const stage = document.getElementById('hero-stage');
-      stage.className = `hero-stage ${r.className}`;
-      const heroImg = document.getElementById('hero-img');
-      heroImg.src = `assets/characters/${char.id}.png`;
-      document.getElementById('hero-badge').textContent = `${r.badge} • ${char.name}`;
-      localStorage.setItem('selectedNftId', char.id);
-    }
-
-    function buildCharacterCard(char) {
-      const r = RARITIES[char.rarity];
-      const isOwned = ownedIds.includes(char.id);
-      const isSelected = isOwned && char.id === selectedId;
-      const needed = getNeededShards(char);
-      const curShards = Math.min(needed, fragments[char.id] || 0);
-      const pct = Math.round((curShards / needed) * 100);
-
-      const card = document.createElement('div');
-      card.className = `nft-card ${r.className} ${isSelected ? 'selected' : ''} ${!isOwned ? 'assembling' : ''}`;
-
-      const overlayHtml = !isOwned ? `
-        <div class="frag-overlay">
-          <div class="frag-text"><span>Фрагм.</span><span>${curShards}/${needed}</span></div>
-          <div class="frag-bar"><i style="width:${pct}%"></i></div>
-        </div>
-      ` : '';
-
-      const btnLabel = isOwned ? (isSelected ? 'Активен' : 'Поставить') : `${r.shardCost} NFT`;
-
-      card.innerHTML = `
-        <div class="nft-img-wrap">
-          <img src="assets/characters/${char.id}.png" alt="${char.name}" loading="lazy" onerror="this.onerror=null;this.src='assets/icons/nft.png';" />
-          ${overlayHtml}
-        </div>
-        <div class="nft-meta">
-          <span class="nft-name">${char.name}</span>
-          <span class="nft-rate">+${char.rate}/кл</span>
-        </div>
-        <button class="equip-btn">${btnLabel}</button>
-      `;
-
-      card.querySelector('.equip-btn').addEventListener('click', () => {
-        if (isOwned) {
-          selectedId = char.id;
-          applySelectedHero();
-          saveState();
-          renderFoldersUI();
-          renderShopCatalog();
-          if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
-          return;
-        }
-        if (balance < r.shardCost) {
-          showToast(`Нужно ${r.shardCost} NFT для фрагмента`);
-          return;
-        }
-        balance -= r.shardCost;
-        saveState();
-        addFragments(char, 1, 'Куплено');
-        renderFoldersUI();
-        renderShopCatalog();
-      });
-
-      return card;
-    }
-
-    function renderFoldersUI() {
-      const ownedChars = CHARACTERS.filter(c => ownedIds.includes(c.id));
-      const assemblyChars = CHARACTERS.filter(c => !ownedIds.includes(c.id));
-
-      document.getElementById('folder-sub-owned').textContent = `Собрано: ${ownedChars.length}`;
-      document.getElementById('folder-sub-assembly').textContent = `Фрагменты: ${assemblyChars.length}`;
-      document.getElementById('folder-btn-owned').classList.toggle('active', openFolder === 'owned');
-      document.getElementById('folder-btn-assembly').classList.toggle('active', openFolder === 'assembly');
-
-      const toolbar = document.getElementById('folder-toolbar');
-      const view = document.getElementById('nft-folder-view');
-
-      if (!openFolder) {
-        toolbar.classList.remove('visible');
-        view.innerHTML = `<div class="nft-hint-box">Папки скрыты до выбора. Нажмите <b>Мои NFT</b> или <b>NFT на сборке</b>. Полный каталог перенесён в <b>Магазин</b>.</div>`;
-        return;
-      }
-
-      toolbar.classList.add('visible');
-      const list = openFolder === 'owned' ? ownedChars : assemblyChars;
-      document.getElementById('folder-status').textContent = openFolder === 'owned'
-        ? `Мои NFT (${list.length})`
-        : `NFT на сборке (${list.length}) • Бонус: +${dupBonusRate.toFixed(1)}/кл`;
-
-      if (!list.length) {
-        view.innerHTML = openFolder === 'owned'
-          ? '<div class="nft-hint-box">Папка «Мои NFT» пуста. Соберите персонажа по фрагментам.</div>'
-          : '<div class="nft-hint-box">Все 29 NFT собраны и перенесены в «Мои NFT».</div>';
-        return;
-      }
-
-      const grid = document.createElement('div');
-      grid.className = 'nft-grid';
-      list.forEach(char => grid.appendChild(buildCharacterCard(char)));
-      view.innerHTML = '';
-      view.appendChild(grid);
-    }
-
-    function renderShopCatalog() {
-      const grid = document.getElementById('shop-catalog-grid');
-      if (!grid) return;
-      grid.innerHTML = '';
-      const filtered = shopFilter === 'all' ? CHARACTERS : CHARACTERS.filter(c => c.rarity === shopFilter);
-      filtered.forEach(char => grid.appendChild(buildCharacterCard(char)));
-    }
-
-    function navigateToScreen(target) {
-      document.querySelectorAll('.nav-trigger').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.target === target);
-      });
-      document.querySelectorAll('.screen').forEach(s => {
-        s.classList.toggle('active', s.id === target);
-      });
-      syncWaterVisibility();
-      if (target === 'screen-nft') renderFoldersUI();
-      if (target === 'screen-shop' && document.getElementById('shop-catalog-panel').classList.contains('open')) {
-        renderShopCatalog();
-      }
-    }
-
-    document.querySelectorAll('.folder-card-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        openFolder = openFolder === btn.dataset.folder ? null : btn.dataset.folder;
-        renderFoldersUI();
-      });
-    });
-
-    document.getElementById('close-folder-btn').addEventListener('click', () => {
-      openFolder = null;
-      renderFoldersUI();
-    });
-
-    document.getElementById('toggle-catalog-btn').addEventListener('click', () => {
-      const panel = document.getElementById('shop-catalog-panel');
-      const isOpen = panel.classList.toggle('open');
-      document.getElementById('toggle-catalog-btn').textContent = isOpen ? 'Скрыть папку NFT' : 'Открыть папку NFT';
-      if (isOpen) renderShopCatalog();
-    });
-
-    document.getElementById('go-assembly-btn').addEventListener('click', () => {
-      openFolder = 'assembly';
-      navigateToScreen('screen-nft');
-    });
-
-    document.querySelectorAll('#shop-filters .filter-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('#shop-filters .filter-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        shopFilter = btn.dataset.filter;
-        renderShopCatalog();
-      });
-    });
-
-    document.querySelectorAll('.nav-trigger').forEach(btn => {
-      btn.addEventListener('click', () => {
-        navigateToScreen(btn.dataset.target);
-        if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
-      });
-    });
-
-    document.getElementById('hero-stage').addEventListener('click', () => {
-      balance = Number((balance + 1).toFixed(2));
-      saveState();
+    document.getElementById('top-trophy-btn').addEventListener('click', () => {
+      window.dispatchEvent(new CustomEvent('app:open-top'));
       if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
     });
 
-    applySelectedHero();
-    renderFoldersUI();
-    initWaterDrops();
-    syncWaterVisibility();
-    mountFreshTonConnect();
-    initLeaderboard();
-    loadUserFromFirebase();
+    initTelegramProfile();
+    mountTonConnect();
   </script>
 </body>
 </html>
