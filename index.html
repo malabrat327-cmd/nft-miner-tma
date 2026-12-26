@@ -271,6 +271,15 @@
       50% { box-shadow: 0 0 14px var(--rarity-glow-alt); }
     }
 
+    @keyframes heroBreathing {
+      0%, 100% {
+        transform: translate3d(0, 0, 0) scaleX(1) scaleY(1);
+      }
+      50% {
+        transform: translate3d(0, -3px, 0) scaleX(0.992) scaleY(1.016);
+      }
+    }
+
     .hero-aura,
     .hero-aura-alt {
       position: absolute;
@@ -303,6 +312,7 @@
       display: flex;
       align-items: flex-end;
       justify-content: center;
+      transform-origin: center bottom;
       transition: transform 0.14s ease;
       will-change: transform;
     }
@@ -326,6 +336,9 @@
       object-fit: contain;
       object-position: center bottom;
       display: block;
+      transform-origin: center bottom;
+      animation: heroBreathing 4.6s ease-in-out infinite;
+      will-change: transform;
       -webkit-mask-image: radial-gradient(ellipse 78% 88% at 50% 49%, #000 72%, rgba(0, 0, 0, 0.48) 90%, transparent 100%);
       mask-image: radial-gradient(ellipse 78% 88% at 50% 49%, #000 72%, rgba(0, 0, 0, 0.48) 90%, transparent 100%);
       filter: drop-shadow(0 0 8px var(--rarity-glow));
