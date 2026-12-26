@@ -29,7 +29,7 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      background: #0d0d12 center / cover no-repeat;
+      background: url("assets/bg.jpg") center / cover no-repeat;
       z-index: -2;
     }
 
@@ -208,6 +208,79 @@
       height: 100%;
       z-index: 1;
     }
+
+    .bottom-dock {
+      position: fixed;
+      bottom: 14px;
+      left: 14px;
+      right: 14px;
+      min-height: 78px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      gap: 8px;
+      background: linear-gradient(180deg, rgba(28, 21, 16, 0.72), rgba(14, 11, 9, 0.82));
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(218, 178, 116, 0.48);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 232, 186, 0.22),
+        0 10px 28px rgba(0, 0, 0, 0.55);
+      z-index: 30;
+    }
+
+    .dock-btn {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      border-radius: 18px;
+      padding: 4px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      color: #f5e6c8;
+      transition: transform 0.16s ease, filter 0.2s ease, background 0.2s ease;
+    }
+
+    .dock-btn:active {
+      transform: scale(0.94);
+    }
+
+    .dock-btn img {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+      filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.75));
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .dock-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      color: #f7ebd2;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+      white-space: nowrap;
+    }
+
+    .dock-btn.active {
+      background: rgba(255, 214, 128, 0.12);
+    }
+
+    .dock-btn.active img {
+      transform: translateY(-2px) scale(1.08);
+      filter: drop-shadow(0 0 10px rgba(255, 215, 110, 0.85));
+    }
+
+    .dock-btn.active .dock-label {
+      color: #ffd97d;
+    }
   </style>
 </head>
 <body>
@@ -245,6 +318,21 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <main id="game-root"></main>
+
+  <nav class="bottom-dock" aria-label="Навигация">
+    <button class="dock-btn active" data-tab="profil" type="button">
+      <img src="assets/icons/profil.png" alt="Профиль" onerror="this.style.display='none'" />
+      <span class="dock-label">Профиль</span>
+    </button>
+    <button class="dock-btn" data-tab="lager" type="button">
+      <img src="assets/icons/lager.png" alt="Лагерь" onerror="this.style.display='none'" />
+      <span class="dock-label">Лагерь</span>
+    </button>
+    <button class="dock-btn" data-tab="zadanya" type="button">
+      <img src="assets/icons/zadanya.png" alt="Задания" onerror="this.style.display='none'" />
+      <span class="dock-label">Задания</span>
+    </button>
+  </nav>
 
   <script type="module">
     const MANIFEST_URL = 'https://malabrat327-cmd.github.io/nft-miner-tma/tonconnect-manifest.json';
@@ -354,6 +442,15 @@
       setTimeout(syncWalletButtonLabel, 80);
       setTimeout(syncWalletButtonLabel, 400);
     }
+
+    document.querySelectorAll('.dock-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const tab = btn.dataset.tab;
+        document.querySelectorAll('.dock-btn').forEach((el) => el.classList.toggle('active', el === btn));
+        window.dispatchEvent(new CustomEvent('app:tab-change', { detail: { tab } }));
+        if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
+      });
+    });
 
     document.getElementById('top-trophy-btn').addEventListener('click', () => {
       window.dispatchEvent(new CustomEvent('app:open-top'));
