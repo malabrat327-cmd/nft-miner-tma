@@ -215,10 +215,10 @@
     .home-character-layer {
       position: fixed;
       left: 50%;
-      bottom: 66px;
+      bottom: 72px;
       transform: translateX(-50%);
-      width: min(82vw, 390px);
-      max-height: 58vh;
+      width: min(86vw, 410px);
+      height: 52vh;
       display: flex;
       align-items: flex-end;
       justify-content: center;
@@ -232,10 +232,11 @@
 
     .home-character-img {
       width: 100%;
-      max-height: 58vh;
+      height: 100%;
       object-fit: contain;
-      -webkit-mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
-      mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
+      object-position: center bottom;
+      transform: translateY(var(--char-offset-y, 0px)) scale(var(--char-scale, 1));
+      transform-origin: center bottom;
       filter:
         drop-shadow(0 14px 26px rgba(0, 0, 0, 0.78))
         drop-shadow(0 0 18px rgba(255, 204, 96, 0.14));
@@ -664,12 +665,12 @@
     const tg = window.Telegram && window.Telegram.WebApp;
 
     const NFT_TROPHIES = [
-      { id: 'char1', name: 'Бьорн', image: 'assets/characters/char1.png', rarity: 'NFT #01' },
-      { id: 'char2', name: 'Рагнар', image: 'assets/characters/char2.png', rarity: 'NFT #02' },
-      { id: 'char3', name: 'Фрея', image: 'assets/characters/char3.png', rarity: 'NFT #03' },
-      { id: 'char4', name: 'Сигурд', image: 'assets/characters/char4.png', rarity: 'NFT #04' },
-      { id: 'char5', name: 'Торвальд', image: 'assets/characters/char5.png', rarity: 'NFT #05' },
-      { id: 'char6', name: 'Астрид', image: 'assets/characters/char6.png', rarity: 'NFT #06' }
+      { id: 'char1', name: 'Бьорн', image: 'assets/characters/char1.png', rarity: 'NFT #01', scale: 1.0, offsetY: 0 },
+      { id: 'char2', name: 'Рагнар', image: 'assets/characters/char2.png', rarity: 'NFT #02', scale: 1.0, offsetY: 0 },
+      { id: 'char3', name: 'Фрея', image: 'assets/characters/char3.png', rarity: 'NFT #03', scale: 1.0, offsetY: 0 },
+      { id: 'char4', name: 'Сигурд', image: 'assets/characters/char4.png', rarity: 'NFT #04', scale: 1.0, offsetY: 0 },
+      { id: 'char5', name: 'Торвальд', image: 'assets/characters/char5.png', rarity: 'NFT #05', scale: 1.0, offsetY: 0 },
+      { id: 'char6', name: 'Астрид', image: 'assets/characters/char6.png', rarity: 'NFT #06', scale: 1.0, offsetY: 0 }
     ];
 
     let connectedWalletAddress = localStorage.getItem('tonWalletAddress') || null;
@@ -788,11 +789,15 @@
         layer.classList.add('hidden');
         img.src = '';
         img.alt = '';
+        img.style.removeProperty('--char-scale');
+        img.style.removeProperty('--char-offset-y');
         return;
       }
 
       img.src = selected.image;
       img.alt = selected.name;
+      img.style.setProperty('--char-scale', String(selected.scale ?? 1));
+      img.style.setProperty('--char-offset-y', `${selected.offsetY ?? 0}px`);
       layer.classList.remove('hidden');
     }
 
