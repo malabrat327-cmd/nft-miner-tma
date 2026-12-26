@@ -212,6 +212,35 @@
       z-index: 1;
     }
 
+    .home-character-layer {
+      position: fixed;
+      left: 50%;
+      bottom: 66px;
+      transform: translateX(-50%);
+      width: min(82vw, 390px);
+      max-height: 58vh;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 6;
+    }
+
+    .home-character-layer.hidden {
+      display: none;
+    }
+
+    .home-character-img {
+      width: 100%;
+      max-height: 58vh;
+      object-fit: contain;
+      -webkit-mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
+      filter:
+        drop-shadow(0 14px 26px rgba(0, 0, 0, 0.78))
+        drop-shadow(0 0 18px rgba(255, 204, 96, 0.14));
+    }
+
     @keyframes hotspotShimmer {
       0%, 100% {
         border-color: rgba(255, 224, 150, 0.26);
@@ -296,7 +325,7 @@
       flex-direction: column;
       border-radius: 22px;
       border: 1px solid rgba(255, 218, 130, 0.42);
-      background: linear-gradient(180deg, rgba(20, 16, 12, 0.86), rgba(10, 8, 7, 0.94));
+      background: linear-gradient(180deg, rgba(20, 16, 12, 0.88), rgba(10, 8, 7, 0.95));
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.75);
@@ -311,6 +340,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       padding: 12px 16px;
       border-bottom: 1px solid rgba(255, 215, 120, 0.2);
     }
@@ -322,6 +352,23 @@
       color: #ffe394;
       letter-spacing: 0.8px;
       text-shadow: 0 0 12px rgba(255, 204, 92, 0.35);
+    }
+
+    .trofei-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .trofei-clear {
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 215, 120, 0.32);
+      background: rgba(255, 215, 120, 0.08);
+      color: #f6dfb0;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     .trofei-close {
@@ -351,18 +398,13 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       padding: 10px;
       border-radius: 16px;
       border: 1.5px solid rgba(235, 194, 112, 0.38);
       background: linear-gradient(180deg, rgba(38, 29, 20, 0.72), rgba(16, 13, 10, 0.88));
       box-shadow: inset 0 0 16px rgba(255, 204, 96, 0.08), 0 8px 18px rgba(0, 0, 0, 0.5);
-      cursor: pointer;
       transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .nft-card:active {
-      transform: scale(0.97);
     }
 
     .nft-card.equipped {
@@ -415,6 +457,31 @@
       font-size: 11px;
       font-weight: 700;
       color: #d6be8e;
+    }
+
+    .nft-place-btn {
+      width: 100%;
+      margin-top: 2px;
+      padding: 7px 8px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 215, 110, 0.52);
+      background: linear-gradient(180deg, rgba(255, 214, 112, 0.24), rgba(130, 92, 26, 0.34));
+      color: #fff0c2;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.2s ease;
+    }
+
+    .nft-place-btn:active {
+      transform: scale(0.96);
+    }
+
+    .nft-card.equipped .nft-place-btn {
+      background: linear-gradient(180deg, #ffe699, #cfa03b);
+      color: #1e1508;
+      border-color: #ffe8a3;
     }
 
     .bottom-dock {
@@ -557,6 +624,10 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <main id="game-root">
+    <div id="home-character-layer" class="home-character-layer hidden" aria-hidden="true">
+      <img id="home-character-img" class="home-character-img" src="" alt="" />
+    </div>
+
     <button class="scene-hotspot hotspot-sklad" data-zone="sklad" type="button">Склад</button>
     <button class="scene-hotspot hotspot-trofei" data-zone="trofei" type="button">Трофеи</button>
     <button class="scene-hotspot hotspot-kuznya" data-zone="kuznya" type="button">Кузня</button>
@@ -565,7 +636,10 @@
   <section id="trofei-drawer" class="trofei-drawer" aria-label="Трофеи NFT">
     <div class="trofei-header">
       <h2 class="trofei-title">Трофеи</h2>
-      <button id="trofei-close" class="trofei-close" type="button" aria-label="Закрыть">×</button>
+      <div class="trofei-actions">
+        <button id="trofei-clear" class="trofei-clear" type="button">Убрать с экрана</button>
+        <button id="trofei-close" class="trofei-close" type="button" aria-label="Закрыть">×</button>
+      </div>
     </div>
     <div id="trofei-grid" class="trofei-grid"></div>
   </section>
@@ -599,7 +673,7 @@
     ];
 
     let connectedWalletAddress = localStorage.getItem('tonWalletAddress') || null;
-    let equippedNftId = localStorage.getItem('equippedNftId') || 'char1';
+    let homeNftId = localStorage.getItem('homeNftId') || '';
     let tonConnectUI = null;
     let toastTimer = null;
 
@@ -704,32 +778,68 @@
       setTimeout(syncWalletButtonLabel, 400);
     }
 
+    function syncHomeCharacter() {
+      const layer = document.getElementById('home-character-layer');
+      const img = document.getElementById('home-character-img');
+      if (!layer || !img) return;
+
+      const selected = NFT_TROPHIES.find((item) => item.id === homeNftId);
+      if (!selected) {
+        layer.classList.add('hidden');
+        img.src = '';
+        img.alt = '';
+        return;
+      }
+
+      img.src = selected.image;
+      img.alt = selected.name;
+      layer.classList.remove('hidden');
+    }
+
+    function setHomeCharacter(nftId, closeDrawer = true) {
+      homeNftId = nftId || '';
+      if (homeNftId) localStorage.setItem('homeNftId', homeNftId);
+      else localStorage.removeItem('homeNftId');
+
+      syncHomeCharacter();
+      renderTrophies();
+
+      const selected = NFT_TROPHIES.find((item) => item.id === homeNftId) || null;
+      window.dispatchEvent(new CustomEvent('app:home-nft-change', { detail: selected }));
+
+      if (selected) {
+        showToast(`${selected.name} поставлен на главный экран`);
+        if (closeDrawer) toggleTrophiesDrawer(false);
+      } else {
+        showToast('Персонаж убран с главного экрана');
+      }
+
+      if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('medium');
+    }
+
     function renderTrophies() {
       const grid = document.getElementById('trofei-grid');
       if (!grid) return;
       grid.innerHTML = '';
 
       NFT_TROPHIES.forEach((item) => {
-        const isEquipped = item.id === equippedNftId;
-        const card = document.createElement('button');
-        card.type = 'button';
+        const isEquipped = item.id === homeNftId;
+        const card = document.createElement('div');
         card.className = `nft-card${isEquipped ? ' equipped' : ''}`;
         card.innerHTML = `
           <div class="nft-frame">
             <img src="${item.image}" alt="${item.name}" loading="lazy" />
-            ${isEquipped ? '<span class="nft-badge">АКТИВ</span>' : ''}
+            ${isEquipped ? '<span class="nft-badge">НА ЭКРАНЕ</span>' : ''}
           </div>
           <span class="nft-name">${item.name}</span>
           <span class="nft-meta">${item.rarity}</span>
+          <button class="nft-place-btn" type="button">
+            ${isEquipped ? 'Стоит на экране' : 'На главный экран'}
+          </button>
         `;
 
-        card.addEventListener('click', () => {
-          equippedNftId = item.id;
-          localStorage.setItem('equippedNftId', equippedNftId);
-          renderTrophies();
-          window.dispatchEvent(new CustomEvent('app:nft-select', { detail: item }));
-          showToast(`Выбран трофей: ${item.name}`);
-          if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('medium');
+        card.querySelector('.nft-place-btn').addEventListener('click', () => {
+          setHomeCharacter(item.id, true);
         });
 
         grid.appendChild(card);
@@ -758,6 +868,7 @@
       });
     });
 
+    document.getElementById('trofei-clear').addEventListener('click', () => setHomeCharacter('', false));
     document.getElementById('trofei-close').addEventListener('click', () => toggleTrophiesDrawer(false));
 
     document.querySelectorAll('.dock-btn').forEach((btn) => {
@@ -777,6 +888,7 @@
 
     initTelegramProfile();
     mountTonConnect();
+    syncHomeCharacter();
     renderTrophies();
   </script>
 </body>
