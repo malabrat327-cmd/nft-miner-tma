@@ -219,6 +219,7 @@
       transform: translateX(-50%);
       width: min(74vw, 330px);
       height: 36vh;
+      max-height: calc(100vh - 180px);
       display: flex;
       align-items: flex-end;
       justify-content: center;
@@ -431,6 +432,14 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+    }
+
+    .nft-fallback {
+      font-size: 11px;
+      font-weight: 700;
+      color: #d6be8e;
+      text-align: center;
+      padding: 8px;
     }
 
     .nft-badge {
@@ -662,21 +671,27 @@
 
   <script type="module">
     const MANIFEST_URL = 'https://malabrat327-cmd.github.io/nft-miner-tma/tonconnect-manifest.json';
+    const ASSET_VERSION = '2';
     const tg = window.Telegram && window.Telegram.WebApp;
 
     const NFT_TROPHIES = [
-      { id: 'char1', name: 'Бьорн', image: 'assets/characters/char1.png', rarity: 'NFT #01', scale: 1.0, offsetY: 0 },
-      { id: 'char2', name: 'Рагнар', image: 'assets/characters/char2.png', rarity: 'NFT #02', scale: 0.94, offsetY: 6 },
-      { id: 'char3', name: 'Фрея', image: 'assets/characters/char3.png', rarity: 'NFT #03', scale: 0.95, offsetY: 5 },
-      { id: 'char4', name: 'Сигурд', image: 'assets/characters/char4.png', rarity: 'NFT #04', scale: 1.0, offsetY: 0 },
-      { id: 'char5', name: 'Торвальд', image: 'assets/characters/char5.png', rarity: 'NFT #05', scale: 1.02, offsetY: 0 },
-      { id: 'char6', name: 'Астрид', image: 'assets/characters/char6.png', rarity: 'NFT #06', scale: 0.92, offsetY: 12 }
+      { id: 'char1', name: 'Бьорн', image: 'assets/characters/char1.png', rarity: 'NFT #01', scale: 0.5, offsetY: 0 },
+      { id: 'char2', name: 'Рагнар', image: 'assets/characters/char2.png', rarity: 'NFT #02', scale: 0.5, offsetY: 0 },
+      { id: 'char3', name: 'Фрея', image: 'assets/characters/char3.png', rarity: 'NFT #03', scale: 0.5, offsetY: 0 },
+      { id: 'char4', name: 'Сигурд', image: 'assets/characters/char4.png', rarity: 'NFT #04', scale: 0.5, offsetY: 0 },
+      { id: 'char5', name: 'Торвальд', image: 'assets/characters/char5.png', rarity: 'NFT #05', scale: 0.5, offsetY: 0 },
+      { id: 'char6', name: 'Астрид', image: 'assets/characters/char6.png', rarity: 'NFT #06', scale: 1.84, offsetY: 16 }
     ];
 
     let connectedWalletAddress = localStorage.getItem('tonWalletAddress') || null;
     let homeNftId = localStorage.getItem('homeNftId') || '';
     let tonConnectUI = null;
     let toastTimer = null;
+
+    function withAssetVersion(url) {
+      const sep = url.includes('?') ? '&' : '?';
+      return `${url}${sep}v=${ASSET_VERSION}`;
+    }
 
     function showToast(text) {
       const el = document.getElementById('toast');
@@ -794,7 +809,11 @@
         return;
       }
 
-      img.src = selected.image;
+      img.onerror = () => {
+        layer.classList.add('hidden');
+        showToast(`Не удалось загрузить ${selected.name}`);
+      };
+      img.src = withAssetVersion(selected.image);
       img.alt = selected.name;
       img.style.setProperty('--char-scale', String(selected.scale ?? 1));
       img.style.setProperty('--char-offset-y', `${selected.offsetY ?? 0}px`);
@@ -833,7 +852,7 @@
         card.className = `nft-card${isEquipped ? ' equipped' : ''}`;
         card.innerHTML = `
           <div class="nft-frame">
-            <img src="${item.image}" alt="${item.name}" loading="lazy" />
+            <img src="${withAssetVersion(item.image)}" alt="${item.name}" loading="lazy" />
             ${isEquipped ? '<span class="nft-badge">НА ЭКРАНЕ</span>' : ''}
           </div>
           <span class="nft-name">${item.name}</span>
@@ -842,6 +861,15 @@
             ${isEquipped ? 'Стоит на экране' : 'На главный экран'}
           </button>
         `;
+
+        const imgEl = card.querySelector('img');
+        imgEl.addEventListener('error', () => {
+          imgEl.remove();
+          const fallback = document.createElement('div');
+          fallback.className = 'nft-fallback';
+          fallback.textContent = `Файл ${item.id}.png не найден`;
+          card.querySelector('.nft-frame').prepend(fallback);
+        }, { once: true });
 
         card.querySelector('.nft-place-btn').addEventListener('click', () => {
           setHomeCharacter(item.id, true);
