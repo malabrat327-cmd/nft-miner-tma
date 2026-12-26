@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>NFT Miner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:wght@700&display=swap" rel="stylesheet" />
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script src="https://unpkg.com/@tonconnect/ui@latest/dist/tonconnect-ui.min.js"></script>
   <style>
@@ -63,10 +66,10 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      background: rgba(15, 15, 22, 0.42);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 215, 120, 0.34);
+      background: rgba(15, 15, 22, 0.36);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 215, 120, 0.32);
       border-radius: 999px;
       padding: 5px 14px 5px 6px;
       box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
@@ -147,10 +150,10 @@
     .ton-wallet-wrap {
       flex-shrink: 0;
       border-radius: 999px;
-      border: 1px solid rgba(255, 215, 120, 0.34);
-      background: rgba(15, 15, 22, 0.42);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 215, 120, 0.32);
+      background: rgba(15, 15, 22, 0.36);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
       overflow: hidden;
     }
@@ -212,24 +215,25 @@
     .scene-hotspot {
       position: fixed;
       z-index: 12;
-      padding: 7px 14px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 224, 150, 0.45);
-      background: linear-gradient(180deg, rgba(24, 18, 13, 0.62), rgba(10, 8, 6, 0.78));
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      color: #fff6df;
-      font-size: 15px;
+      padding: 5px 11px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 224, 150, 0.34);
+      background: linear-gradient(180deg, rgba(20, 15, 11, 0.24), rgba(10, 8, 6, 0.36));
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      color: #fff3d6;
+      font-family: "Cinzel Decorative", "Cormorant Garamond", Georgia, serif;
+      font-size: 13px;
       font-weight: 900;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.6px;
       cursor: pointer;
       box-shadow:
-        inset 0 1px 0 rgba(255, 236, 192, 0.22),
-        0 0 14px rgba(0, 0, 0, 0.65),
-        0 0 18px rgba(255, 200, 95, 0.2);
+        inset 0 1px 0 rgba(255, 236, 192, 0.16),
+        0 4px 14px rgba(0, 0, 0, 0.45),
+        0 0 12px rgba(255, 200, 95, 0.14);
       text-shadow:
         0 2px 6px rgba(0, 0, 0, 0.95),
-        0 0 10px rgba(255, 210, 110, 0.35);
+        0 0 10px rgba(255, 210, 110, 0.32);
       transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
     }
 
@@ -240,26 +244,27 @@
     .scene-hotspot:hover,
     .scene-hotspot.active {
       color: #ffe599;
-      border-color: rgba(255, 220, 120, 0.85);
+      border-color: rgba(255, 220, 120, 0.72);
+      background: linear-gradient(180deg, rgba(32, 24, 16, 0.36), rgba(14, 11, 8, 0.48));
       box-shadow:
-        inset 0 1px 0 rgba(255, 240, 205, 0.35),
-        0 0 16px rgba(0, 0, 0, 0.7),
-        0 0 22px rgba(255, 205, 95, 0.45);
+        inset 0 1px 0 rgba(255, 240, 205, 0.28),
+        0 0 14px rgba(0, 0, 0, 0.55),
+        0 0 18px rgba(255, 205, 95, 0.38);
     }
 
     .hotspot-sklad {
-      top: 21%;
+      top: 17%;
       left: 11%;
     }
 
     .hotspot-trofei {
-      top: 20%;
+      top: 16%;
       left: 51%;
     }
 
     .hotspot-kuznya {
-      top: 28%;
-      right: 5%;
+      top: 23%;
+      right: 6%;
     }
 
     .bottom-dock {
