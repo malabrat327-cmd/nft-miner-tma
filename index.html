@@ -1201,7 +1201,9 @@
       { id: 'char6', name: 'Торвальд', image: 'assets/characters/char6.png', rarity: 'NFT #06', scale: 1.12, offsetY: 0 }
     ];
 
-    let connectedWalletAddress = localStorage.getItem('tonWalletAddress') || null;
+    localStorage.removeItem('tonWalletAddress');
+    let connectedWalletAddress = null;
+    let userRequestedWalletAction = false;
     let homeNftId = localStorage.getItem('homeNftId') || '';
     let ownedNftIds = (() => {
       try {
@@ -1413,7 +1415,7 @@
     function syncWalletButtonLabel() {
       const btn = document.querySelector('#ton-wallet-box button');
       if (!btn) return;
-      const addr = tonConnectUI?.wallet?.account?.address || connectedWalletAddress;
+      const addr = tonConnectUI?.connected ? connectedWalletAddress : null;
       btn.textContent = formatShortAddress(addr);
     }
 
@@ -1436,17 +1438,50 @@
         tonConnectUI = new TCUI({
           manifestUrl: MANIFEST_URL,
           buttonRootId: 'ton-wallet-box',
+          restoreConnection: false,
           uiPreferences: { theme: 'DARK' },
           actionsConfiguration: { twaReturnUrl: `https://t.me/${BOT_USERNAME}` }
         });
 
+        box.addEventListener('click', (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          userRequestedWalletAction = true;
+
+          if (tonConnectUI.connected || connectedWalletAddress) {
+            tonConnectUI.disconnect().catch(() => {});
+            return;
+          }
+
+          tonConnectUI.openModal().catch(() => {
+            userRequestedWalletAction = false;
+            showToast('Не удалось открыть окно подключения');
+          });
+        }, true);
+
         tonConnectUI.onStatusChange((wallet) => {
-          connectedWalletAddress = wallet?.account?.address || null;
-          if (connectedWalletAddress) localStorage.setItem('tonWalletAddress', connectedWalletAddress);
-          else localStorage.removeItem('tonWalletAddress');
+          const nextAddr = wallet?.account?.address || null;
+          localStorage.removeItem('tonWalletAddress');
+
+          if (!userRequestedWalletAction && nextAddr) {
+            connectedWalletAddress = null;
+            tonConnectUI.disconnect().catch(() => {});
+            syncWalletButtonLabel();
+            return;
+          }
+
+          connectedWalletAddress = nextAddr;
           syncWalletButtonLabel();
-          showToast(connectedWalletAddress ? `Подключён: ${formatShortAddress(connectedWalletAddress)}` : 'Кошелёк отключён');
+
+          if (userRequestedWalletAction) {
+            showToast(connectedWalletAddress ? `Подключён: ${formatShortAddress(connectedWalletAddress)}` : 'Кошелёк отключён');
+            if (!connectedWalletAddress) userRequestedWalletAction = false;
+          }
         });
+
+        if (tonConnectUI.connected) {
+          tonConnectUI.disconnect().catch(() => {});
+        }
       }
 
       setTimeout(syncWalletButtonLabel, 80);
