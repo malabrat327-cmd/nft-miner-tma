@@ -405,6 +405,49 @@
       transform: scale(0.94);
     }
 
+    .profile-players-box {
+      position: fixed;
+      bottom: 116px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 16;
+      pointer-events: none;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      min-width: 146px;
+      padding: 7px 18px 8px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(255, 218, 130, 0.65);
+      background: linear-gradient(180deg, rgba(75, 45, 16, 0.92), rgba(29, 17, 7, 0.96));
+      box-shadow:
+        inset 0 1px 0 rgba(255, 236, 184, 0.32),
+        0 8px 20px rgba(0, 0, 0, 0.55);
+    }
+
+    .profile-players-box.open {
+      display: flex;
+    }
+
+    .profile-players-title {
+      font-family: "Cinzel Decorative", "Cormorant Garamond", Georgia, serif;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: #ffe394;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+    }
+
+    .profile-players-count {
+      font-family: "Cinzel Decorative", "Cormorant Garamond", Georgia, serif;
+      font-size: 20px;
+      font-weight: 900;
+      line-height: 1.05;
+      color: #fff6dc;
+      text-shadow: 0 0 12px rgba(255, 210, 100, 0.55);
+    }
+
     .tab-panel-title {
       font-family: "Cinzel Decorative", "Cormorant Garamond", Georgia, serif;
       font-size: 20px;
@@ -873,6 +916,11 @@
           </div>
         </div>
       </div>
+
+      <div id="profile-players-box" class="profile-players-box" aria-label="Статистика игроков">
+        <span class="profile-players-title">В ИГРЕ</span>
+        <span id="players-count-value" class="profile-players-count">1</span>
+      </div>
     </div>
   </section>
 
@@ -947,6 +995,25 @@
       if (!rawAddress) return 'Подключить TON';
       if (rawAddress.length <= 10) return rawAddress;
       return `${rawAddress.slice(0, 4)}…${rawAddress.slice(-3)}`;
+    }
+
+    function setPlayersCount(value) {
+      const num = Math.max(0, Number.parseInt(value, 10) || 0);
+      localStorage.setItem('cryptoSecretPlayersCount', String(num));
+      const el = document.getElementById('players-count-value');
+      if (el) el.textContent = num.toLocaleString('ru-RU');
+    }
+
+    function initPlayersCounter() {
+      const saved = localStorage.getItem('cryptoSecretPlayersCount');
+      const initial = saved === null ? 1 : Number.parseInt(saved, 10);
+      setPlayersCount(Number.isFinite(initial) ? initial : 1);
+      window.setPlayersCount = setPlayersCount;
+      window.addEventListener('app:players-count', (event) => {
+        if (event?.detail && 'count' in event.detail) {
+          setPlayersCount(event.detail.count);
+        }
+      });
     }
 
     function getOrCreateRefCode(user) {
@@ -1173,6 +1240,7 @@
       if (gameRoot) gameRoot.classList.toggle('hidden', !isLager);
 
       document.getElementById('panel-profil')?.classList.toggle('open', activeTab === 'profil');
+      document.getElementById('profile-players-box')?.classList.toggle('open', activeTab === 'profil');
       document.getElementById('panel-zadanya')?.classList.toggle('open', activeTab === 'zadanya');
 
       if (activeTab === 'profil') {
@@ -1282,6 +1350,7 @@
     });
 
     initTelegramProfile();
+    initPlayersCounter();
     syncHomeCharacter();
     renderTrophies();
     setActiveTab('lager');
