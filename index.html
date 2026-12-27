@@ -564,23 +564,9 @@
         0 0 20px rgba(255, 205, 95, 0.42);
     }
 
-    .hotspot-sklad {
-      top: 23%;
-      left: 11%;
-      animation-delay: 0s;
-    }
-
-    .hotspot-trofei {
-      top: 22%;
-      left: 51%;
-      animation-delay: 1.4s;
-    }
-
-    .hotspot-kuznya {
-      top: 29%;
-      right: 6%;
-      animation-delay: 2.8s;
-    }
+    .hotspot-sklad { top: 23%; left: 11%; animation-delay: 0s; }
+    .hotspot-trofei { top: 22%; left: 51%; animation-delay: 1.4s; }
+    .hotspot-kuznya { top: 29%; right: 6%; animation-delay: 2.8s; }
 
     .trofei-drawer {
       position: fixed;
@@ -597,9 +583,7 @@
       overflow: hidden;
     }
 
-    .trofei-drawer.open {
-      display: flex;
-    }
+    .trofei-drawer.open { display: flex; }
 
     .trofei-header {
       display: flex;
@@ -618,11 +602,7 @@
       text-shadow: 0 0 12px rgba(255, 204, 92, 0.35);
     }
 
-    .trofei-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .trofei-actions { display: flex; align-items: center; gap: 8px; }
 
     .trofei-clear {
       padding: 6px 10px;
@@ -721,11 +701,7 @@
       overflow: hidden;
     }
 
-    .sborka-preview img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
+    .sborka-preview img { width: 100%; height: 100%; object-fit: contain; }
 
     .sborka-name {
       font-family: "Cinzel Decorative", "Cormorant Garamond", Georgia, serif;
@@ -742,11 +718,7 @@
       text-align: center;
     }
 
-    .sborka-actions {
-      width: 100%;
-      display: flex;
-      gap: 8px;
-    }
+    .sborka-actions { width: 100%; display: flex; gap: 8px; }
 
     .nft-card {
       position: relative;
@@ -764,9 +736,7 @@
 
     .nft-card.equipped {
       border-color: #ffd76a;
-      box-shadow:
-        inset 0 0 18px rgba(255, 216, 112, 0.22),
-        0 0 18px rgba(255, 205, 88, 0.42);
+      box-shadow: inset 0 0 18px rgba(255, 216, 112, 0.22), 0 0 18px rgba(255, 205, 88, 0.42);
     }
 
     .nft-frame {
@@ -781,19 +751,8 @@
       place-items: center;
     }
 
-    .nft-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .nft-fallback {
-      font-size: 11px;
-      font-weight: 700;
-      color: #d6be8e;
-      text-align: center;
-      padding: 8px;
-    }
+    .nft-frame img { width: 100%; height: 100%; object-fit: cover; }
+    .nft-fallback { font-size: 11px; font-weight: 700; color: #d6be8e; text-align: center; padding: 8px; }
 
     .nft-badge {
       position: absolute;
@@ -816,11 +775,7 @@
       letter-spacing: 0.4px;
     }
 
-    .nft-meta {
-      font-size: 11px;
-      font-weight: 700;
-      color: #d6be8e;
-    }
+    .nft-meta { font-size: 11px; font-weight: 700; color: #d6be8e; }
 
     .nft-place-btn {
       width: 100%;
@@ -837,15 +792,8 @@
       transition: transform 0.14s ease, background 0.2s ease;
     }
 
-    .nft-place-btn:active {
-      transform: scale(0.96);
-    }
-
-    .nft-card.equipped .nft-place-btn {
-      background: linear-gradient(180deg, #ffe699, #cfa03b);
-      color: #1e1508;
-      border-color: #ffe8a3;
-    }
+    .nft-place-btn:active { transform: scale(0.96); }
+    .nft-card.equipped .nft-place-btn { background: linear-gradient(180deg, #ffe699, #cfa03b); color: #1e1508; border-color: #ffe8a3; }
 
     .top-modal {
       position: fixed;
@@ -854,63 +802,73 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
-      background: rgba(5, 5, 8, 0.72);
+      padding: 0;
+      background: rgba(5, 5, 8, 0.78);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
     }
 
-    .top-modal.open {
-      display: flex;
-    }
+    .top-modal.open { display: flex; }
 
-    .top-modal-card {
-      width: min(100%, 380px);
-      max-height: 76vh;
+    .top-modal-card--frameless {
+      position: relative;
+      width: 100%;
+      height: 100%;
       display: flex;
-      flex-direction: column;
-      border-radius: 22px;
-      border: 1.5px solid rgba(255, 218, 130, 0.55);
-      background: linear-gradient(180deg, rgba(34, 25, 16, 0.96), rgba(12, 10, 8, 0.98));
-      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.8);
+      align-items: center;
+      justify-content: center;
       overflow: hidden;
     }
 
-    .top-modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 14px 16px 10px;
-      border-bottom: 1px solid rgba(255, 215, 120, 0.22);
+    .top-modal-art-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75);
     }
 
-    .top-modal-title {
-      font-family: "Cinzel Decorative", "Cormorant Garamond", Georgia, serif;
-      font-size: 17px;
-      font-weight: 900;
-      color: #ffe394;
-      letter-spacing: 0.7px;
+    .top-modal-art-fallback {
+      font-size: 13px;
+      font-weight: 700;
+      color: #e8d7b2;
     }
 
-    .top-modal-close {
-      width: 32px;
-      height: 32px;
+    .top-modal-close--floating {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 47;
+      width: 36px;
+      height: 36px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 215, 120, 0.35);
-      background: rgba(255, 215, 120, 0.08);
+      border: 1px solid rgba(255, 215, 120, 0.55);
+      background: rgba(24, 18, 12, 0.88);
       color: #ffe7a3;
-      font-size: 16px;
+      font-size: 18px;
       font-weight: 700;
       cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.65);
     }
 
-    .top-modal-list {
-      flex: 1;
+    .top-modal-list--overlay {
+      position: fixed;
+      top: 26%;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 46;
+      width: min(64vw, 290px);
+      max-height: 44vh;
       overflow-y: auto;
-      padding: 12px;
+      padding: 8px;
+      border-radius: 16px;
+      border: 1px solid rgba(92, 54, 14, 0.45);
+      background: rgba(255, 242, 204, 0.28);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
     }
 
     .top-row {
@@ -918,36 +876,31 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 10px 12px;
-      border-radius: 14px;
-      border: 1px solid rgba(255, 215, 120, 0.26);
-      background: rgba(24, 18, 12, 0.85);
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 215, 120, 0.35);
+      background: rgba(24, 18, 12, 0.86);
     }
 
     .top-row--self {
       border-color: #ffd76a;
-      background: linear-gradient(90deg, rgba(255, 214, 112, 0.18), rgba(24, 18, 12, 0.92));
+      background: linear-gradient(90deg, rgba(255, 214, 112, 0.28), rgba(24, 18, 12, 0.94));
     }
 
-    .top-row-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
+    .top-row-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
 
     .top-rank {
-      width: 26px;
+      width: 24px;
       text-align: center;
       font-family: "Orbitron", sans-serif;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 900;
       color: #ffd76a;
       flex-shrink: 0;
     }
 
     .top-player {
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       color: #fff3d6;
       white-space: nowrap;
@@ -957,7 +910,7 @@
 
     .top-score {
       font-family: "Orbitron", sans-serif;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 800;
       color: #ffe69e;
       flex-shrink: 0;
@@ -1016,9 +969,7 @@
       transition: opacity 0.24s ease;
     }
 
-    .dock-btn:active {
-      transform: scale(0.94);
-    }
+    .dock-btn:active { transform: scale(0.94); }
 
     .dock-btn img {
       position: relative;
@@ -1044,27 +995,15 @@
       transition: color 0.22s ease, text-shadow 0.22s ease;
     }
 
-    .dock-btn.active {
-      background: transparent;
-      box-shadow: none;
-    }
-
-    .dock-btn.active::before {
-      opacity: 1;
-    }
-
+    .dock-btn.active { background: transparent; box-shadow: none; }
+    .dock-btn.active::before { opacity: 1; }
     .dock-btn.active img {
       transform: translateY(-2px) scale(1.08);
-      filter:
-        drop-shadow(0 0 10px rgba(255, 215, 110, 0.9))
-        drop-shadow(0 0 20px rgba(255, 185, 65, 0.55));
+      filter: drop-shadow(0 0 10px rgba(255, 215, 110, 0.9)) drop-shadow(0 0 20px rgba(255, 185, 65, 0.55));
     }
-
     .dock-btn.active .dock-label {
       color: #ffe28a;
-      text-shadow:
-        0 0 10px rgba(255, 210, 105, 0.75),
-        0 2px 6px rgba(0, 0, 0, 0.85);
+      text-shadow: 0 0 10px rgba(255, 210, 105, 0.75), 0 2px 6px rgba(0, 0, 0, 0.85);
     }
   </style>
 </head>
@@ -1169,13 +1108,18 @@
     <div id="trofei-grid" class="trofei-grid"></div>
   </section>
 
-  <section id="top-modal" class="top-modal" role="dialog" aria-modal="true" aria-labelledby="top-modal-title">
-    <div class="top-modal-card">
-      <div class="top-modal-header">
-        <h2 id="top-modal-title" class="top-modal-title">Рейтинг ТОП</h2>
-        <button id="top-modal-close" class="top-modal-close" type="button" aria-label="Закрыть">×</button>
-      </div>
-      <div id="top-modal-list" class="top-modal-list"></div>
+  <section id="top-modal" class="top-modal" role="dialog" aria-modal="true" aria-label="Рейтинг ТОП">
+    <button id="top-modal-close" class="top-modal-close--floating" type="button" aria-label="Закрыть">×</button>
+    <div class="top-modal-card--frameless">
+      <img
+        id="top-modal-art-img"
+        class="top-modal-art-img"
+        src="assets/lider.png?v=2"
+        alt="Рейтинг ТОП"
+        onerror="this.style.display='none'; document.getElementById('top-modal-art-fallback').style.display='block';"
+      />
+      <span id="top-modal-art-fallback" class="top-modal-art-fallback" style="display:none;">Файл assets/lider.png не найден</span>
+      <div id="top-modal-list" class="top-modal-list--overlay"></div>
     </div>
   </section>
 
