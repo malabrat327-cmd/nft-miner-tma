@@ -1241,8 +1241,15 @@
 
     function formatShortAddress(rawAddress) {
       if (!rawAddress) return 'Подключить TON';
-      if (rawAddress.length <= 10) return rawAddress;
-      return `${rawAddress.slice(0, 4)}…${rawAddress.slice(-3)}`;
+      let friendly = rawAddress;
+      try {
+        const TCUI = window.TON_CONNECT_UI;
+        if (TCUI?.toUserFriendlyAddress) {
+          friendly = TCUI.toUserFriendlyAddress(rawAddress, false);
+        }
+      } catch (_) {}
+      if (friendly.length <= 10) return friendly;
+      return `${friendly.slice(0, 4)}…${friendly.slice(-4)}`;
     }
 
     function setPlayersCount(value) {
