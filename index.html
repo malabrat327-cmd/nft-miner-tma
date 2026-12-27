@@ -255,6 +255,7 @@
     }
 
     .profile-art-wrap {
+      position: relative;
       width: 100%;
       height: 100%;
       display: flex;
@@ -276,6 +277,76 @@
       font-size: 13px;
       font-weight: 700;
       color: #e8d7b2;
+    }
+
+    .profile-scroll-top {
+      position: fixed;
+      top: 17.5%;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      z-index: 16;
+      pointer-events: none;
+      max-width: 56vw;
+    }
+
+    .profile-scroll-avatar {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2.5px solid #ffd875;
+      background: radial-gradient(circle at 35% 30%, #3b2b18, #161009);
+      box-shadow:
+        0 6px 18px rgba(0, 0, 0, 0.7),
+        0 0 18px rgba(255, 206, 94, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Cinzel Decorative", "Cormorant Garamond", Georgia, serif;
+      font-size: 28px;
+      font-weight: 900;
+      color: #ffe394;
+    }
+
+    .profile-scroll-username {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: #3d240b;
+      text-shadow: 0 1px 0 rgba(255, 238, 194, 0.55);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .profile-scroll-name {
+      position: fixed;
+      top: 47%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 16;
+      pointer-events: none;
+      max-width: 46vw;
+      font-family: "Cinzel Decorative", "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(16px, 4.4vw, 23px);
+      font-weight: 900;
+      line-height: 1.15;
+      text-align: center;
+      color: #381f08;
+      text-shadow:
+        0 1px 0 rgba(255, 235, 186, 0.65),
+        0 2px 10px rgba(92, 54, 14, 0.25);
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      word-break: break-word;
     }
 
     .tab-panel-title {
@@ -732,6 +803,13 @@
         onerror="this.style.display='none'; document.getElementById('profile-art-fallback').style.display='block';"
       />
       <span id="profile-art-fallback" class="profile-art-fallback" style="display:none;">Файл assets/prof.png не найден</span>
+
+      <div class="profile-scroll-top">
+        <div id="scroll-avatar-box" class="profile-scroll-avatar">U</div>
+        <span id="scroll-username" class="profile-scroll-username">@player</span>
+      </div>
+
+      <div id="scroll-player-name" class="profile-scroll-name">Игрок</div>
     </div>
   </section>
 
@@ -820,14 +898,63 @@
       }
     }
 
+    function syncProfileOverlay(user) {
+      const fullName = user
+        ? [user.first_name, user.last_name].filter(Boolean).join(' ') || (user.username ? `@${user.username}` : 'Игрок')
+        : 'Игрок';
+      const username = user?.username ? `@${user.username}` : '';
+      const initial = (user?.first_name || user?.username || 'U')[0].toUpperCase();
+
+      const nameEl = document.getElementById('scroll-player-name');
+      const usernameEl = document.getElementById('scroll-username');
+      const avatarBox = document.getElementById('scroll-avatar-box');
+
+      if (nameEl) nameEl.textContent = fullName;
+      if (usernameEl) {
+        usernameEl.textContent = username;
+        usernameEl.style.display = username ? 'block' : 'none';
+      }
+
+      if (!avatarBox) return;
+      if (user?.photo_url) {
+        if (avatarBox.tagName === 'IMG') {
+          avatarBox.src = user.photo_url;
+        } else {
+          const img = document.createElement('img');
+          img.id = 'scroll-avatar-box';
+          img.className = 'profile-scroll-avatar';
+          img.src = user.photo_url;
+          img.alt = 'Avatar';
+          img.onerror = () => {
+            const fallback = document.createElement('div');
+            fallback.id = 'scroll-avatar-box';
+            fallback.className = 'profile-scroll-avatar';
+            fallback.textContent = initial;
+            img.replaceWith(fallback);
+          };
+          avatarBox.replaceWith(img);
+        }
+      } else if (avatarBox.tagName === 'IMG') {
+        const fallback = document.createElement('div');
+        fallback.id = 'scroll-avatar-box';
+        fallback.className = 'profile-scroll-avatar';
+        fallback.textContent = initial;
+        avatarBox.replaceWith(fallback);
+      } else {
+        avatarBox.textContent = initial;
+      }
+    }
+
     function initTelegramProfile() {
+      const user = tg?.initDataUnsafe?.user || null;
+      syncProfileOverlay(user);
+
       if (!tg) return;
       try {
         tg.ready();
         tg.expand();
       } catch (_) {}
 
-      const user = tg.initDataUnsafe && tg.initDataUnsafe.user;
       if (!user) return;
 
       const displayName = user.username
