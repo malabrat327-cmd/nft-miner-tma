@@ -572,13 +572,13 @@
 
     .trofei-drawer {
       position: fixed;
-      inset: 68px 10px 78px;
+      inset: 68px 12px 78px;
       z-index: 35;
       display: none;
       flex-direction: column;
       border-radius: 22px;
       border: 1px solid rgba(255, 218, 130, 0.42);
-      background: linear-gradient(180deg, rgba(20, 16, 12, 0.9), rgba(10, 8, 7, 0.96));
+      background: linear-gradient(180deg, rgba(20, 16, 12, 0.88), rgba(10, 8, 7, 0.95));
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.75);
@@ -666,190 +666,11 @@
     .trofei-grid {
       flex: 1;
       overflow-y: auto;
-      padding: 10px 8px 14px;
+      padding: 12px;
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 7px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
       align-content: start;
-    }
-
-    .trofei-row-label {
-      grid-column: 1 / -1;
-      margin-top: 6px;
-      padding: 2px 6px;
-      font-family: "Cinzel Decorative", "Cormorant Garamond", Georgia, serif;
-      font-size: 11px;
-      font-weight: 900;
-      letter-spacing: 0.7px;
-      color: #ffe394;
-      border-bottom: 1px solid rgba(255, 215, 120, 0.18);
-    }
-
-    .trofei-row-label:first-child {
-      margin-top: 0;
-    }
-
-    @keyframes shimmerCommon {
-      0%, 100% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-    }
-
-    @keyframes shimmerRare {
-      0%, 100% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-    }
-
-    @keyframes shimmerLegendary {
-      0%, 100% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-    }
-
-    @keyframes shimmerMythic {
-      0%, 100% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-    }
-
-    .nft-card {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      padding: 2px;
-      border-radius: 12px;
-      background-size: 260% 260%;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.55);
-      transition: transform 0.16s ease, box-shadow 0.2s ease;
-    }
-
-    .nft-card--common {
-      background-image: linear-gradient(135deg, #64748b, #cbd5e1, #94a3b8, #475569);
-      animation: shimmerCommon 5.5s ease-in-out infinite;
-    }
-
-    .nft-card--rare {
-      background-image: linear-gradient(135deg, #0284c7, #38bdf8, #818cf8, #0369a1);
-      animation: shimmerRare 4.4s ease-in-out infinite;
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.35);
-    }
-
-    .nft-card--legendary {
-      background-image: linear-gradient(135deg, #d97706, #fde047, #fb923c, #b45309);
-      animation: shimmerLegendary 3.6s ease-in-out infinite;
-      box-shadow: 0 0 14px rgba(250, 204, 21, 0.42);
-    }
-
-    .nft-card--mythic {
-      background-image: linear-gradient(135deg, #ec4899, #a855f7, #22d3ee, #f43f5e);
-      animation: shimmerMythic 3.1s ease-in-out infinite;
-      box-shadow: 0 0 16px rgba(192, 132, 252, 0.52);
-    }
-
-    .nft-card-inner {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      padding: 5px 4px;
-      border-radius: 10px;
-      background: linear-gradient(180deg, rgba(27, 21, 15, 0.94), rgba(11, 9, 7, 0.98));
-    }
-
-    .nft-card.equipped {
-      transform: translateY(-2px);
-    }
-
-    .nft-frame {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 3 / 5;
-      border-radius: 8px;
-      overflow: hidden;
-      border: 1px solid rgba(255, 224, 150, 0.28);
-      background: radial-gradient(circle at 50% 80%, rgba(255, 214, 120, 0.16), rgba(10, 8, 7, 0.94));
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-    }
-
-    .nft-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      object-position: center bottom;
-      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.85));
-    }
-
-    .nft-fallback {
-      font-size: 9px;
-      font-weight: 700;
-      color: #d6be8e;
-      text-align: center;
-      padding: 4px;
-    }
-
-    .nft-badge {
-      position: absolute;
-      top: 3px;
-      left: 50%;
-      transform: translateX(-50%);
-      padding: 1px 5px;
-      border-radius: 999px;
-      font-size: 7px;
-      font-weight: 900;
-      white-space: nowrap;
-      color: #1c1408;
-      background: linear-gradient(180deg, #ffe79e, #d69e36);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
-    }
-
-    .nft-name {
-      font-family: "Cinzel Decorative", "Cormorant Garamond", Georgia, serif;
-      font-size: 9px;
-      font-weight: 900;
-      color: #fff2d1;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 100%;
-    }
-
-    .nft-meta {
-      font-size: 8px;
-      font-weight: 800;
-      letter-spacing: 0.2px;
-      white-space: nowrap;
-    }
-
-    .nft-meta--common { color: #cbd5e1; }
-    .nft-meta--rare { color: #7dd3fc; }
-    .nft-meta--legendary { color: #fde047; }
-    .nft-meta--mythic { color: #f0abfc; }
-
-    .nft-place-btn {
-      width: 100%;
-      margin-top: auto;
-      padding: 4px 2px;
-      border-radius: 7px;
-      border: 1px solid rgba(255, 215, 110, 0.45);
-      background: linear-gradient(180deg, rgba(255, 214, 112, 0.22), rgba(130, 92, 26, 0.34));
-      color: #fff0c2;
-      font-size: 8px;
-      font-weight: 800;
-      cursor: pointer;
-      transition: transform 0.14s ease;
-    }
-
-    .nft-place-btn:active {
-      transform: scale(0.95);
-    }
-
-    .nft-card.equipped .nft-place-btn {
-      background: linear-gradient(180deg, #ffe699, #cfa03b);
-      color: #1e1508;
-      border-color: #ffe8a3;
     }
 
     .trofei-empty {
@@ -878,11 +699,11 @@
     }
 
     .sborka-preview {
-      width: 128px;
-      height: 184px;
+      width: 148px;
+      height: 148px;
       border-radius: 16px;
       border: 1.5px solid rgba(255, 224, 150, 0.55);
-      background: radial-gradient(circle at 50% 75%, rgba(255, 214, 120, 0.2), rgba(12, 10, 9, 0.92));
+      background: radial-gradient(circle at 50% 35%, rgba(255, 214, 120, 0.2), rgba(12, 10, 9, 0.92));
       display: grid;
       place-items: center;
       overflow: hidden;
@@ -892,7 +713,6 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
-      object-position: center bottom;
     }
 
     .sborka-name {
@@ -912,14 +732,107 @@
 
     .sborka-actions {
       width: 100%;
-      max-width: 280px;
       display: flex;
       gap: 8px;
     }
 
-    .sborka-actions .nft-place-btn {
-      padding: 9px 10px;
+    .nft-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      padding: 10px;
+      border-radius: 16px;
+      border: 1.5px solid rgba(235, 194, 112, 0.38);
+      background: linear-gradient(180deg, rgba(38, 29, 20, 0.72), rgba(16, 13, 10, 0.88));
+      box-shadow: inset 0 0 16px rgba(255, 204, 96, 0.08), 0 8px 18px rgba(0, 0, 0, 0.5);
+      transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .nft-card.equipped {
+      border-color: #ffd76a;
+      box-shadow:
+        inset 0 0 18px rgba(255, 216, 112, 0.22),
+        0 0 18px rgba(255, 205, 88, 0.42);
+    }
+
+    .nft-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 224, 150, 0.45);
+      background: radial-gradient(circle at 50% 35%, rgba(255, 214, 120, 0.18), rgba(12, 10, 9, 0.92));
+      display: grid;
+      place-items: center;
+    }
+
+    .nft-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .nft-fallback {
       font-size: 11px;
+      font-weight: 700;
+      color: #d6be8e;
+      text-align: center;
+      padding: 8px;
+    }
+
+    .nft-badge {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      color: #1c1408;
+      background: linear-gradient(180deg, #ffe79e, #d69e36);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+    }
+
+    .nft-name {
+      font-family: "Cinzel Decorative", "Cormorant Garamond", Georgia, serif;
+      font-size: 14px;
+      font-weight: 900;
+      color: #fff2d1;
+      letter-spacing: 0.4px;
+    }
+
+    .nft-meta {
+      font-size: 11px;
+      font-weight: 700;
+      color: #d6be8e;
+    }
+
+    .nft-place-btn {
+      width: 100%;
+      margin-top: 2px;
+      padding: 7px 8px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 215, 110, 0.52);
+      background: linear-gradient(180deg, rgba(255, 214, 112, 0.24), rgba(130, 92, 26, 0.34));
+      color: #fff0c2;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.2s ease;
+    }
+
+    .nft-place-btn:active {
+      transform: scale(0.96);
+    }
+
+    .nft-card.equipped .nft-place-btn {
+      background: linear-gradient(180deg, #ffe699, #cfa03b);
+      color: #1e1508;
+      border-color: #ffe8a3;
     }
 
     .bottom-dock {
@@ -1148,30 +1061,22 @@
     const tg = window.Telegram && window.Telegram.WebApp;
 
     const NFT_TROPHIES = [
-      { id: 'char1', name: 'Рагнар', image: 'assets/characters/char1.png', code: '#01', scale: 1.0, offsetY: 0 },
-      { id: 'char2', name: 'Фрея', image: 'assets/characters/char2.png', code: '#02', scale: 0.94, offsetY: 6 },
-      { id: 'char3', name: 'Бьорн', image: 'assets/characters/char3.png', code: '#03', scale: 0.95, offsetY: 5 },
-      { id: 'char4', name: 'Астрид', image: 'assets/characters/char4.png', code: '#04', scale: 1.0, offsetY: 0 },
-      { id: 'char5', name: 'Сигурд', image: 'assets/characters/char5.png', code: '#05', scale: 1.02, offsetY: 0 },
-      { id: 'char6', name: 'Торвальд', image: 'assets/characters/char6.png', code: '#06', scale: 1.12, offsetY: 0 }
-    ];
-
-    const RARITY_TIERS = [
-      { id: 'common', label: 'Обычный' },
-      { id: 'rare', label: 'Редкий' },
-      { id: 'legendary', label: 'Легендарный' },
-      { id: 'mythic', label: 'Мифический' }
+      { id: 'char1', name: 'Рагнар', image: 'assets/characters/char1.png', rarity: 'NFT #01', scale: 1.0, offsetY: 0 },
+      { id: 'char2', name: 'Фрея', image: 'assets/characters/char2.png', rarity: 'NFT #02', scale: 0.94, offsetY: 6 },
+      { id: 'char3', name: 'Бьорн', image: 'assets/characters/char3.png', rarity: 'NFT #03', scale: 0.95, offsetY: 5 },
+      { id: 'char4', name: 'Астрид', image: 'assets/characters/char4.png', rarity: 'NFT #04', scale: 1.0, offsetY: 0 },
+      { id: 'char5', name: 'Сигурд', image: 'assets/characters/char5.png', rarity: 'NFT #05', scale: 1.02, offsetY: 0 },
+      { id: 'char6', name: 'Торвальд', image: 'assets/characters/char6.png', rarity: 'NFT #06', scale: 1.12, offsetY: 0 }
     ];
 
     let connectedWalletAddress = localStorage.getItem('tonWalletAddress') || null;
     let homeNftId = localStorage.getItem('homeNftId') || '';
-    let homeNftTier = localStorage.getItem('homeNftTier') || 'common';
-    let ownedNftKeys = (() => {
+    let ownedNftIds = (() => {
       try {
-        const parsed = JSON.parse(localStorage.getItem('ownedNftKeys') || '[]');
+        const parsed = JSON.parse(localStorage.getItem('ownedNftIds') || '[]');
         if (Array.isArray(parsed) && parsed.length) return parsed;
       } catch (_) {}
-      return homeNftId ? [`${homeNftId}:${homeNftTier}`] : [];
+      return homeNftId ? [homeNftId] : [];
     })();
     let activeTrofeiTab = 'all';
     let activeTab = 'lager';
@@ -1185,11 +1090,7 @@
     }
 
     function saveOwnedNfts() {
-      localStorage.setItem('ownedNftKeys', JSON.stringify(ownedNftKeys));
-    }
-
-    function getTierMeta(tierId) {
-      return RARITY_TIERS.find((t) => t.id === tierId) || RARITY_TIERS[0];
+      localStorage.setItem('ownedNftIds', JSON.stringify(ownedNftIds));
     }
 
     function showToast(text) {
@@ -1460,35 +1361,27 @@
       window.dispatchEvent(new CustomEvent('app:tab-change', { detail: { tab: activeTab } }));
     }
 
-    function setHomeCharacter(nftId, tierId = 'common', closeDrawer = true) {
+    function setHomeCharacter(nftId, closeDrawer = true) {
       homeNftId = nftId || '';
-      homeNftTier = nftId ? (tierId || 'common') : 'common';
-
       if (homeNftId) {
         localStorage.setItem('homeNftId', homeNftId);
-        localStorage.setItem('homeNftTier', homeNftTier);
-        const key = `${homeNftId}:${homeNftTier}`;
-        if (!ownedNftKeys.includes(key)) {
-          ownedNftKeys.push(key);
+        if (!ownedNftIds.includes(homeNftId)) {
+          ownedNftIds.push(homeNftId);
           saveOwnedNfts();
         }
       } else {
         localStorage.removeItem('homeNftId');
-        localStorage.removeItem('homeNftTier');
       }
 
       syncHomeCharacter();
       renderTrophies();
 
       const selected = NFT_TROPHIES.find((item) => item.id === homeNftId) || null;
-      const tierMeta = getTierMeta(homeNftTier);
-      window.dispatchEvent(new CustomEvent('app:home-nft-change', {
-        detail: selected ? { ...selected, rarity: homeNftTier, rarityLabel: tierMeta.label } : null
-      }));
+      window.dispatchEvent(new CustomEvent('app:home-nft-change', { detail: selected }));
 
       if (selected) {
         setActiveTab('lager');
-        showToast(`${selected.name} (${tierMeta.label}) поставлен на экран`);
+        showToast(`${selected.name} поставлен на главный экран`);
         if (closeDrawer) toggleTrophiesDrawer(false);
       } else {
         showToast('Персонаж убран с главного экрана');
@@ -1497,22 +1390,20 @@
       if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('medium');
     }
 
-    function renderNftCard(item, tier, grid) {
-      const isEquipped = item.id === homeNftId && tier.id === homeNftTier;
+    function renderNftCard(item, grid) {
+      const isEquipped = item.id === homeNftId;
       const card = document.createElement('div');
-      card.className = `nft-card nft-card--${tier.id}${isEquipped ? ' equipped' : ''}`;
+      card.className = `nft-card${isEquipped ? ' equipped' : ''}`;
       card.innerHTML = `
-        <div class="nft-card-inner">
-          <div class="nft-frame">
-            <img src="${withAssetVersion(item.image)}" alt="${item.name}" loading="lazy" />
-            ${isEquipped ? '<span class="nft-badge">НА ЭКРАНЕ</span>' : ''}
-          </div>
-          <span class="nft-name">${item.name}</span>
-          <span class="nft-meta nft-meta--${tier.id}">${tier.label}</span>
-          <button class="nft-place-btn" type="button">
-            ${isEquipped ? 'Активен' : 'На экран'}
-          </button>
+        <div class="nft-frame">
+          <img src="${withAssetVersion(item.image)}" alt="${item.name}" loading="lazy" />
+          ${isEquipped ? '<span class="nft-badge">НА ЭКРАНЕ</span>' : ''}
         </div>
+        <span class="nft-name">${item.name}</span>
+        <span class="nft-meta">${item.rarity}</span>
+        <button class="nft-place-btn" type="button">
+          ${isEquipped ? 'Стоит на экране' : 'На главный экран'}
+        </button>
       `;
 
       const imgEl = card.querySelector('img');
@@ -1520,12 +1411,12 @@
         imgEl.remove();
         const fallback = document.createElement('div');
         fallback.className = 'nft-fallback';
-        fallback.textContent = `${item.id}.png`;
+        fallback.textContent = `Файл ${item.id}.png не найден`;
         card.querySelector('.nft-frame').prepend(fallback);
       }, { once: true });
 
       card.querySelector('.nft-place-btn').addEventListener('click', () => {
-        setHomeCharacter(item.id, tier.id, true);
+        setHomeCharacter(item.id, true);
       });
 
       grid.appendChild(card);
@@ -1546,15 +1437,14 @@
 
       if (activeTrofeiTab === 'set') {
         const equipped = NFT_TROPHIES.find((item) => item.id === homeNftId) || null;
-        const tierMeta = getTierMeta(homeNftTier);
         const panel = document.createElement('div');
         panel.className = 'sborka-panel';
         panel.innerHTML = `
           <div class="sborka-preview">
             ${equipped ? `<img src="${withAssetVersion(equipped.image)}" alt="${equipped.name}" />` : '<span class="nft-fallback">Сборка пуста</span>'}
           </div>
-          <div class="sborka-name">${equipped ? `${equipped.name} · ${tierMeta.label}` : 'Нет активного НФТ'}</div>
-          <div class="sborka-desc">${equipped ? `${equipped.code} — в сборке на главном экране.` : 'Выберите трофей во вкладке «Все НФТ», чтобы собрать отряд.'}</div>
+          <div class="sborka-name">${equipped ? equipped.name : 'Нет активного НФТ'}</div>
+          <div class="sborka-desc">${equipped ? `${equipped.rarity} — активен в лагере и участвует в сборке.` : 'Выберите трофей во вкладке «Все НФТ», чтобы собрать отряд.'}</div>
           <div class="sborka-actions">
             <button class="nft-place-btn" id="sborka-all-btn" type="button">Открыть Все НФТ</button>
             ${equipped ? '<button class="nft-place-btn" id="sborka-clear-btn" type="button">Снять</button>' : ''}
@@ -1562,42 +1452,23 @@
         `;
         grid.appendChild(panel);
         panel.querySelector('#sborka-all-btn')?.addEventListener('click', () => setTrofeiTab('all'));
-        panel.querySelector('#sborka-clear-btn')?.addEventListener('click', () => setHomeCharacter('', 'common', false));
+        panel.querySelector('#sborka-clear-btn')?.addEventListener('click', () => setHomeCharacter('', false));
         return;
       }
 
-      if (activeTrofeiTab === 'owned') {
-        const ownedEntries = [];
-        NFT_TROPHIES.forEach((item) => {
-          RARITY_TIERS.forEach((tier) => {
-            const key = `${item.id}:${tier.id}`;
-            const isEquipped = item.id === homeNftId && tier.id === homeNftTier;
-            if (ownedNftKeys.includes(key) || isEquipped) {
-              ownedEntries.push({ item, tier });
-            }
-          });
-        });
+      const list = activeTrofeiTab === 'owned'
+        ? NFT_TROPHIES.filter((item) => ownedNftIds.includes(item.id) || item.id === homeNftId)
+        : NFT_TROPHIES;
 
-        if (!ownedEntries.length) {
-          const empty = document.createElement('div');
-          empty.className = 'trofei-empty';
-          empty.textContent = 'У вас пока нет своих НФТ. Перейдите во вкладку «Все НФТ», чтобы выбрать редкость.';
-          grid.appendChild(empty);
-          return;
-        }
-
-        ownedEntries.forEach(({ item, tier }) => renderNftCard(item, tier, grid));
+      if (!list.length) {
+        const empty = document.createElement('div');
+        empty.className = 'trofei-empty';
+        empty.textContent = 'У вас пока нет своих НФТ. Перейдите во вкладку «Все НФТ», чтобы выбрать трофей.';
+        grid.appendChild(empty);
         return;
       }
 
-      NFT_TROPHIES.forEach((item) => {
-        const label = document.createElement('div');
-        label.className = 'trofei-row-label';
-        label.textContent = `${item.name} · ${item.code}`;
-        grid.appendChild(label);
-
-        RARITY_TIERS.forEach((tier) => renderNftCard(item, tier, grid));
-      });
+      list.forEach((item) => renderNftCard(item, grid));
     }
 
     function toggleTrophiesDrawer(forceState) {
@@ -1631,7 +1502,7 @@
       });
     });
 
-    document.getElementById('trofei-clear').addEventListener('click', () => setHomeCharacter('', 'common', false));
+    document.getElementById('trofei-clear').addEventListener('click', () => setHomeCharacter('', false));
     document.getElementById('trofei-close').addEventListener('click', () => toggleTrophiesDrawer(false));
 
     document.querySelectorAll('.dock-btn').forEach((btn) => {
