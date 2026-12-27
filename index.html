@@ -592,8 +592,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 12px 16px;
-      border-bottom: 1px solid rgba(255, 215, 120, 0.2);
+      padding: 12px 16px 8px;
     }
 
     .trofei-title {
@@ -634,6 +633,34 @@
       cursor: pointer;
     }
 
+    .trofei-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      padding: 0 12px 10px;
+      border-bottom: 1px solid rgba(255, 215, 120, 0.2);
+    }
+
+    .trofei-tab-btn {
+      padding: 7px 6px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 215, 120, 0.28);
+      background: rgba(34, 26, 18, 0.65);
+      color: #e8d3a6;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .trofei-tab-btn.active {
+      border-color: #ffd76a;
+      background: linear-gradient(180deg, #ffe699, #c89532);
+      color: #1f1407;
+      box-shadow: 0 0 12px rgba(255, 206, 86, 0.35);
+    }
+
     .trofei-grid {
       flex: 1;
       overflow-y: auto;
@@ -642,6 +669,69 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
       align-content: start;
+    }
+
+    .trofei-empty {
+      grid-column: 1 / -1;
+      padding: 28px 14px;
+      border-radius: 16px;
+      border: 1px dashed rgba(235, 194, 112, 0.35);
+      background: rgba(24, 19, 14, 0.65);
+      color: #dcc494;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .sborka-panel {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 16px;
+      border-radius: 18px;
+      border: 1.5px solid rgba(255, 215, 118, 0.42);
+      background: linear-gradient(180deg, rgba(42, 31, 20, 0.82), rgba(16, 12, 9, 0.94));
+    }
+
+    .sborka-preview {
+      width: 148px;
+      height: 148px;
+      border-radius: 16px;
+      border: 1.5px solid rgba(255, 224, 150, 0.55);
+      background: radial-gradient(circle at 50% 35%, rgba(255, 214, 120, 0.2), rgba(12, 10, 9, 0.92));
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .sborka-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .sborka-name {
+      font-family: "Cinzel Decorative", "Cormorant Garamond", Georgia, serif;
+      font-size: 18px;
+      font-weight: 900;
+      color: #ffe599;
+    }
+
+    .sborka-desc {
+      font-size: 12px;
+      color: #e2cca0;
+      max-width: 260px;
+      line-height: 1.45;
+      text-align: center;
+    }
+
+    .sborka-actions {
+      width: 100%;
+      display: flex;
+      gap: 8px;
     }
 
     .nft-card {
@@ -937,6 +1027,13 @@
         <button id="trofei-close" class="trofei-close" type="button" aria-label="Закрыть">×</button>
       </div>
     </div>
+
+    <div class="trofei-tabs" role="tablist" aria-label="Категории трофеев">
+      <button class="trofei-tab-btn" data-trofei-tab="owned" role="tab" type="button">Мои НФТ</button>
+      <button class="trofei-tab-btn" data-trofei-tab="set" role="tab" type="button">Сборка</button>
+      <button class="trofei-tab-btn active" data-trofei-tab="all" role="tab" type="button">Все НФТ</button>
+    </div>
+
     <div id="trofei-grid" class="trofei-grid"></div>
   </section>
 
@@ -972,6 +1069,14 @@
 
     let connectedWalletAddress = localStorage.getItem('tonWalletAddress') || null;
     let homeNftId = localStorage.getItem('homeNftId') || '';
+    let ownedNftIds = (() => {
+      try {
+        const parsed = JSON.parse(localStorage.getItem('ownedNftIds') || '[]');
+        if (Array.isArray(parsed) && parsed.length) return parsed;
+      } catch (_) {}
+      return homeNftId ? [homeNftId] : [];
+    })();
+    let activeTrofeiTab = 'all';
     let activeTab = 'lager';
     let tonConnectUI = null;
     let toastTimer = null;
@@ -980,6 +1085,10 @@
     function withAssetVersion(url) {
       const sep = url.includes('?') ? '&' : '?';
       return `${url}${sep}v=${ASSET_VERSION}`;
+    }
+
+    function saveOwnedNfts() {
+      localStorage.setItem('ownedNftIds', JSON.stringify(ownedNftIds));
     }
 
     function showToast(text) {
@@ -1252,8 +1361,15 @@
 
     function setHomeCharacter(nftId, closeDrawer = true) {
       homeNftId = nftId || '';
-      if (homeNftId) localStorage.setItem('homeNftId', homeNftId);
-      else localStorage.removeItem('homeNftId');
+      if (homeNftId) {
+        localStorage.setItem('homeNftId', homeNftId);
+        if (!ownedNftIds.includes(homeNftId)) {
+          ownedNftIds.push(homeNftId);
+          saveOwnedNfts();
+        }
+      } else {
+        localStorage.removeItem('homeNftId');
+      }
 
       syncHomeCharacter();
       renderTrophies();
@@ -1272,42 +1388,85 @@
       if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('medium');
     }
 
+    function renderNftCard(item, grid) {
+      const isEquipped = item.id === homeNftId;
+      const card = document.createElement('div');
+      card.className = `nft-card${isEquipped ? ' equipped' : ''}`;
+      card.innerHTML = `
+        <div class="nft-frame">
+          <img src="${withAssetVersion(item.image)}" alt="${item.name}" loading="lazy" />
+          ${isEquipped ? '<span class="nft-badge">НА ЭКРАНЕ</span>' : ''}
+        </div>
+        <span class="nft-name">${item.name}</span>
+        <span class="nft-meta">${item.rarity}</span>
+        <button class="nft-place-btn" type="button">
+          ${isEquipped ? 'Стоит на экране' : 'На главный экран'}
+        </button>
+      `;
+
+      const imgEl = card.querySelector('img');
+      imgEl.addEventListener('error', () => {
+        imgEl.remove();
+        const fallback = document.createElement('div');
+        fallback.className = 'nft-fallback';
+        fallback.textContent = `Файл ${item.id}.png не найден`;
+        card.querySelector('.nft-frame').prepend(fallback);
+      }, { once: true });
+
+      card.querySelector('.nft-place-btn').addEventListener('click', () => {
+        setHomeCharacter(item.id, true);
+      });
+
+      grid.appendChild(card);
+    }
+
+    function setTrofeiTab(tab) {
+      activeTrofeiTab = tab || 'all';
+      document.querySelectorAll('.trofei-tab-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.trofeiTab === activeTrofeiTab);
+      });
+      renderTrophies();
+    }
+
     function renderTrophies() {
       const grid = document.getElementById('trofei-grid');
       if (!grid) return;
       grid.innerHTML = '';
 
-      NFT_TROPHIES.forEach((item) => {
-        const isEquipped = item.id === homeNftId;
-        const card = document.createElement('div');
-        card.className = `nft-card${isEquipped ? ' equipped' : ''}`;
-        card.innerHTML = `
-          <div class="nft-frame">
-            <img src="${withAssetVersion(item.image)}" alt="${item.name}" loading="lazy" />
-            ${isEquipped ? '<span class="nft-badge">НА ЭКРАНЕ</span>' : ''}
+      if (activeTrofeiTab === 'set') {
+        const equipped = NFT_TROPHIES.find((item) => item.id === homeNftId) || null;
+        const panel = document.createElement('div');
+        panel.className = 'sborka-panel';
+        panel.innerHTML = `
+          <div class="sborka-preview">
+            ${equipped ? `<img src="${withAssetVersion(equipped.image)}" alt="${equipped.name}" />` : '<span class="nft-fallback">Сборка пуста</span>'}
           </div>
-          <span class="nft-name">${item.name}</span>
-          <span class="nft-meta">${item.rarity}</span>
-          <button class="nft-place-btn" type="button">
-            ${isEquipped ? 'Стоит на экране' : 'На главный экран'}
-          </button>
+          <div class="sborka-name">${equipped ? equipped.name : 'Нет активного НФТ'}</div>
+          <div class="sborka-desc">${equipped ? `${equipped.rarity} — активен в лагере и участвует в сборке.` : 'Выберите трофей во вкладке «Все НФТ», чтобы собрать отряд.'}</div>
+          <div class="sborka-actions">
+            <button class="nft-place-btn" id="sborka-all-btn" type="button">Открыть Все НФТ</button>
+            ${equipped ? '<button class="nft-place-btn" id="sborka-clear-btn" type="button">Снять</button>' : ''}
+          </div>
         `;
+        grid.appendChild(panel);
+        panel.querySelector('#sborka-all-btn')?.addEventListener('click', () => setTrofeiTab('all'));
+        panel.querySelector('#sborka-clear-btn')?.addEventListener('click', () => setHomeCharacter('', false));
+        return;
+      }
 
-        const imgEl = card.querySelector('img');
-        imgEl.addEventListener('error', () => {
-          imgEl.remove();
-          const fallback = document.createElement('div');
-          fallback.className = 'nft-fallback';
-          fallback.textContent = `Файл ${item.id}.png не найден`;
-          card.querySelector('.nft-frame').prepend(fallback);
-        }, { once: true });
+      const list = activeTrofeiTab === 'owned'
+        ? NFT_TROPHIES.filter((item) => ownedNftIds.includes(item.id) || item.id === homeNftId)
+        : NFT_TROPHIES;
 
-        card.querySelector('.nft-place-btn').addEventListener('click', () => {
-          setHomeCharacter(item.id, true);
-        });
+      if (!list.length) {
+        const empty = document.createElement('div');
+        empty.className = 'trofei-empty';
+        empty.textContent = 'У вас пока нет своих НФТ. Перейдите во вкладку «Все НФТ», чтобы выбрать трофей.';
+        grid.appendChild(empty);
+        return;
+      }
 
-        grid.appendChild(card);
-      });
+      list.forEach((item) => renderNftCard(item, grid));
     }
 
     function toggleTrophiesDrawer(forceState) {
@@ -1319,6 +1478,13 @@
     }
 
     document.getElementById('ref-copy-btn')?.addEventListener('click', copyReferralLink);
+
+    document.querySelectorAll('.trofei-tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setTrofeiTab(btn.dataset.trofeiTab);
+        if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
+      });
+    });
 
     document.querySelectorAll('.scene-hotspot').forEach((btn) => {
       btn.addEventListener('click', () => {
