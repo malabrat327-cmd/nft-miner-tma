@@ -4,10 +4,16 @@ import path from "node:path";
 
 const BOT_TOKEN = process.env.BOT_TOKEN;
 const WEB_APP_URL = "https://malabrat327-cmd.github.io/nft-miner-tma/";
-const BANNER_VERSION = process.env.BANNER_VERSION || "20261227_2";
+const BANNER_VERSION = process.env.BANNER_VERSION || "20261227_3";
 const PHOTO_URL = `https://malabrat327-cmd.github.io/nft-miner-tma/assets/banner.png?v=${encodeURIComponent(BANNER_VERSION)}`;
 const LOCAL_BANNER_PATH = path.resolve("assets/banner.png");
 const PORT = process.env.PORT || 3000;
+
+const TONCONNECT_MANIFEST = {
+  url: "https://malabrat327-cmd.github.io/nft-miner-tma/",
+  name: "NFT Miner",
+  iconUrl: "https://malabrat327-cmd.github.io/nft-miner-tma/assets/icons/lager.png"
+};
 
 async function sendWelcome(chatId) {
   if (!BOT_TOKEN) return;
@@ -61,7 +67,24 @@ async function poll() {
   setTimeout(poll, 1000);
 }
 
-http.createServer((_, res) => {
-  res.writeHead(200, { "Content-Type": "text/plain" });
+http.createServer((req, res) => {
+  const pathname = (req.url || "/").split("?")[0];
+
+  if (pathname === "/tonconnect-manifest.json") {
+    res.writeHead(200, {
+      "Content-Type": "application/json; charset=utf-8",
+      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Allow-Methods": "GET, OPTIONS",
+      "Cache-Control": "no-cache"
+    });
+    if (req.method === "OPTIONS") {
+      res.end();
+      return;
+    }
+    res.end(JSON.stringify(TONCONNECT_MANIFEST));
+    return;
+  }
+
+  res.writeHead(200, { "Content-Type": "text/plain; charset=utf-8" });
   res.end("OK");
 }).listen(PORT, poll);
