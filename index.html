@@ -151,34 +151,36 @@
       filter: drop-shadow(0 0 8px rgba(255, 210, 77, 0.9));
     }
 
-    .ton-wallet-wrap {
-      flex-shrink: 0;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 215, 120, 0.32);
-      background: rgba(15, 15, 22, 0.36);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+    .profile-wallet-wrap {
+      margin-top: 12px;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 216, 118, 0.65);
+      background: linear-gradient(180deg, #4b2d10, #231407);
+      box-shadow: 0 5px 14px rgba(56, 31, 8, 0.35);
       overflow: hidden;
     }
 
-    .ton-wallet-wrap button,
-    .ton-wallet-wrap [data-tc-button="true"] {
-      height: 34px !important;
-      min-height: 34px !important;
-      padding: 0 13px !important;
-      border-radius: 999px !important;
+    .profile-wallet-wrap button,
+    .profile-wallet-wrap [data-tc-button="true"] {
+      width: 100% !important;
+      height: 36px !important;
+      min-height: 36px !important;
+      padding: 0 14px !important;
+      border-radius: 12px !important;
       border: none !important;
       background: transparent !important;
-      color: #ffd76a !important;
-      font-size: 11px !important;
+      color: #ffe69e !important;
+      font-size: 12px !important;
       font-weight: 800 !important;
       letter-spacing: 0.4px !important;
       box-shadow: none !important;
       cursor: pointer;
     }
 
-    .ton-wallet-wrap svg {
+    .profile-wallet-wrap svg {
       display: none !important;
     }
 
@@ -829,10 +831,6 @@
         </svg>
       </button>
     </div>
-
-    <div class="ton-wallet-wrap">
-      <div id="ton-wallet-box"></div>
-    </div>
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -868,6 +866,10 @@
           <div class="profile-ref-bar">
             <span id="ref-link-text" class="profile-ref-link">https://t.me/cryptosecret_bot?start=ref_guest</span>
             <button id="ref-copy-btn" class="profile-ref-copy" type="button">Копировать</button>
+          </div>
+
+          <div class="profile-wallet-wrap">
+            <div id="ton-wallet-box"></div>
           </div>
         </div>
       </div>
@@ -942,7 +944,7 @@
     }
 
     function formatShortAddress(rawAddress) {
-      if (!rawAddress) return 'TON';
+      if (!rawAddress) return 'Подключить TON';
       if (rawAddress.length <= 10) return rawAddress;
       return `${rawAddress.slice(0, 4)}…${rawAddress.slice(-3)}`;
     }
@@ -1090,19 +1092,19 @@
       const btn = document.querySelector('#ton-wallet-box button');
       if (!btn) return;
       const addr = tonConnectUI?.wallet?.account?.address || connectedWalletAddress;
-      btn.textContent = addr ? formatShortAddress(addr) : 'TON';
+      btn.textContent = formatShortAddress(addr);
     }
 
     function mountTonConnect() {
       const box = document.getElementById('ton-wallet-box');
       if (!box) return;
-      box.innerHTML = '';
 
       const TCUI = window.TON_CONNECT_UI && window.TON_CONNECT_UI.TonConnectUI;
       if (!TCUI) {
+        box.innerHTML = '';
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.textContent = 'TON';
+        btn.textContent = 'Подключить TON';
         btn.addEventListener('click', () => showToast('Скрипт TonConnect не загрузился'));
         box.appendChild(btn);
         return;
@@ -1113,7 +1115,7 @@
           manifestUrl: MANIFEST_URL,
           buttonRootId: 'ton-wallet-box',
           uiPreferences: { theme: 'DARK' },
-          actionsConfiguration: { twaReturnUrl: 'https://t.me/cryptosecret_bot' }
+          actionsConfiguration: { twaReturnUrl: `https://t.me/${BOT_USERNAME}` }
         });
 
         tonConnectUI.onStatusChange((wallet) => {
@@ -1172,6 +1174,10 @@
 
       document.getElementById('panel-profil')?.classList.toggle('open', activeTab === 'profil');
       document.getElementById('panel-zadanya')?.classList.toggle('open', activeTab === 'zadanya');
+
+      if (activeTab === 'profil') {
+        mountTonConnect();
+      }
 
       window.dispatchEvent(new CustomEvent('app:tab-change', { detail: { tab: activeTab } }));
     }
@@ -1276,7 +1282,6 @@
     });
 
     initTelegramProfile();
-    mountTonConnect();
     syncHomeCharacter();
     renderTrophies();
     setActiveTab('lager');
