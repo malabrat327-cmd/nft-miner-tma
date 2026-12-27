@@ -212,6 +212,46 @@
       z-index: 1;
     }
 
+    #game-root.hidden {
+      display: none;
+    }
+
+    .tab-panel {
+      position: fixed;
+      inset: 74px 14px 82px;
+      z-index: 15;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      padding: 20px;
+      border-radius: 22px;
+      border: 1px solid rgba(255, 218, 130, 0.34);
+      background: linear-gradient(180deg, rgba(18, 15, 12, 0.68), rgba(10, 8, 7, 0.84));
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      text-align: center;
+    }
+
+    .tab-panel.open {
+      display: flex;
+    }
+
+    .tab-panel-title {
+      font-family: "Cinzel Decorative", "Cormorant Garamond", Georgia, serif;
+      font-size: 20px;
+      font-weight: 900;
+      color: #ffe394;
+    }
+
+    .tab-panel-text {
+      font-size: 13px;
+      color: #e8d7b2;
+      max-width: 280px;
+      line-height: 1.45;
+    }
+
     .home-character-layer {
       position: fixed;
       left: 50%;
@@ -505,11 +545,11 @@
       align-items: center;
       justify-content: space-around;
       gap: 8px;
-      background: linear-gradient(180deg, rgba(22, 18, 14, 0.22), rgba(11, 9, 7, 0.34));
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      border: 1px solid rgba(226, 190, 122, 0.28);
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.36);
+      background: linear-gradient(180deg, rgba(22, 18, 14, 0.08), rgba(11, 9, 7, 0.14));
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      border: 1px solid rgba(226, 190, 122, 0.22);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
       z-index: 30;
     }
 
@@ -642,6 +682,16 @@
     <button class="scene-hotspot hotspot-kuznya" data-zone="kuznya" type="button">Кузня</button>
   </main>
 
+  <section id="panel-profil" class="tab-panel" aria-label="Профиль">
+    <h2 class="tab-panel-title">Профиль</h2>
+    <p class="tab-panel-text">Статистика игрока, подключённый кошелёк TON и прогресс лагеря.</p>
+  </section>
+
+  <section id="panel-zadanya" class="tab-panel" aria-label="Задания">
+    <h2 class="tab-panel-title">Задания</h2>
+    <p class="tab-panel-text">Ежедневные контракты и награды за добычу появятся здесь.</p>
+  </section>
+
   <section id="trofei-drawer" class="trofei-drawer" aria-label="Трофеи NFT">
     <div class="trofei-header">
       <h2 class="trofei-title">Трофеи</h2>
@@ -654,11 +704,11 @@
   </section>
 
   <nav class="bottom-dock" aria-label="Навигация">
-    <button class="dock-btn active" data-tab="profil" type="button">
+    <button class="dock-btn" data-tab="profil" type="button">
       <img src="assets/icons/profil.png" alt="Профиль" onerror="this.style.display='none'" />
       <span class="dock-label">Профиль</span>
     </button>
-    <button class="dock-btn" data-tab="lager" type="button">
+    <button class="dock-btn active" data-tab="lager" type="button">
       <img src="assets/icons/lager.png" alt="Лагерь" onerror="this.style.display='none'" />
       <span class="dock-label">Лагерь</span>
     </button>
@@ -684,6 +734,7 @@
 
     let connectedWalletAddress = localStorage.getItem('tonWalletAddress') || null;
     let homeNftId = localStorage.getItem('homeNftId') || '';
+    let activeTab = 'lager';
     let tonConnectUI = null;
     let toastTimer = null;
 
@@ -819,6 +870,24 @@
       layer.classList.remove('hidden');
     }
 
+    function setActiveTab(tab) {
+      activeTab = tab || 'lager';
+      toggleTrophiesDrawer(false);
+
+      document.querySelectorAll('.dock-btn').forEach((el) => {
+        el.classList.toggle('active', el.dataset.tab === activeTab);
+      });
+
+      const gameRoot = document.getElementById('game-root');
+      const isLager = activeTab === 'lager';
+      if (gameRoot) gameRoot.classList.toggle('hidden', !isLager);
+
+      document.getElementById('panel-profil')?.classList.toggle('open', activeTab === 'profil');
+      document.getElementById('panel-zadanya')?.classList.toggle('open', activeTab === 'zadanya');
+
+      window.dispatchEvent(new CustomEvent('app:tab-change', { detail: { tab: activeTab } }));
+    }
+
     function setHomeCharacter(nftId, closeDrawer = true) {
       homeNftId = nftId || '';
       if (homeNftId) localStorage.setItem('homeNftId', homeNftId);
@@ -831,6 +900,7 @@
       window.dispatchEvent(new CustomEvent('app:home-nft-change', { detail: selected }));
 
       if (selected) {
+        setActiveTab('lager');
         showToast(`${selected.name} поставлен на главный экран`);
         if (closeDrawer) toggleTrophiesDrawer(false);
       } else {
@@ -905,10 +975,7 @@
 
     document.querySelectorAll('.dock-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const tab = btn.dataset.tab;
-        toggleTrophiesDrawer(false);
-        document.querySelectorAll('.dock-btn').forEach((el) => el.classList.toggle('active', el === btn));
-        window.dispatchEvent(new CustomEvent('app:tab-change', { detail: { tab } }));
+        setActiveTab(btn.dataset.tab);
         if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
       });
     });
@@ -922,6 +989,7 @@
     mountTonConnect();
     syncHomeCharacter();
     renderTrophies();
+    setActiveTab('lager');
   </script>
 </body>
 </html>
