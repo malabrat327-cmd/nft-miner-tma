@@ -289,8 +289,7 @@
       align-items: center;
       gap: 6px;
       z-index: 16;
-      pointer-events: none;
-      max-width: 58vw;
+      max-width: 62vw;
     }
 
     .profile-scroll-avatar {
@@ -310,6 +309,7 @@
       font-size: 28px;
       font-weight: 900;
       color: #ffe394;
+      pointer-events: none;
     }
 
     .profile-scroll-username {
@@ -323,6 +323,7 @@
       overflow: hidden;
       text-overflow: ellipsis;
       max-width: 100%;
+      pointer-events: none;
     }
 
     .profile-scroll-brand {
@@ -336,6 +337,70 @@
         0 1px 0 rgba(255, 235, 186, 0.65),
         0 2px 8px rgba(92, 54, 14, 0.22);
       white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .profile-ref-box {
+      margin-top: 38px;
+      width: min(56vw, 240px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .profile-ref-label {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: #4e2d0e;
+      text-shadow: 0 1px 0 rgba(255, 238, 194, 0.55);
+      pointer-events: none;
+    }
+
+    .profile-ref-bar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 5px 4px 9px;
+      border-radius: 12px;
+      border: 1px solid rgba(92, 54, 14, 0.45);
+      background: rgba(255, 242, 204, 0.46);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 4px 12px rgba(56, 31, 8, 0.2);
+    }
+
+    .profile-ref-link {
+      flex: 1;
+      min-width: 0;
+      font-size: 11px;
+      font-weight: 700;
+      color: #2f1906;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: left;
+      user-select: text;
+    }
+
+    .profile-ref-copy {
+      flex-shrink: 0;
+      padding: 5px 9px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 216, 118, 0.65);
+      background: linear-gradient(180deg, #4b2d10, #231407);
+      color: #ffe69e;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      transition: transform 0.14s ease, filter 0.18s ease;
+    }
+
+    .profile-ref-copy:active {
+      transform: scale(0.94);
     }
 
     .tab-panel-title {
@@ -797,6 +862,14 @@
         <div id="scroll-avatar-box" class="profile-scroll-avatar">U</div>
         <span id="scroll-username" class="profile-scroll-username">@player</span>
         <span class="profile-scroll-brand">CRYPTO SECRET</span>
+
+        <div class="profile-ref-box">
+          <span class="profile-ref-label">Реферальная ссылка</span>
+          <div class="profile-ref-bar">
+            <span id="ref-link-text" class="profile-ref-link">https://t.me/cryptosecret_bot?start=ref_guest</span>
+            <button id="ref-copy-btn" class="profile-ref-copy" type="button">Копировать</button>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -834,6 +907,7 @@
 
   <script type="module">
     const MANIFEST_URL = 'https://malabrat327-cmd.github.io/nft-miner-tma/tonconnect-manifest.json';
+    const BOT_USERNAME = 'cryptosecret_bot';
     const ASSET_VERSION = '2';
     const tg = window.Telegram && window.Telegram.WebApp;
 
@@ -851,6 +925,7 @@
     let activeTab = 'lager';
     let tonConnectUI = null;
     let toastTimer = null;
+    let currentReferralLink = '';
 
     function withAssetVersion(url) {
       const sep = url.includes('?') ? '&' : '?';
@@ -870,6 +945,56 @@
       if (!rawAddress) return 'TON';
       if (rawAddress.length <= 10) return rawAddress;
       return `${rawAddress.slice(0, 4)}…${rawAddress.slice(-3)}`;
+    }
+
+    function getOrCreateRefCode(user) {
+      if (user?.id) return `ref_${user.id}`;
+      let savedCode = localStorage.getItem('cryptoSecretRefCode');
+      if (!savedCode) {
+        const rand = Math.random().toString(36).slice(2, 8);
+        savedCode = `ref_${rand}`;
+        localStorage.setItem('cryptoSecretRefCode', savedCode);
+      }
+      return savedCode;
+    }
+
+    function syncReferralLink(user) {
+      const refCode = getOrCreateRefCode(user);
+      currentReferralLink = `https://t.me/${BOT_USERNAME}?start=${refCode}`;
+      const el = document.getElementById('ref-link-text');
+      if (el) {
+        el.textContent = currentReferralLink;
+        el.title = currentReferralLink;
+      }
+    }
+
+    async function copyReferralLink() {
+      if (!currentReferralLink) return;
+      let copied = false;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try {
+          await navigator.clipboard.writeText(currentReferralLink);
+          copied = true;
+        } catch (_) {}
+      }
+
+      if (!copied) {
+        const temp = document.createElement('textarea');
+        temp.value = currentReferralLink;
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.focus();
+        temp.select();
+        try {
+          copied = document.execCommand('copy');
+        } catch (_) {}
+        temp.remove();
+      }
+
+      showToast(copied ? 'Реферальная ссылка скопирована' : 'Не удалось скопировать ссылку');
+      if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred(copied ? 'success' : 'warning');
     }
 
     function setAvatarFallback(initial) {
@@ -897,6 +1022,8 @@
         usernameEl.textContent = username;
         usernameEl.style.display = username ? 'block' : 'none';
       }
+
+      syncReferralLink(user);
 
       if (!avatarBox) return;
       if (user?.photo_url) {
@@ -1116,6 +1243,8 @@
       drawer.classList.toggle('open', next);
       if (next) renderTrophies();
     }
+
+    document.getElementById('ref-copy-btn')?.addEventListener('click', copyReferralLink);
 
     document.querySelectorAll('.scene-hotspot').forEach((btn) => {
       btn.addEventListener('click', () => {
