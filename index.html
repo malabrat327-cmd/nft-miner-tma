@@ -1189,6 +1189,7 @@
   <script type="module">
     const MANIFEST_URL = 'https://nft-miner-tma-1.onrender.com/tonconnect-manifest.json';
     const BOT_USERNAME = 'crypto_secret_miner_bot';
+    const FIREBASE_DB_URL = 'https://nft-miner-tma-461dc-default-rtdb.firebaseio.com';
     const ASSET_VERSION = '2';
     const tg = window.Telegram && window.Telegram.WebApp;
 
@@ -1261,6 +1262,35 @@
       if (el) el.textContent = num.toLocaleString('ru-RU');
     }
 
+    async function registerCurrentUserInFirebase(user) {
+      if (!FIREBASE_DB_URL || !user?.id) return;
+      const userId = String(user.id);
+      const payload = {
+        username: user.username ? `@${user.username}` : '',
+        firstName: user.first_name || '',
+        updatedAt: Date.now()
+      };
+      try {
+        await fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(userId)}.json`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+      } catch (_) {}
+    }
+
+    async function syncPlayersCountFromFirebase() {
+      if (!FIREBASE_DB_URL) return;
+      try {
+        const res = await fetch(`${FIREBASE_DB_URL}/users.json?shallow=true`, { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && typeof data === 'object') {
+          setPlayersCount(Object.keys(data).length);
+        }
+      } catch (_) {}
+    }
+
     function initPlayersCounter() {
       const saved = localStorage.getItem('cryptoSecretPlayersCount');
       const initial = saved === null ? 1 : Number.parseInt(saved, 10);
@@ -1271,6 +1301,9 @@
           setPlayersCount(event.detail.count);
         }
       });
+
+      const user = tg?.initDataUnsafe?.user || null;
+      registerCurrentUserInFirebase(user).finally(syncPlayersCountFromFirebase);
     }
 
     function getOrCreateRefCode(user) {
@@ -1536,6 +1569,7 @@
 
       if (activeTab === 'profil') {
         mountTonConnect();
+        syncPlayersCountFromFirebase();
       }
 
       window.dispatchEvent(new CustomEvent('app:tab-change', { detail: { tab: activeTab } }));
