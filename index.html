@@ -239,22 +239,31 @@
       display: flex;
     }
 
+    .tab-panel--frameless {
+      padding: 0;
+      border: none;
+      border-radius: 0;
+      background: transparent;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+
     .profile-art-wrap {
       width: 100%;
       height: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
-      border-radius: 16px;
       overflow: hidden;
     }
 
     .profile-art-img {
       width: 100%;
       height: 100%;
-      object-fit: contain;
-      border-radius: 16px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+      object-fit: cover;
+      object-position: center;
+      border-radius: 0;
+      box-shadow: none;
     }
 
     .profile-art-fallback {
@@ -707,7 +716,7 @@
     <button class="scene-hotspot hotspot-kuznya" data-zone="kuznya" type="button">Кузня</button>
   </main>
 
-  <section id="panel-profil" class="tab-panel" aria-label="Профиль">
+  <section id="panel-profil" class="tab-panel tab-panel--frameless" aria-label="Профиль">
     <div id="profile-art-wrap" class="profile-art-wrap">
       <img
         id="profile-art-img"
