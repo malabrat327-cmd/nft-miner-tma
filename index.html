@@ -834,12 +834,12 @@
 
     .top-modal-title--scroll {
       position: fixed;
-      top: 15.8%;
+      top: 15.6%;
       left: 50%;
       transform: translateX(-50%);
       z-index: 46;
       font-family: "Cinzel Decorative", "Cormorant Garamond", Georgia, serif;
-      font-size: clamp(22px, 6vw, 30px);
+      font-size: clamp(21px, 5.8vw, 29px);
       font-weight: 900;
       letter-spacing: 1.5px;
       color: #3d240b;
@@ -867,26 +867,30 @@
 
     .top-modal-list--overlay {
       position: fixed;
-      top: 20.5%;
+      top: 19.8%;
       left: 50%;
       transform: translateX(-50%);
       z-index: 46;
-      width: min(56vw, 246px);
-      max-height: 52vh;
+      width: min(58vw, 256px);
+      max-height: 55.5vh;
       overflow-y: auto;
-      padding: 2px 2px;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      touch-action: pan-y;
+      padding: 2px 4px 6px 2px;
       background: transparent;
       border: none;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 2px;
     }
 
     .top-row {
       display: grid;
-      grid-template-columns: 22px minmax(0, 1fr) auto;
+      grid-template-columns: 28px minmax(0, 1fr) auto;
       align-items: center;
       gap: 6px;
+      min-height: 22px;
       padding: 0;
       background: transparent;
       border: none;
@@ -904,18 +908,19 @@
     .top-rank {
       text-align: left;
       font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 14px;
+      font-size: 12.5px;
       font-weight: 900;
-      line-height: 1.25;
+      line-height: 1.18;
+      font-variant-numeric: tabular-nums;
       color: #3d240b;
       text-shadow: 0 1px 0 rgba(255, 238, 194, 0.65), 0 0 1px rgba(61, 36, 11, 0.65);
     }
 
     .top-player {
       font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 14px;
+      font-size: 12.5px;
       font-weight: 900;
-      line-height: 1.25;
+      line-height: 1.18;
       letter-spacing: 0.2px;
       color: #3d240b;
       text-shadow: 0 1px 0 rgba(255, 238, 194, 0.65), 0 0 1px rgba(61, 36, 11, 0.65);
@@ -927,9 +932,10 @@
 
     .top-score {
       font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 14px;
+      font-size: 12.5px;
       font-weight: 900;
-      line-height: 1.25;
+      line-height: 1.18;
+      font-variant-numeric: tabular-nums;
       color: #3d240b;
       text-shadow: 0 1px 0 rgba(255, 238, 194, 0.65), 0 0 1px rgba(61, 36, 11, 0.65);
       white-space: nowrap;
@@ -1191,6 +1197,12 @@
     let tonConnectUI = null;
     let toastTimer = null;
     let currentReferralLink = '';
+    const BASE_LEADERBOARD_NAMES = [
+      'Ragnarok', 'Freya_TON', 'BjornAxe', 'ValhallaKing', 'OdinPick',
+      'Astrid99', 'Sigurd_NFT', 'Thorvald', 'RuneMiner', 'SkaldGold',
+      'LokiCraft', 'FafnirOre', 'HelgaTON', 'TyrHammer', 'UllrBow',
+      'YmirFrost', 'FenrirClaw', 'BaldrSun', 'NjordWave', 'SifCrown'
+    ];
     let topLeaderboard = [
       { name: 'Ragnarok', score: 12500 },
       { name: 'Freya_TON', score: 9840 },
@@ -1202,6 +1214,33 @@
       { name: 'Thorvald', score: 3390 },
       { name: 'RuneMiner', score: 2710 }
     ];
+
+    function buildTop100Rows(sourceRows, selfName) {
+      const normalized = sourceRows.map((entry) => ({
+        name: String(entry?.name || 'Miner'),
+        score: Math.max(0, Number(entry?.score) || 0),
+        isSelf: Boolean(entry?.isSelf) || (selfName && entry?.name === selfName)
+      }));
+
+      if (selfName && !normalized.some((r) => r.isSelf)) {
+        normalized.push({ name: selfName, score: 0, isSelf: true });
+      }
+
+      const usedNames = new Set(normalized.map((r) => r.name.toLowerCase()));
+      let fillerIdx = 1;
+      while (normalized.length < 100) {
+        const baseName = BASE_LEADERBOARD_NAMES[(fillerIdx - 1) % BASE_LEADERBOARD_NAMES.length];
+        const candidate = fillerIdx <= BASE_LEADERBOARD_NAMES.length ? `${baseName}_${fillerIdx}` : `Miner_${fillerIdx}`;
+        fillerIdx += 1;
+        if (usedNames.has(candidate.toLowerCase())) continue;
+        usedNames.add(candidate.toLowerCase());
+        const syntheticScore = Math.max(10, 2600 - normalized.length * 24);
+        normalized.push({ name: candidate, score: syntheticScore, isSelf: false });
+      }
+
+      normalized.sort((a, b) => (b.score || 0) - (a.score || 0));
+      return normalized.slice(0, 100);
+    }
 
     function withAssetVersion(url) {
       const sep = url.includes('?') ? '&' : '?';
@@ -1681,17 +1720,10 @@
         ? `@${user.username}`
         : [user?.first_name, user?.last_name].filter(Boolean).join(' ') || 'Вы';
 
-      const rows = [...topLeaderboard];
-      const hasSelf = rows.some((r) => r.isSelf || r.name === selfName);
-      if (!hasSelf) {
-        rows.push({ name: selfName, score: 0, isSelf: true });
-      }
+      const topHundred = buildTop100Rows(topLeaderboard, selfName);
+      const fragment = document.createDocumentFragment();
 
-      rows.sort((a, b) => (b.score || 0) - (a.score || 0));
-      const topTen = rows.slice(0, 10);
-      listEl.innerHTML = '';
-
-      topTen.forEach((entry, idx) => {
+      topHundred.forEach((entry, idx) => {
         const row = document.createElement('div');
         row.className = `top-row${entry.isSelf ? ' top-row--self' : ''}`;
         row.innerHTML = `
@@ -1699,8 +1731,10 @@
           <span class="top-player">${entry.name}</span>
           <span class="top-score">${Number(entry.score || 0).toLocaleString('ru-RU')}</span>
         `;
-        listEl.appendChild(row);
+        fragment.appendChild(row);
       });
+
+      listEl.replaceChildren(fragment);
     }
 
     function toggleTopModal(forceState) {
