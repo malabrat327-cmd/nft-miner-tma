@@ -549,7 +549,6 @@
     .hotspot-trofei { top: 22%; left: 51%; animation-delay: 1.4s; }
     .hotspot-kuznya { top: 29%; right: 6%; animation-delay: 2.8s; }
 
-    /* Панели Кузницы и Склада в точном стиле выдвижного окна «Трофеи» */
     .zone-drawer {
       position: fixed;
       inset: 68px 12px 78px;
@@ -650,8 +649,8 @@
     }
 
     .furnace-art {
-      width: 58px;
-      height: 58px;
+      width: 62px;
+      height: 62px;
       border-radius: 12px;
       border: 1px solid rgba(255, 224, 150, 0.45);
       background: radial-gradient(circle at 50% 35%, rgba(255, 165, 60, 0.28), rgba(15, 11, 8, 0.94));
@@ -659,6 +658,14 @@
       place-items: center;
       font-size: 28px;
       flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .furnace-art img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 4px;
     }
 
     .furnace-name {
@@ -746,6 +753,13 @@
       font-weight: 800;
       color: #b7a382;
       font-variant-numeric: tabular-nums;
+    }
+
+    .forge-tier img {
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+      border-radius: 6px;
     }
 
     .forge-tier.reached { border-color: rgba(255, 215, 110, 0.55); color: #ffe599; }
@@ -1171,7 +1185,7 @@
       <img
         id="profile-art-img"
         class="profile-art-img"
-        src="assets/prof.png?v=2"
+        src="assets/prof.png?v=3"
         alt="Профиль"
         onerror="this.style.display='none'; document.getElementById('profile-art-fallback').style.display='block';"
       />
@@ -1209,7 +1223,6 @@
     <p class="tab-panel-text">Ежедневные контракты и награды за добычу появятся здесь.</p>
   </section>
 
-  <!-- Выдвижная панель Кузницы (стиль «Трофеи») -->
   <section id="forge-modal" class="zone-drawer" role="dialog" aria-label="Кузница">
     <div class="zone-drawer-head">
       <div class="zone-drawer-title-wrap">
@@ -1222,7 +1235,7 @@
     <div class="zone-drawer-body">
       <div class="zone-card">
         <div class="furnace-row">
-          <div class="furnace-art" aria-hidden="true">🔥</div>
+          <div id="forge-furnace-art" class="furnace-art" aria-hidden="true">🔥</div>
           <div>
             <div id="forge-furnace-name" class="furnace-name">Горн</div>
             <div id="forge-furnace-meta" class="furnace-meta">Уровень 68 из 120 · 130.8 H</div>
@@ -1252,7 +1265,6 @@
     </div>
   </section>
 
-  <!-- Выдвижная панель Склада (стиль «Трофеи») -->
   <section id="warehouse-modal" class="zone-drawer" role="dialog" aria-label="Склад">
     <div class="zone-drawer-head">
       <div class="zone-drawer-title-wrap">
@@ -1315,7 +1327,7 @@
       <img
         id="top-modal-art-img"
         class="top-modal-art-img"
-        src="assets/lider.png?v=2"
+        src="assets/lider.png?v=3"
         alt="Лидеры"
         onerror="this.style.display='none'; document.getElementById('top-modal-art-fallback').style.display='block';"
       />
@@ -1349,7 +1361,7 @@
     const MANIFEST_URL = 'https://nft-miner-tma-1.onrender.com/tonconnect-manifest.json';
     const BOT_USERNAME = 'crypto_secret_miner_bot';
     const FIREBASE_DB_URL = 'https://nft-miner-tma-461dc-default-rtdb.firebaseio.com';
-    const ASSET_VERSION = '2';
+    const ASSET_VERSION = '3';
     const MINING_STORAGE_KEY = 'cryptoSecretMiningStateV1';
     const tg = window.Telegram && window.Telegram.WebApp;
 
@@ -1363,12 +1375,12 @@
     ];
 
     const FURNACE_STAGES = [
-      { level: 1, title: 'Глиняный горн', icon: '🪨' },
-      { level: 20, title: 'Каменный горн', icon: '🧱' },
-      { level: 40, title: 'Угольный горн', icon: '⛏️' },
-      { level: 60, title: 'Железный горн', icon: '⚒️' },
-      { level: 80, title: 'Огненная печь', icon: '🔥' },
-      { level: 100, title: 'Горн Вальхаллы', icon: '⚡' }
+      { level: 1, title: 'Глиняный горн', icon: '🪨', image: 'assets/stage1.png' },
+      { level: 20, title: 'Каменный горн', icon: '🧱', image: 'assets/stage20.png' },
+      { level: 40, title: 'Угольный горн', icon: '⛏️', image: 'assets/stage40.png' },
+      { level: 60, title: 'Железный горн', icon: '⚒️', image: 'assets/stage60.png' },
+      { level: 80, title: 'Огненная печь', icon: '🔥', image: 'assets/stage80.png' },
+      { level: 100, title: 'Горн Вальхаллы', icon: '⚡', image: 'assets/stage100.png' }
     ];
 
     localStorage.removeItem('tonWalletAddress');
@@ -1456,6 +1468,11 @@
       return { current, next };
     }
 
+    function withAssetVersion(url) {
+      const sep = url.includes('?') ? '&' : '?';
+      return `${url}${sep}v=${ASSET_VERSION}`;
+    }
+
     function formatDuration(ms) {
       const totalSec = Math.max(0, Math.floor(ms / 1000));
       const h = Math.floor(totalSec / 3600);
@@ -1471,6 +1488,22 @@
       const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
       const s = String(totalSec % 60).padStart(2, '0');
       return `${h}:${m}:${s}`;
+    }
+
+    function renderFurnaceArt(stage) {
+      const artEl = document.getElementById('forge-furnace-art');
+      if (!artEl) return;
+      const src = withAssetVersion(stage.image);
+      if (artEl.dataset.src === src) return;
+      artEl.dataset.src = src;
+      artEl.innerHTML = `<img src="${src}" alt="${stage.title}" />`;
+      const img = artEl.querySelector('img');
+      if (img) {
+        img.onerror = () => {
+          artEl.dataset.src = '';
+          artEl.textContent = stage.icon;
+        };
+      }
     }
 
     function tickMining(now = Date.now()) {
@@ -1509,6 +1542,8 @@
       const hudCoins = document.getElementById('hud-coins');
       if (hudHashrate) hudHashrate.textContent = `${hashrate.toFixed(1)} H`;
       if (hudCoins) hudCoins.textContent = coinsText;
+
+      renderFurnaceArt(current);
 
       const forgeName = document.getElementById('forge-furnace-name');
       const forgeMeta = document.getElementById('forge-furnace-meta');
@@ -1569,7 +1604,12 @@
           const isCurrent = miningState.furnaceLevel >= stage.level && miningState.furnaceLevel < nextStageLevel;
           return `
             <div class="forge-tier${reached ? ' reached' : ''}${isCurrent ? ' current' : ''}">
-              <span aria-hidden="true">${stage.icon}</span>
+              <img
+                src="${withAssetVersion(stage.image)}"
+                alt="${stage.title}"
+                loading="lazy"
+                onerror="this.replaceWith(Object.assign(document.createElement('span'), { textContent: '${stage.icon}' }))"
+              />
               <span>${stage.level}</span>
             </div>
           `;
@@ -1666,11 +1706,6 @@
 
       normalized.sort((a, b) => (b.score || 0) - (a.score || 0));
       return normalized.slice(0, 100);
-    }
-
-    function withAssetVersion(url) {
-      const sep = url.includes('?') ? '&' : '?';
-      return `${url}${sep}v=${ASSET_VERSION}`;
     }
 
     function saveOwnedNfts() {
