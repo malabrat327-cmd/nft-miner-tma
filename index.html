@@ -77,11 +77,6 @@
       min-width: 0;
     }
 
-    @keyframes trophyFloat {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-4px); }
-    }
-
     .top-trophy-btn {
       width: 40px;
       height: 40px;
@@ -92,7 +87,6 @@
       place-items: center;
       cursor: pointer;
       flex-shrink: 0;
-      animation: trophyFloat 2.8s ease-in-out infinite;
       transition: transform 0.16s ease, filter 0.2s ease;
     }
 
@@ -537,7 +531,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 12px 16px 10px;
+      padding: 14px 16px 12px;
       border-bottom: 1px solid rgba(255, 215, 120, 0.2);
       flex-shrink: 0;
     }
@@ -545,38 +539,38 @@
     .zone-drawer-title-wrap {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
       min-width: 0;
     }
 
     .zone-drawer-badge {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
       border: 1px solid rgba(255, 214, 120, 0.38);
       background: radial-gradient(circle at 35% 30%, rgba(255, 198, 92, 0.28), rgba(22, 16, 11, 0.95));
       display: grid;
       place-items: center;
-      font-size: 17px;
+      font-size: 20px;
       flex-shrink: 0;
     }
 
     .zone-drawer-title {
       font-family: "Cinzel Decorative", "Cormorant Garamond", Georgia, serif;
-      font-size: 16px;
+      font-size: 18px;
       font-weight: 900;
       color: #ffe394;
       letter-spacing: 0.8px;
     }
 
     .zone-drawer-close {
-      width: 32px;
-      height: 32px;
+      width: 36px;
+      height: 36px;
       border-radius: 999px;
       border: 1px solid rgba(255, 215, 120, 0.35);
       background: rgba(255, 215, 120, 0.08);
       color: #ffe7a3;
-      font-size: 16px;
+      font-size: 18px;
       font-weight: 700;
       cursor: pointer;
       flex-shrink: 0;
@@ -593,36 +587,40 @@
     }
 
     .zone-drawer-stack {
+      flex: 1;
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
       gap: 14px;
     }
 
     .zone-card {
-      padding: 16px;
-      border-radius: 16px;
-      border: 1.5px solid rgba(235, 194, 112, 0.38);
-      background: linear-gradient(180deg, rgba(38, 29, 20, 0.8), rgba(16, 13, 10, 0.92));
+      flex: 1;
+      padding: 18px 16px;
+      border-radius: 18px;
+      border: 1.5px solid rgba(235, 194, 112, 0.42);
+      background: linear-gradient(180deg, rgba(38, 29, 20, 0.84), rgba(16, 13, 10, 0.94));
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      justify-content: center;
+      gap: 14px;
     }
 
     .furnace-row {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
     }
 
     .furnace-art {
-      width: 68px;
-      height: 68px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 224, 150, 0.45);
-      background: radial-gradient(circle at 50% 35%, rgba(255, 165, 60, 0.28), rgba(15, 11, 8, 0.94));
+      width: 96px;
+      height: 96px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 224, 150, 0.5);
+      background: radial-gradient(circle at 50% 35%, rgba(255, 165, 60, 0.3), rgba(15, 11, 8, 0.96));
       display: grid;
       place-items: center;
-      font-size: 28px;
+      font-size: 36px;
       flex-shrink: 0;
       overflow: hidden;
     }
@@ -636,22 +634,22 @@
 
     .furnace-name {
       font-family: "Cinzel Decorative", "Cormorant Garamond", Georgia, serif;
-      font-size: 16px;
+      font-size: 19px;
       font-weight: 900;
       color: #fff2d1;
     }
 
     .furnace-meta {
-      margin-top: 2px;
-      font-size: 12.5px;
+      margin-top: 4px;
+      font-size: 14px;
       color: #dfc89e;
       font-variant-numeric: tabular-nums;
-      line-height: 1.35;
+      line-height: 1.4;
     }
 
     .furnace-next {
-      margin-top: 5px;
-      font-size: 12px;
+      margin-top: 6px;
+      font-size: 13.5px;
       color: #f3c46b;
       font-weight: 700;
     }
@@ -661,15 +659,15 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      font-size: 13px;
-      font-weight: 700;
+      font-size: 15px;
+      font-weight: 800;
       color: #f4e6cc;
       font-variant-numeric: tabular-nums;
     }
 
     .zone-progress {
       width: 100%;
-      height: 9px;
+      height: 12px;
       border-radius: 999px;
       background: rgba(255, 214, 120, 0.14);
       overflow: hidden;
@@ -685,14 +683,14 @@
 
     .zone-cta-btn {
       width: 100%;
-      padding: 13px 14px;
-      border-radius: 12px;
+      padding: 16px 16px;
+      border-radius: 14px;
       border: 1px solid rgba(255, 226, 148, 0.72);
       background: linear-gradient(180deg, #ffd97d, #c98f29);
       color: #211405;
-      font-size: 13.5px;
+      font-size: 15px;
       font-weight: 900;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.5px;
       cursor: pointer;
       box-shadow: 0 6px 18px rgba(212, 152, 42, 0.28);
       transition: transform 0.14s ease;
@@ -702,41 +700,45 @@
     .zone-cta-btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
     .forge-tiers {
+      flex: 0.72;
       display: grid;
       grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 6px;
+      gap: 7px;
+      align-items: stretch;
     }
 
     .forge-tier {
       padding: 8px 4px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 212, 115, 0.24);
-      background: rgba(24, 17, 11, 0.85);
+      border-radius: 14px;
+      border: 1px solid rgba(255, 212, 115, 0.26);
+      background: rgba(24, 17, 11, 0.88);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
-      font-size: 11px;
+      justify-content: center;
+      gap: 5px;
+      font-size: 12.5px;
       font-weight: 800;
       color: #b7a382;
       font-variant-numeric: tabular-nums;
     }
 
     .forge-tier img {
-      width: 34px;
-      height: 34px;
+      width: 46px;
+      height: 46px;
       object-fit: contain;
-      border-radius: 6px;
+      border-radius: 8px;
     }
 
     .forge-tier.reached { border-color: rgba(255, 215, 110, 0.55); color: #ffe599; }
     .forge-tier.current { border-color: #ffd76a; background: rgba(255, 206, 86, 0.18); }
 
     .forge-note {
-      font-size: 12.5px;
+      font-size: 13.5px;
       color: #d9c5a2;
       text-align: center;
       line-height: 1.45;
+      padding-top: 2px;
     }
 
     .trofei-drawer {
@@ -1216,7 +1218,7 @@
         <div id="forge-tiers" class="forge-tiers" aria-label="Ступени горна"></div>
       </div>
 
-      <p class="forge-note">Улучшай горн гнома — добыча монет напрямую зависит от хешрейта (1 H → 100 H на 50 ур. → 100 ур.).</p>
+      <p class="forge-note">Улучшай горн — добыча монет напрямую зависит от хешрейта (1 H → 100 H на 50 ур. → 100 ур.).</p>
     </div>
   </section>
 
@@ -1254,7 +1256,7 @@
         </div>
       </div>
 
-      <p class="forge-note">Сюда копится добыча. Полный склад останавливает гнома и выключает лагерь из розыгрыша блоков.</p>
+      <p class="forge-note">Сюда копится добыча. Полный склад останавливает добычу и выключает лагерь из розыгрыша блоков.</p>
     </div>
   </section>
 
