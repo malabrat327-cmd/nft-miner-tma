@@ -1159,11 +1159,11 @@
     <div class="hud-stats" aria-label="Хешрейт и монеты">
       <div class="hud-pill" title="Текущий хешрейт">
         <span class="hud-pill-icon" aria-hidden="true">⚡</span>
-        <span id="hud-hashrate">130.8 H</span>
+        <span id="hud-hashrate">1.0 H</span>
       </div>
       <div class="hud-pill" title="Текущее количество монет">
         <span class="hud-pill-icon" aria-hidden="true">🪙</span>
-        <span id="hud-coins">100 658</span>
+        <span id="hud-coins">0</span>
       </div>
     </div>
   </div>
@@ -1185,7 +1185,7 @@
       <img
         id="profile-art-img"
         class="profile-art-img"
-        src="assets/prof.png?v=3"
+        src="assets/prof.png?v=4"
         alt="Профиль"
         onerror="this.style.display='none'; document.getElementById('profile-art-fallback').style.display='block';"
       />
@@ -1227,7 +1227,7 @@
     <div class="zone-drawer-head">
       <div class="zone-drawer-title-wrap">
         <div class="zone-drawer-badge" aria-hidden="true">⚒️</div>
-        <h2 class="zone-drawer-title">Кузница</h2>
+        <h2 class="zone-drawer-title">Кузня</h2>
       </div>
       <button id="forge-close" class="zone-drawer-close" type="button" aria-label="Закрыть">×</button>
     </div>
@@ -1235,22 +1235,22 @@
     <div class="zone-drawer-body">
       <div class="zone-card">
         <div class="furnace-row">
-          <div id="forge-furnace-art" class="furnace-art" aria-hidden="true">🔥</div>
+          <div id="forge-furnace-art" class="furnace-art" aria-hidden="true">🪨</div>
           <div>
-            <div id="forge-furnace-name" class="furnace-name">Горн</div>
-            <div id="forge-furnace-meta" class="furnace-meta">Уровень 68 из 120 · 130.8 H</div>
-            <div id="forge-next-stage" class="furnace-next">До «Огненной печи» — ур. 80</div>
+            <div id="forge-furnace-name" class="furnace-name">Глиняный горн</div>
+            <div id="forge-furnace-meta" class="furnace-meta">Уровень 1 из 100 · 1.0 H</div>
+            <div id="forge-next-stage" class="furnace-next">До «Каменного горна» — ур. 20</div>
           </div>
         </div>
         <div class="zone-progress">
-          <div id="forge-stage-fill" class="zone-progress-fill" style="width: 56%;"></div>
+          <div id="forge-stage-fill" class="zone-progress-fill" style="width: 1%;"></div>
         </div>
       </div>
 
       <div class="zone-card">
         <div class="zone-line-meta">
-          <span id="forge-craft-label">Куётся уровень 69</span>
-          <span id="forge-craft-timer">00:00:00</span>
+          <span id="forge-craft-label">Следующий уровень 2</span>
+          <span id="forge-craft-timer">00:07:00</span>
         </div>
         <div class="zone-progress">
           <div id="forge-craft-fill" class="zone-progress-fill" style="width: 0%;"></div>
@@ -1260,8 +1260,8 @@
 
       <div id="forge-tiers" class="forge-tiers" aria-label="Ступени горна"></div>
 
-      <p class="forge-note">Улучшай горн гнома — больше хешрейт и добыча. Хешрейт пригодится и для будущего токена игры.</p>
-      <div class="zone-coins-footer">Монеты: <span id="forge-coins-value">100 658</span></div>
+      <p class="forge-note">Улучшай горн гнома — добыча монет напрямую зависит от хешрейта (1 H → 100 H на 50 ур. → 100 ур.).</p>
+      <div class="zone-coins-footer">Монеты: <span id="forge-coins-value">0</span></div>
     </div>
   </section>
 
@@ -1278,14 +1278,14 @@
       <div class="zone-card">
         <div class="zone-line-meta">
           <span>Добыча на складе</span>
-          <span id="warehouse-level">ур. 16</span>
+          <span id="warehouse-level">ур. 1</span>
         </div>
         <div class="zone-progress">
           <div id="warehouse-fill" class="zone-progress-fill" style="width: 0%;"></div>
         </div>
         <div class="zone-line-meta">
-          <span id="warehouse-stored">0 / 46 670</span>
-          <span id="warehouse-eta">Заполнится через 6 ч 41 мин</span>
+          <span id="warehouse-stored">0 / 426</span>
+          <span id="warehouse-eta">Заполнится через 8 ч 00 мин</span>
         </div>
         <button id="warehouse-collect-btn" class="zone-cta-btn" type="button">Собрать</button>
       </div>
@@ -1293,12 +1293,12 @@
       <div class="zone-card">
         <div class="furnace-name">Склад достаточно большой</div>
         <p id="warehouse-capacity-note" class="furnace-meta">
-          Вмещает 6,7 ч добычи — склад не может быть больше 8 ч. Улучшение откроется, когда вырастет хешрейт.
+          Вмещает 8,0 ч добычи — склад не может быть больше 8 ч.
         </p>
       </div>
 
       <p class="forge-note">Сюда копится добыча. Полный склад останавливает гнома и выключает лагерь из розыгрыша блоков.</p>
-      <div class="zone-coins-footer">Монеты: <span id="warehouse-coins-value">100 658</span></div>
+      <div class="zone-coins-footer">Монеты: <span id="warehouse-coins-value">0</span></div>
     </div>
   </section>
 
@@ -1327,7 +1327,7 @@
       <img
         id="top-modal-art-img"
         class="top-modal-art-img"
-        src="assets/lider.png?v=3"
+        src="assets/lider.png?v=4"
         alt="Лидеры"
         onerror="this.style.display='none'; document.getElementById('top-modal-art-fallback').style.display='block';"
       />
@@ -1361,8 +1361,11 @@
     const MANIFEST_URL = 'https://nft-miner-tma-1.onrender.com/tonconnect-manifest.json';
     const BOT_USERNAME = 'crypto_secret_miner_bot';
     const FIREBASE_DB_URL = 'https://nft-miner-tma-461dc-default-rtdb.firebaseio.com';
-    const ASSET_VERSION = '3';
-    const MINING_STORAGE_KEY = 'cryptoSecretMiningStateV1';
+    const ASSET_VERSION = '4';
+    const LEGACY_MINING_STORAGE_KEY = 'cryptoSecretMiningStateV1';
+    const MINING_STORAGE_KEY = 'cryptoSecretMiningStateV2';
+    const MAX_FURNACE_LEVEL = 100;
+    const COINS_PER_HASH_PER_HOUR = 53.25;
     const tg = window.Telegram && window.Telegram.WebApp;
 
     const NFT_TROPHIES = [
@@ -1383,7 +1386,21 @@
       { level: 100, title: 'Горн Вальхаллы', icon: '⚡', image: 'assets/stage100.png' }
     ];
 
+    const CRAFT_MINUTES_EARLY = {
+      1: 5,
+      2: 7,
+      3: 10,
+      4: 15,
+      5: 20,
+      6: 30,
+      7: 40,
+      8: 55,
+      9: 75,
+      10: 120
+    };
+
     localStorage.removeItem('tonWalletAddress');
+    localStorage.removeItem(LEGACY_MINING_STORAGE_KEY);
     let connectedWalletAddress = null;
     let userRequestedWalletAction = false;
     let homeNftId = localStorage.getItem('homeNftId') || '';
@@ -1400,18 +1417,22 @@
     let toastTimer = null;
     let currentReferralLink = '';
 
-    function loadMiningState() {
-      const defaults = {
-        coins: 100658,
-        furnaceLevel: 68,
-        maxFurnaceLevel: 120,
-        warehouseLevel: 16,
-        storedCoins: 6.1,
-        lastTickAt: Date.now(),
+    function createFreshMiningState(now = Date.now()) {
+      return {
+        coins: 0,
+        furnaceLevel: 1,
+        maxFurnaceLevel: MAX_FURNACE_LEVEL,
+        warehouseLevel: 1,
+        storedCoins: 0,
+        lastTickAt: now,
         craftTargetLevel: null,
         craftEndsAt: 0,
         craftDurationMs: 0
       };
+    }
+
+    function loadMiningState() {
+      const defaults = createFreshMiningState();
       try {
         const saved = JSON.parse(localStorage.getItem(MINING_STORAGE_KEY) || 'null');
         if (saved && typeof saved === 'object') {
@@ -1419,8 +1440,9 @@
             ...defaults,
             ...saved,
             coins: Math.max(0, Number(saved.coins) || 0),
-            furnaceLevel: Math.min(120, Math.max(1, Number(saved.furnaceLevel) || 68)),
-            warehouseLevel: Math.max(1, Number(saved.warehouseLevel) || 16),
+            furnaceLevel: Math.min(MAX_FURNACE_LEVEL, Math.max(1, Number(saved.furnaceLevel) || 1)),
+            maxFurnaceLevel: MAX_FURNACE_LEVEL,
+            warehouseLevel: Math.max(1, Number(saved.warehouseLevel) || 1),
             storedCoins: Math.max(0, Number(saved.storedCoins) || 0),
             lastTickAt: Number(saved.lastTickAt) || Date.now()
           };
@@ -1435,25 +1457,43 @@
       localStorage.setItem(MINING_STORAGE_KEY, JSON.stringify(miningState));
     }
 
+    // 1 ур. = 1 H, 50 ур. = 100 H, дальше рост по той же кривой до 100 ур.
     function getHashrate(level = miningState.furnaceLevel) {
-      return Number((130.8 * Math.pow(1.032, level - 68)).toFixed(1));
-    }
-
-    function getWarehouseCapacity(level = miningState.warehouseLevel) {
-      return Math.round(46670 * Math.pow(1.09, level - 16));
+      const lvl = Math.max(1, Number(level) || 1);
+      const ratioAt50 = Math.pow(100, 1 / 49);
+      return Number(Math.pow(ratioAt50, lvl - 1).toFixed(1));
     }
 
     function getCoinsPerHour(level = miningState.furnaceLevel) {
-      return Math.round(getHashrate(level) * 53.25);
+      return getHashrate(level) * COINS_PER_HASH_PER_HOUR;
+    }
+
+    function getWarehouseCapacity(level = miningState.furnaceLevel) {
+      return Math.max(1, Math.round(getCoinsPerHour(level) * 8));
     }
 
     function getFurnaceUpgradeCost(level = miningState.furnaceLevel) {
-      return Math.round(6500 * Math.pow(1.045, level - 68));
+      const lvl = Math.max(1, Number(level) || 1);
+      return Math.round(120 * Math.pow(1.14, lvl - 1));
     }
 
-    function getCraftDurationMs(level) {
-      const minutes = Math.min(240, 15 + Math.max(0, level - 68) * 2);
-      return minutes * 60 * 1000;
+    // 1..10 по заданным минутам, 50 ур. = 24 часа (1440 мин), далее рост до 100 ур.
+    function getCraftDurationMinutes(targetLevel) {
+      const lvl = Math.max(1, Number(targetLevel) || 1);
+      if (CRAFT_MINUTES_EARLY[lvl]) return CRAFT_MINUTES_EARLY[lvl];
+      if (lvl < 50) {
+        const startMin = CRAFT_MINUTES_EARLY[10];
+        const endMin = 24 * 60;
+        const t = (lvl - 10) / (50 - 10);
+        return Math.round(startMin * Math.pow(endMin / startMin, t));
+      }
+      const base50 = 24 * 60;
+      const growthAfter50 = Math.pow(2.5, (lvl - 50) / 50);
+      return Math.round(base50 * growthAfter50);
+    }
+
+    function getCraftDurationMs(targetLevel) {
+      return getCraftDurationMinutes(targetLevel) * 60 * 1000;
     }
 
     function getFurnaceStage(level = miningState.furnaceLevel) {
@@ -1630,7 +1670,7 @@
       const remainingCoins = Math.max(0, capacity - miningState.storedCoins);
       const etaMs = ratePerHour > 0 ? (remainingCoins / ratePerHour) * 3600000 : 0;
 
-      if (whLevel) whLevel.textContent = `ур. ${miningState.warehouseLevel}`;
+      if (whLevel) whLevel.textContent = `ур. ${miningState.furnaceLevel}`;
       if (whFill) whFill.style.width = `${(ratio * 100).toFixed(1)}%`;
       if (whStored) whStored.textContent = `${storedFloor.toLocaleString('ru-RU')} / ${capacity.toLocaleString('ru-RU')}`;
       if (whEta) {
@@ -1643,7 +1683,7 @@
         whCollect.textContent = storedFloor > 0 ? `Собрать · ${storedFloor.toLocaleString('ru-RU')}` : 'Собрать';
       }
       if (whNote) {
-        whNote.textContent = `Вмещает ${hoursCapacity} ч добычи — склад не может быть больше 8 ч. Улучшение откроется, когда вырастет хешрейт.`;
+        whNote.textContent = `Вмещает ${hoursCapacity} ч добычи (${Math.round(ratePerHour).toLocaleString('ru-RU')} монет/ч при ${hashrate.toFixed(1)} H).`;
       }
       if (whCoins) whCoins.textContent = coinsText;
     }
@@ -2118,6 +2158,7 @@
     initPlayersCounter();
     syncHomeCharacter();
     renderTrophies();
+    saveMiningState();
     tickMining();
     setActiveTab('lager');
     setInterval(() => tickMining(Date.now()), 1000);
