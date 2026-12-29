@@ -455,28 +455,38 @@
       filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.82)) drop-shadow(0 0 16px rgba(255, 204, 96, 0.14));
     }
 
-    @keyframes hotspotShimmer {
+    @keyframes hotspotBorderShimmer {
       0%, 100% {
-        border-color: rgba(255, 224, 150, 0.26);
-        box-shadow: inset 0 1px 0 rgba(255, 236, 192, 0.14), 0 4px 14px rgba(0, 0, 0, 0.42), 0 0 10px rgba(255, 200, 95, 0.1);
+        border-color: rgba(255, 215, 118, 0.35);
+        box-shadow:
+          inset 0 0 0 1px rgba(255, 234, 175, 0.12),
+          0 4px 14px rgba(0, 0, 0, 0.45),
+          0 0 8px rgba(255, 202, 92, 0.14);
       }
       50% {
-        border-color: rgba(255, 232, 175, 0.58);
-        box-shadow: inset 0 1px 0 rgba(255, 242, 208, 0.28), 0 4px 16px rgba(0, 0, 0, 0.48), 0 0 18px rgba(255, 214, 115, 0.28);
+        border-color: rgba(255, 240, 186, 0.96);
+        box-shadow:
+          inset 0 0 8px rgba(255, 224, 130, 0.35),
+          0 4px 18px rgba(0, 0, 0, 0.55),
+          0 0 18px rgba(255, 214, 102, 0.58);
       }
+    }
+
+    @keyframes hotspotSweep {
+      0% { transform: translateX(-140%) skewX(-24deg); opacity: 0; }
+      20% { opacity: 0.95; }
+      55% { opacity: 0.95; }
+      100% { transform: translateX(240%) skewX(-24deg); opacity: 0; }
     }
 
     .scene-hotspot {
       position: fixed;
       z-index: 12;
-      padding: 5px 11px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 224, 150, 0.34);
-      background:
-        linear-gradient(120deg, transparent 20%, rgba(255, 224, 145, 0.14) 50%, transparent 80%),
-        linear-gradient(180deg, rgba(20, 15, 11, 0.22), rgba(10, 8, 6, 0.34));
-      background-size: 220% 100%, 100% 100%;
-      background-position: 100% 0, 0 0;
+      padding: 6px 13px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1.5px solid rgba(255, 220, 128, 0.52);
+      background: linear-gradient(180deg, rgba(28, 21, 14, 0.42), rgba(11, 9, 7, 0.62));
       backdrop-filter: blur(4px);
       -webkit-backdrop-filter: blur(4px);
       color: #fff3d6;
@@ -485,29 +495,54 @@
       font-weight: 900;
       letter-spacing: 0.6px;
       cursor: pointer;
-      animation: hotspotShimmer 4.2s ease-in-out infinite;
+      animation: hotspotBorderShimmer 3.2s ease-in-out infinite;
       text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95), 0 0 10px rgba(255, 210, 110, 0.32);
+    }
+
+    .scene-hotspot::before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      border-radius: inherit;
+      padding: 1.5px;
+      background: linear-gradient(
+        115deg,
+        transparent 30%,
+        rgba(255, 238, 178, 0.95) 50%,
+        transparent 70%
+      );
+      -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      animation: hotspotSweep 3.2s ease-in-out infinite;
     }
 
     .scene-hotspot:active { transform: scale(0.95); }
     .scene-hotspot:hover,
     .scene-hotspot.active {
       color: #ffe599;
-      border-color: rgba(255, 220, 120, 0.78);
-      background-position: 0% 0, 0 0;
+      border-color: rgba(255, 234, 152, 0.95);
     }
 
     .hotspot-sklad { top: 23%; left: 11%; animation-delay: 0s; }
-    .hotspot-trofei { top: 22%; left: 51%; animation-delay: 1.4s; }
+    .hotspot-sklad::before { animation-delay: 0s; }
+
+    .hotspot-trofei { top: 22%; left: 51%; animation-delay: 1.05s; }
+    .hotspot-trofei::before { animation-delay: 1.05s; }
+
     .hotspot-kuznya {
       top: 29%;
       right: 6%;
-      animation-delay: 2.8s;
+      animation-delay: 2.1s;
       display: inline-flex;
       flex-direction: column;
       align-items: center;
       gap: 2px;
     }
+    .hotspot-kuznya::before { animation-delay: 2.1s; }
 
     .hotspot-timer {
       display: none;
