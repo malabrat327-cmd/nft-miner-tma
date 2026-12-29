@@ -131,45 +131,52 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      perspective: 140px;
+      perspective: 160px;
     }
 
     @keyframes boltCurrentFlow {
-      0%, 62% {
-        transform: translateY(-16px);
+      0%, 42% {
+        transform: translateY(-18px);
         opacity: 0;
       }
-      67% {
+      47% {
         opacity: 1;
       }
-      92% {
-        transform: translateY(16px);
-        opacity: 1;
-      }
-      98%, 100% {
+      84% {
         transform: translateY(18px);
+        opacity: 1;
+      }
+      92%, 100% {
+        transform: translateY(20px);
         opacity: 0;
       }
     }
 
     @keyframes boltGlowPulse {
-      0%, 62%, 100% {
-        filter: drop-shadow(0 0 3px rgba(255, 196, 66, 0.55));
+      0%, 42%, 100% {
+        filter: drop-shadow(0 0 4px rgba(255, 200, 64, 0.72));
       }
-      76% {
-        filter: drop-shadow(0 0 9px rgba(255, 245, 175, 0.98)) drop-shadow(0 0 14px rgba(90, 210, 255, 0.65));
+      62% {
+        filter:
+          drop-shadow(0 0 11px rgba(255, 250, 195, 1))
+          drop-shadow(0 0 18px rgba(105, 228, 255, 0.92));
       }
     }
 
     .bolt-icon {
-      width: 14px;
-      height: 16px;
+      width: 15px;
+      height: 17px;
       overflow: visible;
-      animation: boltGlowPulse 3.6s ease-in-out infinite;
+      animation: boltGlowPulse 2.4s ease-in-out infinite;
     }
 
     .bolt-pulse-beam {
-      animation: boltCurrentFlow 3.6s cubic-bezier(0.22, 0.85, 0.36, 1) infinite;
+      animation: boltCurrentFlow 2.4s cubic-bezier(0.22, 0.85, 0.36, 1) infinite;
+    }
+
+    .bolt-pulse-beam--core {
+      animation: boltCurrentFlow 2.4s cubic-bezier(0.22, 0.85, 0.36, 1) infinite;
+      animation-delay: -0.14s;
     }
 
     @keyframes csCoinSpinStop {
@@ -201,31 +208,44 @@
 
     .cs-coin {
       position: relative;
-      width: 18px;
-      height: 18px;
+      width: 19px;
+      height: 19px;
       border-radius: 50%;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background:
-        radial-gradient(circle at 30% 25%, #fff5be 0%, #ffd257 38%, #c9861a 78%, #6d4108 100%);
-      border: 1px solid rgba(255, 240, 175, 0.9);
-      box-shadow:
-        inset 0 0 0 1px rgba(122, 72, 10, 0.55),
-        0 0 8px rgba(255, 204, 72, 0.55);
       transform-style: preserve-3d;
       animation: csCoinSpinStop 5.4s cubic-bezier(0.2, 0.82, 0.28, 1) infinite;
+      filter: drop-shadow(0 0 7px rgba(255, 204, 72, 0.65));
+    }
+
+    .cs-coin-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background:
+        radial-gradient(circle at 30% 25%, #fff5be 0%, #ffd257 38%, #c9861a 78%, #6d4108 100%);
+      border: 1px solid rgba(255, 240, 175, 0.92);
+      box-shadow: inset 0 0 0 1px rgba(122, 72, 10, 0.58);
+    }
+
+    .cs-coin-face--back {
+      transform: rotateY(180deg);
     }
 
     .cs-coin-label {
       font-family: "Orbitron", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 7.2px;
+      font-size: 7.4px;
       font-weight: 900;
       letter-spacing: -0.35px;
       line-height: 1;
       color: #361b02;
-      text-shadow: 0 0.6px 0 rgba(255, 246, 198, 0.75);
-      transform: translateZ(0.5px);
+      text-shadow: 0 0.6px 0 rgba(255, 246, 198, 0.8);
     }
 
     .profile-wallet-wrap {
@@ -624,8 +644,34 @@
       border-color: rgba(255, 234, 152, 0.95);
     }
 
-    .hotspot-sklad { top: 23%; left: 11%; animation-delay: 0s; }
+    .hotspot-sklad {
+      top: 23%;
+      left: 11%;
+      animation-delay: 0s;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      min-width: 78px;
+    }
     .hotspot-sklad::before { animation-delay: 0s; }
+
+    .hotspot-warehouse-bar {
+      width: 100%;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 216, 118, 0.18);
+      border: 1px solid rgba(255, 224, 148, 0.35);
+      overflow: hidden;
+    }
+
+    .hotspot-warehouse-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #e5a93c, #ffe38a);
+      transition: width 0.25s ease;
+    }
 
     .hotspot-trofei { top: 22%; left: 51%; animation-delay: 1.05s; }
     .hotspot-trofei::before { animation-delay: 1.05s; }
@@ -1263,10 +1309,11 @@
                 <stop offset="0%" stop-color="#ffd566" />
                 <stop offset="100%" stop-color="#d8851a" />
               </linearGradient>
-              <linearGradient id="boltPulseGrad" x1="8" y1="0" x2="8" y2="14" gradientUnits="userSpaceOnUse">
+              <linearGradient id="boltPulseGrad" x1="8" y1="0" x2="8" y2="18" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
-                <stop offset="45%" stop-color="#fff8c4" stop-opacity="1" />
-                <stop offset="72%" stop-color="#8ce8ff" stop-opacity="0.95" />
+                <stop offset="28%" stop-color="#64dcff" stop-opacity="0.95" />
+                <stop offset="52%" stop-color="#ffffff" stop-opacity="1" />
+                <stop offset="76%" stop-color="#ffe785" stop-opacity="0.98" />
                 <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
               </linearGradient>
               <clipPath id="boltClip">
@@ -1275,7 +1322,8 @@
             </defs>
             <path d="M9.6 1L2.6 11.2H7.6L6.4 19L13.4 8.8H8.4L9.6 1Z" fill="url(#boltBaseGrad)" />
             <g clip-path="url(#boltClip)">
-              <rect class="bolt-pulse-beam" x="0" y="-8" width="16" height="14" fill="url(#boltPulseGrad)" />
+              <rect class="bolt-pulse-beam" x="-1" y="-12" width="18" height="18" fill="url(#boltPulseGrad)" />
+              <rect class="bolt-pulse-beam--core" x="2" y="-10" width="12" height="10" fill="#ffffff" opacity="0.88" />
             </g>
           </svg>
         </span>
@@ -1301,7 +1349,12 @@
       <div class="hud-pill" title="Текущее количество монет CS">
         <span class="hud-pill-icon" aria-hidden="true">
           <span class="cs-coin">
-            <span class="cs-coin-label">CS</span>
+            <span class="cs-coin-face cs-coin-face--front">
+              <span class="cs-coin-label">CS</span>
+            </span>
+            <span class="cs-coin-face cs-coin-face--back">
+              <span class="cs-coin-label">CS</span>
+            </span>
           </span>
         </span>
         <span id="hud-coins">0</span>
@@ -1316,7 +1369,12 @@
       <img id="home-character-img" class="home-character-img" src="" alt="" />
     </div>
 
-    <button class="scene-hotspot hotspot-sklad" data-zone="sklad" type="button">Склад</button>
+    <button class="scene-hotspot hotspot-sklad" data-zone="sklad" type="button">
+      <span>Склад</span>
+      <span class="hotspot-warehouse-bar" aria-hidden="true">
+        <span id="hotspot-warehouse-fill" class="hotspot-warehouse-fill"></span>
+      </span>
+    </button>
     <button class="scene-hotspot hotspot-trofei" data-zone="trofei" type="button">Трофеи</button>
     <button id="hotspot-kuznya" class="scene-hotspot hotspot-kuznya" data-zone="kuznya" type="button">
       <span>Кузня</span>
@@ -1830,6 +1888,7 @@
 
       const whLevel = document.getElementById('warehouse-level');
       const whFill = document.getElementById('warehouse-fill');
+      const whHotspotFill = document.getElementById('hotspot-warehouse-fill');
       const whStored = document.getElementById('warehouse-stored');
       const whEta = document.getElementById('warehouse-eta');
       const whCollect = document.getElementById('warehouse-collect-btn');
@@ -1839,6 +1898,7 @@
 
       const storedFloor = Math.floor(miningState.storedCoins);
       const ratio = capacity > 0 ? Math.min(1, miningState.storedCoins / capacity) : 0;
+      const ratioPct = `${(ratio * 100).toFixed(1)}%`;
       const hoursText = capacityHours.toFixed(1).replace('.', ',');
       const remainingCoins = Math.max(0, capacity - miningState.storedCoins);
       const etaMs = ratePerHour > 0 ? (remainingCoins / ratePerHour) * 3600000 : 0;
@@ -1846,7 +1906,8 @@
       const isWhMax = capacityHours >= MAX_WAREHOUSE_HOURS;
 
       if (whLevel) whLevel.textContent = `ур. ${miningState.furnaceLevel}`;
-      if (whFill) whFill.style.width = `${(ratio * 100).toFixed(1)}%`;
+      if (whFill) whFill.style.width = ratioPct;
+      if (whHotspotFill) whHotspotFill.style.width = ratioPct;
       if (whStored) whStored.textContent = `${storedFloor.toLocaleString('ru-RU')} / ${capacity.toLocaleString('ru-RU')}`;
       if (whEta) {
         whEta.textContent = remainingCoins <= 0.5
