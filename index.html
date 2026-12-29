@@ -1314,10 +1314,14 @@
         </div>
 
         <div class="zone-card">
-          <div class="furnace-name">Склад достаточно большой</div>
+          <div class="zone-line-meta">
+            <span>Вместимость склада</span>
+            <span id="warehouse-hours-badge">8,0 / 8,0 ч</span>
+          </div>
           <p id="warehouse-capacity-note" class="furnace-meta">
-            Вмещает 8,0 ч добычи — склад не может быть больше 8 ч.
+            Каждый уровень кузни уменьшает вместимость на 1 ч. Улучшение добавляет +0,5 ч (до 8,0 ч).
           </p>
+          <button id="warehouse-upgrade-btn" class="zone-cta-btn" type="button">МАКС. ВМЕСТИМОСТЬ (8 ч)</button>
         </div>
       </div>
 
@@ -1389,6 +1393,9 @@
     const MINING_STORAGE_KEY = 'cryptoSecretMiningStateV2';
     const MAX_FURNACE_LEVEL = 100;
     const COINS_PER_HASH_PER_HOUR = 53.25;
+    const MAX_WAREHOUSE_HOURS = 8;
+    const MIN_WAREHOUSE_HOURS = 1;
+    const WAREHOUSE_UPGRADE_STEP_HOURS = 0.5;
     const tg = window.Telegram && window.Telegram.WebApp;
 
     const NFT_TROPHIES = [
@@ -1446,6 +1453,7 @@
         furnaceLevel: 1,
         maxFurnaceLevel: MAX_FURNACE_LEVEL,
         warehouseLevel: 1,
+        warehouseUpgrades: 0,
         storedCoins: 0,
         lastTickAt: now,
         craftTargetLevel: null,
@@ -1466,6 +1474,7 @@
             furnaceLevel: Math.min(MAX_FURNACE_LEVEL, Math.max(1, Number(saved.furnaceLevel) || 1)),
             maxFurnaceLevel: MAX_FURNACE_LEVEL,
             warehouseLevel: Math.max(1, Number(saved.warehouseLevel) || 1),
+            warehouseUpgrades: Math.max(0, Number(saved.warehouseUpgrades) || 0),
             storedCoins: Math.max(0, Number(saved.storedCoins) || 0),
             lastTickAt: Number(saved.lastTickAt) || Date.now()
           };
@@ -1490,8 +1499,22 @@
       return getHashrate(level) * COINS_PER_HASH_PER_HOUR;
     }
 
+    function getWarehouseCapacityHours(
+      furnaceLevel = miningState.furnaceLevel,
+      warehouseUpgrades = miningState.warehouseUpgrades
+    ) {
+      const penaltyHours = Math.max(0, (Number(furnaceLevel) || 1) - 1);
+      const bonusHours = Math.max(0, Number(warehouseUpgrades) || 0) * WAREHOUSE_UPGRADE_STEP_HOURS;
+      return Math.min(MAX_WAREHOUSE_HOURS, Math.max(MIN_WAREHOUSE_HOURS, MAX_WAREHOUSE_HOURS - penaltyHours + bonusHours));
+    }
+
+    function getWarehouseUpgradeCost(warehouseUpgrades = miningState.warehouseUpgrades) {
+      const count = Math.max(0, Number(warehouseUpgrades) || 0);
+      return Math.round(100 * Math.pow(1.35, count));
+    }
+
     function getWarehouseCapacity(level = miningState.furnaceLevel) {
-      return Math.max(1, Math.round(getCoinsPerHour(level) * 8));
+      return Math.max(1, Math.round(getCoinsPerHour(level) * getWarehouseCapacityHours(level, miningState.warehouseUpgrades)));
     }
 
     function getFurnaceUpgradeCost(level = miningState.furnaceLevel) {
@@ -1595,6 +1618,7 @@
     function renderMiningModals(now = Date.now()) {
       const coinsText = Math.floor(miningState.coins).toLocaleString('ru-RU');
       const hashrate = getHashrate();
+      const capacityHours = getWarehouseCapacityHours();
       const capacity = getWarehouseCapacity();
       const ratePerHour = getCoinsPerHour();
       const { current, next } = getFurnaceStage();
@@ -1686,13 +1710,17 @@
       const whStored = document.getElementById('warehouse-stored');
       const whEta = document.getElementById('warehouse-eta');
       const whCollect = document.getElementById('warehouse-collect-btn');
+      const whHoursBadge = document.getElementById('warehouse-hours-badge');
       const whNote = document.getElementById('warehouse-capacity-note');
+      const whUpgradeBtn = document.getElementById('warehouse-upgrade-btn');
 
       const storedFloor = Math.floor(miningState.storedCoins);
       const ratio = capacity > 0 ? Math.min(1, miningState.storedCoins / capacity) : 0;
-      const hoursCapacity = (capacity / Math.max(1, ratePerHour)).toFixed(1).replace('.', ',');
+      const hoursText = capacityHours.toFixed(1).replace('.', ',');
       const remainingCoins = Math.max(0, capacity - miningState.storedCoins);
       const etaMs = ratePerHour > 0 ? (remainingCoins / ratePerHour) * 3600000 : 0;
+      const whUpgradeCost = getWarehouseUpgradeCost();
+      const isWhMax = capacityHours >= MAX_WAREHOUSE_HOURS;
 
       if (whLevel) whLevel.textContent = `ур. ${miningState.furnaceLevel}`;
       if (whFill) whFill.style.width = `${(ratio * 100).toFixed(1)}%`;
@@ -1706,8 +1734,17 @@
         whCollect.disabled = storedFloor <= 0;
         whCollect.textContent = storedFloor > 0 ? `Собрать · ${storedFloor.toLocaleString('ru-RU')}` : 'Собрать';
       }
+      if (whHoursBadge) whHoursBadge.textContent = `${hoursText} / 8,0 ч`;
       if (whNote) {
-        whNote.textContent = `Вмещает ${hoursCapacity} ч добычи (${Math.round(ratePerHour).toLocaleString('ru-RU')} монет/ч при ${hashrate.toFixed(1)} H).`;
+        whNote.textContent = isWhMax
+          ? `Максимум достигнут: ${hoursText} ч (${Math.round(ratePerHour).toLocaleString('ru-RU')} монет/ч при ${hashrate.toFixed(1)} H).`
+          : `Сейчас вмещает ${hoursText} ч (${Math.round(ratePerHour).toLocaleString('ru-RU')} монет/ч). Улучшение добавит +0,5 ч (до 8,0 ч).`;
+      }
+      if (whUpgradeBtn) {
+        whUpgradeBtn.disabled = isWhMax || miningState.coins < whUpgradeCost;
+        whUpgradeBtn.textContent = isWhMax
+          ? 'МАКС. ВМЕСТИМОСТЬ (8 ч)'
+          : `УЛУЧШИТЬ (+0,5 ч) · ${whUpgradeCost.toLocaleString('ru-RU')}`;
       }
     }
 
@@ -2119,6 +2156,23 @@
       saveMiningState();
       renderMiningModals();
       showToast(`Собрано ${collected.toLocaleString('ru-RU')} монет`);
+    });
+
+    document.getElementById('warehouse-upgrade-btn')?.addEventListener('click', () => {
+      tickMining();
+      const currentHours = getWarehouseCapacityHours();
+      if (currentHours >= MAX_WAREHOUSE_HOURS) return;
+      const cost = getWarehouseUpgradeCost();
+      if (miningState.coins < cost) {
+        showToast('Недостаточно монет для улучшения склада');
+        return;
+      }
+      miningState.coins -= cost;
+      miningState.warehouseUpgrades = (Number(miningState.warehouseUpgrades) || 0) + 1;
+      saveMiningState();
+      renderMiningModals();
+      const nextHours = getWarehouseCapacityHours().toFixed(1).replace('.', ',');
+      showToast(`Склад улучшен до ${nextHours} ч`);
     });
 
     document.getElementById('forge-close')?.addEventListener('click', closeZoneModals);
