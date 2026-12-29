@@ -187,19 +187,16 @@
         transform: rotateY(360deg) scale(1.06);
       }
       38% {
-        transform: rotateY(720deg) scale(1.03);
+        transform: rotateY(640deg) scale(1.03);
       }
       54% {
-        transform: rotateY(885deg) scale(1);
-      }
-      61% {
-        transform: rotateY(900deg) scale(1);
+        transform: rotateY(720deg) scale(1);
       }
       84% {
-        transform: rotateY(900deg) scale(1);
+        transform: rotateY(720deg) scale(1);
       }
       92% {
-        transform: rotateY(940deg) scale(1.04);
+        transform: rotateY(900deg) scale(1.04);
       }
       100% {
         transform: rotateY(1080deg) scale(1);
@@ -652,24 +649,27 @@
       flex-direction: column;
       align-items: center;
       gap: 4px;
-      min-width: 78px;
+      min-width: 82px;
     }
     .hotspot-sklad::before { animation-delay: 0s; }
 
     .hotspot-warehouse-bar {
       width: 100%;
-      height: 4px;
+      height: 6px;
       border-radius: 999px;
-      background: rgba(255, 216, 118, 0.18);
-      border: 1px solid rgba(255, 224, 148, 0.35);
+      background: rgba(14, 10, 6, 0.72);
+      border: 1px solid rgba(255, 224, 148, 0.45);
       overflow: hidden;
+      padding: 0.5px;
     }
 
     .hotspot-warehouse-fill {
+      display: block;
       height: 100%;
       width: 0%;
       border-radius: 999px;
-      background: linear-gradient(90deg, #e5a93c, #ffe38a);
+      background: linear-gradient(90deg, #d88f22, #ffd86b, #fff0b3);
+      box-shadow: 0 0 8px rgba(255, 212, 96, 0.75);
       transition: width 0.25s ease;
     }
 
@@ -1897,8 +1897,9 @@
       const whUpgradeBtn = document.getElementById('warehouse-upgrade-btn');
 
       const storedFloor = Math.floor(miningState.storedCoins);
-      const ratio = capacity > 0 ? Math.min(1, miningState.storedCoins / capacity) : 0;
+      const ratio = capacity > 0 ? Math.min(1, Math.max(0, miningState.storedCoins / capacity)) : 0;
       const ratioPct = `${(ratio * 100).toFixed(1)}%`;
+      const hotspotPct = ratio > 0 ? `${Math.max(4, ratio * 100).toFixed(1)}%` : '0%';
       const hoursText = capacityHours.toFixed(1).replace('.', ',');
       const remainingCoins = Math.max(0, capacity - miningState.storedCoins);
       const etaMs = ratePerHour > 0 ? (remainingCoins / ratePerHour) * 3600000 : 0;
@@ -1907,7 +1908,7 @@
 
       if (whLevel) whLevel.textContent = `ур. ${miningState.furnaceLevel}`;
       if (whFill) whFill.style.width = ratioPct;
-      if (whHotspotFill) whHotspotFill.style.width = ratioPct;
+      if (whHotspotFill) whHotspotFill.style.width = hotspotPct;
       if (whStored) whStored.textContent = `${storedFloor.toLocaleString('ru-RU')} / ${capacity.toLocaleString('ru-RU')}`;
       if (whEta) {
         whEta.textContent = remainingCoins <= 0.5
