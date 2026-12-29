@@ -109,7 +109,7 @@
     .hud-pill {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       padding: 6px 11px;
       border-radius: 999px;
       border: 1px solid rgba(255, 216, 118, 0.45);
@@ -127,8 +127,105 @@
     }
 
     .hud-pill-icon {
-      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      perspective: 140px;
+    }
+
+    @keyframes boltCurrentFlow {
+      0%, 62% {
+        transform: translateY(-16px);
+        opacity: 0;
+      }
+      67% {
+        opacity: 1;
+      }
+      92% {
+        transform: translateY(16px);
+        opacity: 1;
+      }
+      98%, 100% {
+        transform: translateY(18px);
+        opacity: 0;
+      }
+    }
+
+    @keyframes boltGlowPulse {
+      0%, 62%, 100% {
+        filter: drop-shadow(0 0 3px rgba(255, 196, 66, 0.55));
+      }
+      76% {
+        filter: drop-shadow(0 0 9px rgba(255, 245, 175, 0.98)) drop-shadow(0 0 14px rgba(90, 210, 255, 0.65));
+      }
+    }
+
+    .bolt-icon {
+      width: 14px;
+      height: 16px;
+      overflow: visible;
+      animation: boltGlowPulse 3.6s ease-in-out infinite;
+    }
+
+    .bolt-pulse-beam {
+      animation: boltCurrentFlow 3.6s cubic-bezier(0.22, 0.85, 0.36, 1) infinite;
+    }
+
+    @keyframes csCoinSpinStop {
+      0% {
+        transform: rotateY(0deg) scale(1);
+      }
+      18% {
+        transform: rotateY(360deg) scale(1.06);
+      }
+      38% {
+        transform: rotateY(720deg) scale(1.03);
+      }
+      54% {
+        transform: rotateY(885deg) scale(1);
+      }
+      61% {
+        transform: rotateY(900deg) scale(1);
+      }
+      84% {
+        transform: rotateY(900deg) scale(1);
+      }
+      92% {
+        transform: rotateY(940deg) scale(1.04);
+      }
+      100% {
+        transform: rotateY(1080deg) scale(1);
+      }
+    }
+
+    .cs-coin {
+      position: relative;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 30% 25%, #fff5be 0%, #ffd257 38%, #c9861a 78%, #6d4108 100%);
+      border: 1px solid rgba(255, 240, 175, 0.9);
+      box-shadow:
+        inset 0 0 0 1px rgba(122, 72, 10, 0.55),
+        0 0 8px rgba(255, 204, 72, 0.55);
+      transform-style: preserve-3d;
+      animation: csCoinSpinStop 5.4s cubic-bezier(0.2, 0.82, 0.28, 1) infinite;
+    }
+
+    .cs-coin-label {
+      font-family: "Orbitron", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 7.2px;
+      font-weight: 900;
+      letter-spacing: -0.35px;
       line-height: 1;
+      color: #361b02;
+      text-shadow: 0 0.6px 0 rgba(255, 246, 198, 0.75);
+      transform: translateZ(0.5px);
     }
 
     .profile-wallet-wrap {
@@ -1159,7 +1256,29 @@
   <div id="top-bar" class="top-bar">
     <div class="top-slot-left">
       <div class="hud-pill" title="Текущий хешрейт">
-        <span class="hud-pill-icon" aria-hidden="true">⚡</span>
+        <span class="hud-pill-icon" aria-hidden="true">
+          <svg class="bolt-icon" viewBox="0 0 16 20" fill="none">
+            <defs>
+              <linearGradient id="boltBaseGrad" x1="8" y1="0" x2="8" y2="20" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ffd566" />
+                <stop offset="100%" stop-color="#d8851a" />
+              </linearGradient>
+              <linearGradient id="boltPulseGrad" x1="8" y1="0" x2="8" y2="14" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+                <stop offset="45%" stop-color="#fff8c4" stop-opacity="1" />
+                <stop offset="72%" stop-color="#8ce8ff" stop-opacity="0.95" />
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+              </linearGradient>
+              <clipPath id="boltClip">
+                <path d="M9.6 1L2.6 11.2H7.6L6.4 19L13.4 8.8H8.4L9.6 1Z" />
+              </clipPath>
+            </defs>
+            <path d="M9.6 1L2.6 11.2H7.6L6.4 19L13.4 8.8H8.4L9.6 1Z" fill="url(#boltBaseGrad)" />
+            <g clip-path="url(#boltClip)">
+              <rect class="bolt-pulse-beam" x="0" y="-8" width="16" height="14" fill="url(#boltPulseGrad)" />
+            </g>
+          </svg>
+        </span>
         <span id="hud-hashrate">1.0 H</span>
       </div>
     </div>
@@ -1179,8 +1298,12 @@
     </div>
 
     <div class="top-slot-right">
-      <div class="hud-pill" title="Текущее количество монет">
-        <span class="hud-pill-icon" aria-hidden="true">🪙</span>
+      <div class="hud-pill" title="Текущее количество монет CS">
+        <span class="hud-pill-icon" aria-hidden="true">
+          <span class="cs-coin">
+            <span class="cs-coin-label">CS</span>
+          </span>
+        </span>
         <span id="hud-coins">0</span>
       </div>
     </div>
