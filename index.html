@@ -60,27 +60,27 @@
     .profile-row {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       min-width: 0;
     }
 
     .profile-chip {
       display: flex;
       align-items: center;
-      gap: 10px;
-      background: rgba(15, 15, 22, 0.36);
+      gap: 9px;
+      background: rgba(15, 15, 22, 0.48);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 215, 120, 0.32);
+      border: 1px solid rgba(255, 215, 120, 0.34);
       border-radius: 999px;
-      padding: 5px 14px 5px 6px;
+      padding: 4px 12px 4px 5px;
       box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
       min-width: 0;
     }
 
     .profile-avatar {
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
       object-fit: cover;
       border: 1.5px solid #ffd56b;
@@ -89,7 +89,7 @@
       align-items: center;
       justify-content: center;
       font-weight: 700;
-      font-size: 14px;
+      font-size: 13px;
       color: #ffd56b;
       flex-shrink: 0;
     }
@@ -102,10 +102,10 @@
     }
 
     .profile-name {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       color: #fff;
-      max-width: 140px;
+      max-width: 102px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -117,8 +117,8 @@
     }
 
     .top-trophy-btn {
-      width: 44px;
-      height: 44px;
+      width: 40px;
+      height: 40px;
       border: none;
       background: transparent;
       box-shadow: none;
@@ -133,17 +133,50 @@
     .top-trophy-btn:active { transform: scale(0.92); }
 
     .top-trophy-btn img {
-      width: 38px;
-      height: 38px;
+      width: 34px;
+      height: 34px;
       object-fit: contain;
       filter: drop-shadow(0 0 9px rgba(255, 210, 77, 0.9));
     }
 
     .top-trophy-fallback {
-      width: 30px;
-      height: 30px;
+      width: 28px;
+      height: 28px;
       color: #ffd76a;
       filter: drop-shadow(0 0 8px rgba(255, 210, 77, 0.9));
+    }
+
+    .hud-stats {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 216, 118, 0.45);
+      background: linear-gradient(180deg, rgba(35, 25, 16, 0.78), rgba(14, 11, 8, 0.9));
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.48);
+      font-family: "Orbitron", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 10.5px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: #ffe8a3;
+      white-space: nowrap;
+      line-height: 1.1;
+    }
+
+    .hud-pill-icon {
+      font-size: 11px;
+      line-height: 1;
     }
 
     .profile-wallet-wrap {
@@ -179,7 +212,7 @@
 
     .toast {
       position: fixed;
-      top: 66px;
+      top: 76px;
       left: 50%;
       transform: translate3d(-50%, -14px, 0);
       opacity: 0;
@@ -516,112 +549,95 @@
     .hotspot-trofei { top: 22%; left: 51%; animation-delay: 1.4s; }
     .hotspot-kuznya { top: 29%; right: 6%; animation-delay: 2.8s; }
 
-    /* Оверлеи Кузницы и Склада: выезд из нижних кнопок, док остаётся поверх */
-    .zone-modal {
+    /* Панели Кузницы и Склада в точном стиле выдвижного окна «Трофеи» */
+    .zone-drawer {
       position: fixed;
-      inset: 0;
-      z-index: 25;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      padding: 16px 12px 0;
-      background: rgba(5, 4, 3, 0);
-      backdrop-filter: blur(0px);
-      -webkit-backdrop-filter: blur(0px);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.24s ease, background 0.24s ease, backdrop-filter 0.24s ease;
-    }
-
-    .zone-modal.open {
-      opacity: 1;
-      pointer-events: auto;
-      background: rgba(5, 4, 3, 0.76);
-      backdrop-filter: blur(9px);
-      -webkit-backdrop-filter: blur(9px);
-    }
-
-    .zone-sheet {
-      width: 100%;
-      max-width: 420px;
-      max-height: calc(100vh - 96px);
-      margin-bottom: 76px;
-      overflow-y: auto;
-      padding: 16px;
-      border-radius: 24px;
-      border: 1px solid rgba(255, 206, 112, 0.28);
-      background: linear-gradient(180deg, rgba(35, 25, 16, 0.97), rgba(16, 12, 8, 0.99));
-      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.85);
+      inset: 68px 12px 78px;
+      z-index: 26;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      color: #f6ead4;
-      transform: translateY(115%) scale(0.95);
-      transform-origin: center bottom;
-      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      border-radius: 22px;
+      border: 1px solid rgba(255, 218, 130, 0.42);
+      background: linear-gradient(180deg, rgba(20, 16, 12, 0.94), rgba(10, 8, 7, 0.98));
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.8);
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(105%);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
     }
 
-    .zone-modal.open .zone-sheet {
-      transform: translateY(0) scale(1);
+    .zone-drawer.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
     }
 
-    .zone-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .zone-head-left {
+    .zone-drawer-head {
       display: flex;
       align-items: center;
-      gap: 12px;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px 10px;
+      border-bottom: 1px solid rgba(255, 215, 120, 0.2);
     }
 
-    .zone-icon-box {
-      width: 58px;
-      height: 58px;
-      border-radius: 16px;
-      border: 1px solid rgba(255, 214, 120, 0.35);
-      background: radial-gradient(circle at 35% 30%, rgba(255, 198, 92, 0.25), rgba(22, 16, 11, 0.95));
+    .zone-drawer-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .zone-drawer-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 214, 120, 0.38);
+      background: radial-gradient(circle at 35% 30%, rgba(255, 198, 92, 0.28), rgba(22, 16, 11, 0.95));
       display: grid;
       place-items: center;
-      font-size: 28px;
+      font-size: 17px;
       flex-shrink: 0;
     }
 
-    .zone-title {
-      font-size: 21px;
-      font-weight: 800;
-      color: #fff5e2;
-      line-height: 1.15;
+    .zone-drawer-title {
+      font-family: "Cinzel Decorative", "Cormorant Garamond", Georgia, serif;
+      font-size: 16px;
+      font-weight: 900;
+      color: #ffe394;
+      letter-spacing: 0.8px;
     }
 
-    .zone-subtitle {
-      margin-top: 3px;
-      font-size: 12.5px;
-      color: #cbb592;
-      line-height: 1.3;
-    }
-
-    .zone-close {
-      width: 34px;
-      height: 34px;
+    .zone-drawer-close {
+      width: 32px;
+      height: 32px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 214, 120, 0.28);
-      background: rgba(255, 214, 120, 0.08);
-      color: #f5dfb2;
-      font-size: 19px;
+      border: 1px solid rgba(255, 215, 120, 0.35);
+      background: rgba(255, 215, 120, 0.08);
+      color: #ffe7a3;
+      font-size: 16px;
       font-weight: 700;
       cursor: pointer;
       flex-shrink: 0;
     }
 
+    .zone-drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
     .zone-card {
       padding: 14px;
-      border-radius: 18px;
-      border: 1px solid rgba(255, 206, 112, 0.22);
-      background: linear-gradient(180deg, rgba(44, 31, 20, 0.85), rgba(24, 17, 11, 0.92));
+      border-radius: 16px;
+      border: 1.5px solid rgba(235, 194, 112, 0.38);
+      background: linear-gradient(180deg, rgba(38, 29, 20, 0.8), rgba(16, 13, 10, 0.92));
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -634,33 +650,34 @@
     }
 
     .furnace-art {
-      width: 64px;
-      height: 64px;
-      border-radius: 14px;
-      border: 1px solid rgba(255, 210, 115, 0.34);
+      width: 58px;
+      height: 58px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 224, 150, 0.45);
       background: radial-gradient(circle at 50% 35%, rgba(255, 165, 60, 0.28), rgba(15, 11, 8, 0.94));
       display: grid;
       place-items: center;
-      font-size: 32px;
+      font-size: 28px;
       flex-shrink: 0;
     }
 
     .furnace-name {
-      font-size: 16px;
-      font-weight: 800;
-      color: #fff6e5;
+      font-family: "Cinzel Decorative", "Cormorant Garamond", Georgia, serif;
+      font-size: 15px;
+      font-weight: 900;
+      color: #fff2d1;
     }
 
     .furnace-meta {
       margin-top: 2px;
-      font-size: 12.5px;
+      font-size: 12px;
       color: #dfc89e;
       font-variant-numeric: tabular-nums;
     }
 
     .furnace-next {
-      margin-top: 6px;
-      font-size: 12px;
+      margin-top: 5px;
+      font-size: 11.5px;
       color: #f3c46b;
       font-weight: 700;
     }
@@ -670,7 +687,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       color: #f4e6cc;
       font-variant-numeric: tabular-nums;
@@ -694,37 +711,33 @@
 
     .zone-cta-btn {
       width: 100%;
-      padding: 13px 14px;
-      border-radius: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
       border: 1px solid rgba(255, 226, 148, 0.72);
       background: linear-gradient(180deg, #ffd97d, #c98f29);
       color: #211405;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 900;
       letter-spacing: 0.4px;
       cursor: pointer;
       box-shadow: 0 6px 18px rgba(212, 152, 42, 0.28);
-      transition: transform 0.14s ease, filter 0.18s ease;
+      transition: transform 0.14s ease;
     }
 
     .zone-cta-btn:active { transform: scale(0.97); }
-    .zone-cta-btn:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
+    .zone-cta-btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
     .forge-tiers {
       display: grid;
       grid-template-columns: repeat(6, minmax(0, 1fr));
       gap: 6px;
-      padding: 4px 0;
     }
 
     .forge-tier {
       padding: 7px 4px;
       border-radius: 12px;
-      border: 1px solid rgba(255, 212, 115, 0.22);
-      background: rgba(24, 17, 11, 0.8);
+      border: 1px solid rgba(255, 212, 115, 0.24);
+      background: rgba(24, 17, 11, 0.85);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -735,16 +748,8 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .forge-tier.reached {
-      border-color: rgba(255, 215, 110, 0.55);
-      color: #ffe599;
-    }
-
-    .forge-tier.current {
-      border-color: #ffd76a;
-      background: rgba(255, 206, 86, 0.18);
-      box-shadow: 0 0 12px rgba(255, 206, 86, 0.25);
-    }
+    .forge-tier.reached { border-color: rgba(255, 215, 110, 0.55); color: #ffe599; }
+    .forge-tier.current { border-color: #ffd76a; background: rgba(255, 206, 86, 0.18); }
 
     .forge-note {
       font-size: 12px;
@@ -754,7 +759,7 @@
     }
 
     .zone-coins-footer {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 800;
       color: #fff3d6;
       font-variant-numeric: tabular-nums;
@@ -765,7 +770,7 @@
     .trofei-drawer {
       position: fixed;
       inset: 68px 12px 78px;
-      z-index: 35;
+      z-index: 26;
       display: none;
       flex-direction: column;
       border-radius: 22px;
@@ -1074,7 +1079,7 @@
       align-items: center;
       justify-content: space-around;
       gap: 8px;
-      background: linear-gradient(180deg, rgba(22, 18, 14, 0.72), rgba(11, 9, 7, 0.88));
+      background: linear-gradient(180deg, rgba(22, 18, 14, 0.78), rgba(11, 9, 7, 0.92));
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       border: 1px solid rgba(226, 190, 122, 0.34);
@@ -1136,6 +1141,17 @@
         </svg>
       </button>
     </div>
+
+    <div class="hud-stats" aria-label="Хешрейт и монеты">
+      <div class="hud-pill" title="Текущий хешрейт">
+        <span class="hud-pill-icon" aria-hidden="true">⚡</span>
+        <span id="hud-hashrate">130.8 H</span>
+      </div>
+      <div class="hud-pill" title="Текущее количество монет">
+        <span class="hud-pill-icon" aria-hidden="true">🪙</span>
+        <span id="hud-coins">100 658</span>
+      </div>
+    </div>
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -1193,19 +1209,17 @@
     <p class="tab-panel-text">Ежедневные контракты и награды за добычу появятся здесь.</p>
   </section>
 
-  <section id="forge-modal" class="zone-modal" role="dialog" aria-modal="true" aria-label="Кузница">
-    <div class="zone-sheet">
-      <div class="zone-head">
-        <div class="zone-head-left">
-          <div class="zone-icon-box" aria-hidden="true">⚒️</div>
-          <div>
-            <h2 class="zone-title">Кузница</h2>
-            <p class="zone-subtitle">Улучшай горн гнома — больше хешрейт и добыча</p>
-          </div>
-        </div>
-        <button id="forge-close" class="zone-close" type="button" aria-label="Закрыть">×</button>
+  <!-- Выдвижная панель Кузницы (стиль «Трофеи») -->
+  <section id="forge-modal" class="zone-drawer" role="dialog" aria-label="Кузница">
+    <div class="zone-drawer-head">
+      <div class="zone-drawer-title-wrap">
+        <div class="zone-drawer-badge" aria-hidden="true">⚒️</div>
+        <h2 class="zone-drawer-title">Кузница</h2>
       </div>
+      <button id="forge-close" class="zone-drawer-close" type="button" aria-label="Закрыть">×</button>
+    </div>
 
+    <div class="zone-drawer-body">
       <div class="zone-card">
         <div class="furnace-row">
           <div class="furnace-art" aria-hidden="true">🔥</div>
@@ -1233,24 +1247,22 @@
 
       <div id="forge-tiers" class="forge-tiers" aria-label="Ступени горна"></div>
 
-      <p class="forge-note">Хешрейт пригодится и для будущего токена игры.</p>
+      <p class="forge-note">Улучшай горн гнома — больше хешрейт и добыча. Хешрейт пригодится и для будущего токена игры.</p>
       <div class="zone-coins-footer">Монеты: <span id="forge-coins-value">100 658</span></div>
     </div>
   </section>
 
-  <section id="warehouse-modal" class="zone-modal" role="dialog" aria-modal="true" aria-label="Склад">
-    <div class="zone-sheet">
-      <div class="zone-head">
-        <div class="zone-head-left">
-          <div class="zone-icon-box" aria-hidden="true">🏛️</div>
-          <div>
-            <h2 class="zone-title">Склад</h2>
-            <p class="zone-subtitle">Сюда копится добыча. Полный склад останавливает гнома и выключает лагерь из розыгрыша блоков</p>
-          </div>
-        </div>
-        <button id="warehouse-close" class="zone-close" type="button" aria-label="Закрыть">×</button>
+  <!-- Выдвижная панель Склада (стиль «Трофеи») -->
+  <section id="warehouse-modal" class="zone-drawer" role="dialog" aria-label="Склад">
+    <div class="zone-drawer-head">
+      <div class="zone-drawer-title-wrap">
+        <div class="zone-drawer-badge" aria-hidden="true">🏛️</div>
+        <h2 class="zone-drawer-title">Склад</h2>
       </div>
+      <button id="warehouse-close" class="zone-drawer-close" type="button" aria-label="Закрыть">×</button>
+    </div>
 
+    <div class="zone-drawer-body">
       <div class="zone-card">
         <div class="zone-line-meta">
           <span>Добыча на складе</span>
@@ -1268,11 +1280,12 @@
 
       <div class="zone-card">
         <div class="furnace-name">Склад достаточно большой</div>
-        <p id="warehouse-capacity-note" class="zone-subtitle">
+        <p id="warehouse-capacity-note" class="furnace-meta">
           Вмещает 6,7 ч добычи — склад не может быть больше 8 ч. Улучшение откроется, когда вырастет хешрейт.
         </p>
       </div>
 
+      <p class="forge-note">Сюда копится добыча. Полный склад останавливает гнома и выключает лагерь из розыгрыша блоков.</p>
       <div class="zone-coins-footer">Монеты: <span id="warehouse-coins-value">100 658</span></div>
     </div>
   </section>
@@ -1492,6 +1505,11 @@
       const ratePerHour = getCoinsPerHour();
       const { current, next } = getFurnaceStage();
 
+      const hudHashrate = document.getElementById('hud-hashrate');
+      const hudCoins = document.getElementById('hud-coins');
+      if (hudHashrate) hudHashrate.textContent = `${hashrate.toFixed(1)} H`;
+      if (hudCoins) hudCoins.textContent = coinsText;
+
       const forgeName = document.getElementById('forge-furnace-name');
       const forgeMeta = document.getElementById('forge-furnace-meta');
       const forgeNext = document.getElementById('forge-next-stage');
@@ -1594,8 +1612,10 @@
       tickMining();
       const forgeModal = document.getElementById('forge-modal');
       const whModal = document.getElementById('warehouse-modal');
-      forgeModal?.classList.toggle('open', zone === 'kuznya');
-      whModal?.classList.toggle('open', zone === 'sklad');
+      const isForge = zone === 'kuznya' && !forgeModal?.classList.contains('open');
+      const isWarehouse = zone === 'sklad' && !whModal?.classList.contains('open');
+      forgeModal?.classList.toggle('open', isForge);
+      whModal?.classList.toggle('open', isWarehouse);
     }
 
     function closeZoneModals() {
@@ -1968,6 +1988,7 @@
       const drawer = document.getElementById('trofei-drawer');
       if (!drawer) return;
       const next = typeof forceState === 'boolean' ? forceState : !drawer.classList.contains('open');
+      if (next) closeZoneModals();
       drawer.classList.toggle('open', next);
       if (next) renderTrophies();
     }
@@ -2032,8 +2053,6 @@
 
     document.getElementById('forge-close')?.addEventListener('click', closeZoneModals);
     document.getElementById('warehouse-close')?.addEventListener('click', closeZoneModals);
-    document.getElementById('forge-modal')?.addEventListener('click', (e) => { if (e.target === e.currentTarget) closeZoneModals(); });
-    document.getElementById('warehouse-modal')?.addEventListener('click', (e) => { if (e.target === e.currentTarget) closeZoneModals(); });
 
     document.getElementById('top-modal-close')?.addEventListener('click', () => toggleTopModal(false));
     document.getElementById('top-modal')?.addEventListener('click', (e) => { if (e.target === e.currentTarget) toggleTopModal(false); });
@@ -2046,7 +2065,6 @@
         const zone = btn.dataset.zone;
         document.querySelectorAll('.scene-hotspot').forEach((el) => el.classList.toggle('active', el === btn));
         if (zone === 'trofei') {
-          closeZoneModals();
           toggleTrophiesDrawer();
         } else {
           toggleTrophiesDrawer(false);
