@@ -584,28 +584,12 @@
       filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.82)) drop-shadow(0 0 16px rgba(255, 204, 96, 0.14));
     }
 
-    @keyframes hotspotBorderShimmer {
-      0%, 100% {
-        border-color: rgba(255, 215, 118, 0.35);
-        box-shadow:
-          inset 0 0 0 1px rgba(255, 234, 175, 0.12),
-          0 4px 14px rgba(0, 0, 0, 0.45),
-          0 0 8px rgba(255, 202, 92, 0.14);
-      }
-      50% {
-        border-color: rgba(255, 240, 186, 0.96);
-        box-shadow:
-          inset 0 0 8px rgba(255, 224, 130, 0.35),
-          0 4px 18px rgba(0, 0, 0, 0.55),
-          0 0 18px rgba(255, 214, 102, 0.58);
-      }
-    }
-
-    @keyframes hotspotSweep {
-      0% { transform: translateX(-140%) skewX(-24deg); opacity: 0; }
-      20% { opacity: 0.95; }
-      55% { opacity: 0.95; }
-      100% { transform: translateX(240%) skewX(-24deg); opacity: 0; }
+    @keyframes hotspotIdleShake {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+      20% { transform: translate3d(-1.5px, 0, 0) rotate(-0.8deg); }
+      40% { transform: translate3d(1.5px, 0, 0) rotate(0.8deg); }
+      60% { transform: translate3d(-1px, 0, 0) rotate(-0.4deg); }
+      80% { transform: translate3d(1px, 0, 0) rotate(0.4deg); }
     }
 
     .scene-hotspot {
@@ -614,59 +598,49 @@
       padding: 4px 9px;
       border-radius: 10px;
       overflow: hidden;
-      border: 1.5px solid rgba(255, 220, 128, 0.52);
-      background: linear-gradient(180deg, rgba(28, 21, 14, 0.48), rgba(11, 9, 7, 0.68));
+      border: 1.5px solid rgba(255, 224, 136, 0.88);
+      background: linear-gradient(180deg, rgba(44, 32, 19, 0.62), rgba(14, 11, 8, 0.78));
       backdrop-filter: blur(4px);
       -webkit-backdrop-filter: blur(4px);
-      color: #fff3d6;
+      color: #fff5dc;
       font-family: "Cinzel Decorative", "Cormorant Garamond", Georgia, serif;
       font-size: 12.5px;
       font-weight: 900;
       letter-spacing: 0.4px;
       line-height: 1.08;
       cursor: pointer;
-      animation: hotspotBorderShimmer 3.2s ease-in-out infinite;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95), 0 0 10px rgba(255, 210, 110, 0.32);
+      box-shadow:
+        inset 0 0 8px rgba(255, 224, 130, 0.28),
+        0 4px 16px rgba(0, 0, 0, 0.55),
+        0 0 15px rgba(255, 210, 96, 0.52);
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95), 0 0 10px rgba(255, 210, 110, 0.42);
+      transition: transform 0.14s ease, filter 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
 
-    .scene-hotspot::before {
-      content: "";
-      position: absolute;
-      inset: -2px;
-      border-radius: inherit;
-      padding: 1.5px;
-      background: linear-gradient(
-        115deg,
-        transparent 30%,
-        rgba(255, 238, 178, 0.95) 50%,
-        transparent 70%
-      );
-      -webkit-mask:
-        linear-gradient(#000 0 0) content-box,
-        linear-gradient(#000 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      pointer-events: none;
-      animation: hotspotSweep 3.2s ease-in-out infinite;
+    .scene-hotspot.is-idle {
+      border-color: rgba(190, 165, 118, 0.36);
+      background: linear-gradient(180deg, rgba(22, 18, 14, 0.44), rgba(9, 8, 7, 0.68));
+      color: #cbb996;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
+      filter: saturate(0.55) brightness(0.76);
+      animation: hotspotIdleShake 1.35s ease-in-out infinite;
     }
 
     .scene-hotspot:active { transform: scale(0.95); }
     .scene-hotspot:hover,
     .scene-hotspot.active {
       color: #ffe599;
-      border-color: rgba(255, 234, 152, 0.95);
+      border-color: rgba(255, 238, 168, 0.98);
     }
 
     .hotspot-sklad {
       top: 23%;
       left: 11%;
-      animation-delay: 0s;
       display: inline-flex;
       flex-direction: column;
       align-items: center;
       gap: 2px;
     }
-    .hotspot-sklad::before { animation-delay: 0s; }
 
     .hotspot-warehouse-bar {
       width: 100%;
@@ -688,19 +662,26 @@
       transition: width 0.25s ease;
     }
 
-    .hotspot-trofei { top: 22%; left: 51%; animation-delay: 1.05s; }
-    .hotspot-trofei::before { animation-delay: 1.05s; }
+    .hotspot-trofei {
+      top: 21.5%;
+      left: 49.5%;
+      padding: 6px 13px;
+      font-size: 14.5px;
+      border-color: rgba(255, 230, 148, 0.95);
+      box-shadow:
+        inset 0 0 10px rgba(255, 226, 134, 0.34),
+        0 4px 18px rgba(0, 0, 0, 0.6),
+        0 0 18px rgba(255, 214, 98, 0.65);
+    }
 
     .hotspot-kuznya {
       top: 29%;
       right: 6%;
-      animation-delay: 2.1s;
       display: inline-flex;
       flex-direction: column;
       align-items: center;
       gap: 1px;
     }
-    .hotspot-kuznya::before { animation-delay: 2.1s; }
 
     .hotspot-timer {
       display: none;
@@ -1407,14 +1388,14 @@
       <img id="home-character-img" class="home-character-img" src="" alt="" />
     </div>
 
-    <button class="scene-hotspot hotspot-sklad" data-zone="sklad" type="button">
+    <button id="hotspot-sklad" class="scene-hotspot hotspot-sklad is-active" data-zone="sklad" type="button">
       <span>Склад</span>
       <span class="hotspot-warehouse-bar" aria-hidden="true">
         <span id="hotspot-warehouse-fill" class="hotspot-warehouse-fill"></span>
       </span>
     </button>
     <button class="scene-hotspot hotspot-trofei" data-zone="trofei" type="button">Трофеи</button>
-    <button id="hotspot-kuznya" class="scene-hotspot hotspot-kuznya" data-zone="kuznya" type="button">
+    <button id="hotspot-kuznya" class="scene-hotspot hotspot-kuznya is-idle" data-zone="kuznya" type="button">
       <span>Кузня</span>
       <span id="hotspot-forge-timer" class="hotspot-timer">00:00:00</span>
     </button>
@@ -1940,7 +1921,10 @@
           forgeUpgradeBtn.disabled = true;
           forgeUpgradeBtn.textContent = `КУЁТСЯ · ${clockText}`;
         }
-        if (forgeHotspot) forgeHotspot.classList.add('crafting');
+        if (forgeHotspot) {
+          forgeHotspot.classList.add('crafting', 'is-active');
+          forgeHotspot.classList.remove('is-idle');
+        }
         if (forgeHotspotTimer) forgeHotspotTimer.textContent = clockText;
       } else {
         if (forgeCraftLabel) forgeCraftLabel.textContent = `Следующий уровень ${nextLevel}`;
@@ -1953,7 +1937,10 @@
             ? 'МАКС. УРОВЕНЬ'
             : `УЛУЧШИТЬ · ${upgradeCost.toLocaleString('ru-RU')}`;
         }
-        if (forgeHotspot) forgeHotspot.classList.remove('crafting');
+        if (forgeHotspot) {
+          forgeHotspot.classList.remove('crafting', 'is-active');
+          forgeHotspot.classList.toggle('is-idle', miningState.furnaceLevel < miningState.maxFurnaceLevel);
+        }
         if (forgeHotspotTimer) forgeHotspotTimer.textContent = '00:00:00';
       }
 
@@ -1979,6 +1966,7 @@
 
       const whLevel = document.getElementById('warehouse-level');
       const whFill = document.getElementById('warehouse-fill');
+      const whHotspot = document.getElementById('hotspot-sklad');
       const whHotspotFill = document.getElementById('hotspot-warehouse-fill');
       const whStored = document.getElementById('warehouse-stored');
       const whEta = document.getElementById('warehouse-eta');
@@ -1993,16 +1981,22 @@
       const hotspotPct = ratio > 0 ? `${Math.max(4, ratio * 100).toFixed(1)}%` : '0%';
       const hoursText = capacityHours.toFixed(1).replace('.', ',');
       const remainingCoins = Math.max(0, capacity - miningState.storedCoins);
+      const isWarehouseFilling = remainingCoins > 0.5;
       const etaMs = ratePerHour > 0 ? (remainingCoins / ratePerHour) * 3600000 : 0;
       const whUpgradeCost = getWarehouseUpgradeCost();
       const isWhMax = capacityHours >= MAX_WAREHOUSE_HOURS;
+
+      if (whHotspot) {
+        whHotspot.classList.toggle('is-active', isWarehouseFilling);
+        whHotspot.classList.toggle('is-idle', !isWarehouseFilling);
+      }
 
       if (whLevel) whLevel.textContent = `ур. ${miningState.furnaceLevel}`;
       if (whFill) whFill.style.width = ratioPct;
       if (whHotspotFill) whHotspotFill.style.width = hotspotPct;
       if (whStored) whStored.textContent = `${storedFloor.toLocaleString('ru-RU')} / ${capacity.toLocaleString('ru-RU')}`;
       if (whEta) {
-        whEta.textContent = remainingCoins <= 0.5
+        whEta.textContent = !isWarehouseFilling
           ? 'Склад полон — добыча на паузе'
           : `Заполнится через ${formatDuration(etaMs)}`;
       }
