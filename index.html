@@ -345,6 +345,43 @@
       line-height: 1.4;
     }
 
+    .quests-subtabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .quests-subtab-btn {
+      padding: 10px 12px;
+      border-radius: 13px;
+      border: 1px solid rgba(255, 215, 120, 0.32);
+      background: rgba(34, 26, 18, 0.72);
+      color: #e8d3a6;
+      font-family: "Cinzel Decorative", "Cormorant Garamond", Georgia, serif;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .quests-subtab-btn:active { transform: scale(0.97); }
+
+    .quests-subtab-btn.active {
+      border-color: #ffd76a;
+      background: linear-gradient(180deg, #ffe699, #c89532);
+      color: #1f1407;
+      box-shadow: 0 4px 14px rgba(212, 152, 42, 0.28);
+    }
+
+    .quests-view {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .quests-view.open { display: flex; }
+
     .daily-card {
       padding: 14px;
       border-radius: 18px;
@@ -467,6 +504,92 @@
       color: #e8b96a;
       text-align: center;
       line-height: 1.35;
+    }
+
+    .achievements-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .achievement-card {
+      padding: 12px 13px;
+      border-radius: 16px;
+      border: 1.5px solid rgba(235, 194, 112, 0.36);
+      background: linear-gradient(180deg, rgba(38, 29, 20, 0.82), rgba(16, 13, 10, 0.95));
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .achievement-card.is-claimed {
+      border-color: rgba(132, 224, 152, 0.55);
+    }
+
+    .achievement-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .achievement-title {
+      font-family: "Cinzel Decorative", "Cormorant Garamond", Georgia, serif;
+      font-size: 14.5px;
+      font-weight: 900;
+      color: #ffe7a3;
+    }
+
+    .achievement-reward {
+      font-family: "Orbitron", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      color: #ffd875;
+      white-space: nowrap;
+    }
+
+    .achievement-desc {
+      font-size: 12px;
+      color: #d9c5a2;
+      line-height: 1.35;
+    }
+
+    .achievement-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .achievement-progress-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .achievement-progress-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #dfc89e;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .achievement-btn {
+      padding: 8px 12px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 226, 148, 0.65);
+      background: linear-gradient(180deg, #ffd97d, #c98f29);
+      color: #211405;
+      font-size: 11.5px;
+      font-weight: 900;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .achievement-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
     }
 
     .profile-art-wrap {
@@ -1648,19 +1771,30 @@
       <span class="quests-subtitle">Ежедневные контракты и награды</span>
     </div>
 
-    <div class="daily-card">
-      <div class="daily-card-top">
-        <div>
-          <div class="daily-title">Ежедневный заход · 30 дней</div>
-          <div id="daily-streak-meta" class="daily-meta">Серия: 0 / 30 дней · Старт от 5 CS</div>
+    <div class="quests-subtabs" role="tablist" aria-label="Разделы заданий">
+      <button id="subtab-quests-btn" class="quests-subtab-btn active" data-quests-tab="quests" role="tab" aria-selected="true" type="button">Задания</button>
+      <button id="subtab-achievements-btn" class="quests-subtab-btn" data-quests-tab="achievements" role="tab" aria-selected="false" type="button">Достижения</button>
+    </div>
+
+    <div id="quests-view-main" class="quests-view open">
+      <div class="daily-card">
+        <div class="daily-card-top">
+          <div>
+            <div class="daily-title">Ежедневный заход · 30 дней</div>
+            <div id="daily-streak-meta" class="daily-meta">Серия: 0 / 30 дней · Старт от 5 CS</div>
+          </div>
+          <button id="daily-expand-btn" class="daily-toggle-btn" type="button">Развернуть 30 дней</button>
         </div>
-        <button id="daily-expand-btn" class="daily-toggle-btn" type="button">Развернуть 30 дней</button>
+
+        <div id="daily-grid" class="daily-grid" aria-label="Награды за ежедневный вход"></div>
+
+        <button id="daily-claim-btn" class="daily-claim-btn" type="button">Забрать награду</button>
+        <p id="daily-warning" class="daily-warning">Пропустил день — серия сбрасывается на 1-й день.</p>
       </div>
+    </div>
 
-      <div id="daily-grid" class="daily-grid" aria-label="Награды за ежедневный вход"></div>
-
-      <button id="daily-claim-btn" class="daily-claim-btn" type="button">Забрать награду</button>
-      <p id="daily-warning" class="daily-warning">Пропустил день — серия сбрасывается на 1-й день.</p>
+    <div id="quests-view-achievements" class="quests-view">
+      <div id="achievements-list" class="achievements-list" aria-label="Список достижений"></div>
     </div>
   </section>
 
@@ -1831,6 +1965,7 @@
     const LEGACY_MINING_STORAGE_KEY = 'cryptoSecretMiningStateV1';
     const MINING_STORAGE_KEY = 'cryptoSecretMiningStateV2';
     const DAILY_STORAGE_KEY = 'cryptoSecretDailyLoginV1';
+    const ACHIEVEMENTS_STORAGE_KEY = 'cryptoSecretAchievementsV1';
     const MAX_FURNACE_LEVEL = 100;
     const COINS_PER_HASH_PER_HOUR = 53.25;
     const MAX_WAREHOUSE_HOURS = 8;
@@ -1862,6 +1997,49 @@
       6: 30, 7: 40, 8: 55, 9: 75, 10: 120
     };
 
+    const ACHIEVEMENTS = [
+      {
+        id: 'streak_7',
+        title: 'Неделя в строю',
+        desc: 'Удерживайте серию ежедневного входа 7 дней подряд.',
+        reward: 150,
+        target: 7,
+        metric: () => dailyState.streak
+      },
+      {
+        id: 'streak_30',
+        title: 'Хранитель месяца',
+        desc: 'Завершите полный цикл из 30 дней ежедневного входа.',
+        reward: 1000,
+        target: 30,
+        metric: () => dailyState.streak
+      },
+      {
+        id: 'furnace_10',
+        title: 'Мастер кузни',
+        desc: 'Прокачайте горн до 10-го уровня.',
+        reward: 300,
+        target: 10,
+        metric: () => miningState.furnaceLevel
+      },
+      {
+        id: 'coins_5000',
+        title: 'Золотой запас',
+        desc: 'Накопите 5 000 монет CS на балансе.',
+        reward: 500,
+        target: 5000,
+        metric: () => Math.floor(miningState.coins)
+      },
+      {
+        id: 'nft_1',
+        title: 'Первый трофей',
+        desc: 'Получите или выставьте на главный экран 1 NFT-трофей.',
+        reward: 250,
+        target: 1,
+        metric: () => Math.max(ownedNftIds.length, homeNftId ? 1 : 0)
+      }
+    ];
+
     localStorage.removeItem('tonWalletAddress');
     localStorage.removeItem(LEGACY_MINING_STORAGE_KEY);
     let connectedWalletAddress = null;
@@ -1876,6 +2054,7 @@
     })();
     let activeTrofeiTab = 'all';
     let activeTab = 'lager';
+    let activeQuestsTab = 'quests';
     let tonConnectUI = null;
     let toastTimer = null;
     let currentReferralLink = '';
@@ -1919,6 +2098,91 @@
 
     function saveDailyState() {
       localStorage.setItem(DAILY_STORAGE_KEY, JSON.stringify(dailyState));
+    }
+
+    function loadClaimedAchievements() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(ACHIEVEMENTS_STORAGE_KEY) || '[]');
+        return Array.isArray(parsed) ? parsed.map(String) : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    let claimedAchievementIds = loadClaimedAchievements();
+
+    function saveClaimedAchievements() {
+      localStorage.setItem(ACHIEVEMENTS_STORAGE_KEY, JSON.stringify(claimedAchievementIds));
+    }
+
+    function setQuestsSubtab(tab) {
+      activeQuestsTab = tab === 'achievements' ? 'achievements' : 'quests';
+      const isQuests = activeQuestsTab === 'quests';
+      document.getElementById('subtab-quests-btn')?.classList.toggle('active', isQuests);
+      document.getElementById('subtab-quests-btn')?.setAttribute('aria-selected', String(isQuests));
+      document.getElementById('subtab-achievements-btn')?.classList.toggle('active', !isQuests);
+      document.getElementById('subtab-achievements-btn')?.setAttribute('aria-selected', String(!isQuests));
+      document.getElementById('quests-view-main')?.classList.toggle('open', isQuests);
+      document.getElementById('quests-view-achievements')?.classList.toggle('open', !isQuests);
+      if (isQuests) renderDailyQuests();
+      else renderAchievements();
+    }
+
+    function renderAchievements() {
+      const listEl = document.getElementById('achievements-list');
+      if (!listEl) return;
+
+      listEl.innerHTML = ACHIEVEMENTS.map((ach) => {
+        const current = Math.min(ach.target, Math.max(0, Number(ach.metric()) || 0));
+        const pct = Math.min(100, (current / ach.target) * 100);
+        const isClaimed = claimedAchievementIds.includes(ach.id);
+        const isReady = !isClaimed && current >= ach.target;
+        const btnLabel = isClaimed
+          ? 'Получено'
+          : isReady
+            ? `Забрать +${ach.reward} CS`
+            : 'В процессе';
+
+        return `
+          <div class="achievement-card${isClaimed ? ' is-claimed' : ''}">
+            <div class="achievement-top">
+              <div class="achievement-title">${ach.title}</div>
+              <div class="achievement-reward">+${ach.reward} CS</div>
+            </div>
+            <p class="achievement-desc">${ach.desc}</p>
+            <div class="achievement-bottom">
+              <div class="achievement-progress-wrap">
+                <span class="achievement-progress-label">${current.toLocaleString('ru-RU')} / ${ach.target.toLocaleString('ru-RU')}</span>
+                <div class="zone-progress">
+                  <div class="zone-progress-fill" style="width: ${pct}%;"></div>
+                </div>
+              </div>
+              <button
+                class="achievement-btn"
+                data-achievement-id="${ach.id}"
+                type="button"
+                ${isReady ? '' : 'disabled'}
+              >${btnLabel}</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function claimAchievement(achievementId) {
+      if (claimedAchievementIds.includes(achievementId)) return;
+      const ach = ACHIEVEMENTS.find((item) => item.id === achievementId);
+      if (!ach) return;
+      const current = Number(ach.metric()) || 0;
+      if (current < ach.target) return;
+
+      claimedAchievementIds = Array.from(new Set([...claimedAchievementIds, ach.id]));
+      saveClaimedAchievements();
+      miningState.coins += ach.reward;
+      saveMiningState();
+      renderMiningModals();
+      renderAchievements();
+      showToast(`Достижение «${ach.title}»: +${ach.reward} CS`);
     }
 
     function syncDailyStreakByCalendar(now = Date.now(), notifyReset = false) {
@@ -2010,6 +2274,7 @@
       saveMiningState();
       renderMiningModals(now);
       renderDailyQuests(now);
+      renderAchievements();
       showToast(`Получено +${reward} CS за день ${nextDayNumber}`);
     }
 
@@ -2616,7 +2881,7 @@
       document.getElementById('profile-players-wrap')?.classList.toggle('open', activeTab === 'profil');
       document.getElementById('panel-zadanya')?.classList.toggle('open', activeTab === 'zadanya');
       if (activeTab === 'profil') { mountTonConnect(); syncPlayersCountFromFirebase(); renderMiningModals(); }
-      if (activeTab === 'zadanya') { renderDailyQuests(); }
+      if (activeTab === 'zadanya') { setQuestsSubtab('quests'); }
       window.dispatchEvent(new CustomEvent('app:tab-change', { detail: { tab: activeTab } }));
     }
 
@@ -2631,6 +2896,7 @@
       syncHomeCharacter();
       renderMiningModals();
       renderTrophies();
+      renderAchievements();
       if (homeNftId) { setActiveTab('lager'); if (closeDrawer) toggleTrophiesDrawer(false); }
     }
 
@@ -2724,6 +2990,14 @@
       if (next) { toggleTrophiesDrawer(false); closeZoneModals(); renderTopLeaderboard(); }
     }
 
+    document.querySelectorAll('.quests-subtab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => setQuestsSubtab(btn.dataset.questsTab));
+    });
+    document.getElementById('achievements-list')?.addEventListener('click', (event) => {
+      const btn = event.target.closest('.achievement-btn');
+      if (!btn || btn.disabled) return;
+      claimAchievement(btn.dataset.achievementId);
+    });
     document.getElementById('daily-expand-btn')?.addEventListener('click', () => {
       isDailyExpanded = !isDailyExpanded;
       renderDailyQuests();
@@ -2746,6 +3020,7 @@
       miningState.craftEndsAt = Date.now() + durationMs;
       saveMiningState();
       renderMiningModals();
+      renderAchievements();
       showToast(`Начата ковка горна до ур. ${nextLevel}`);
     });
 
@@ -2757,6 +3032,7 @@
       miningState.storedCoins = Math.max(0, miningState.storedCoins - collected);
       saveMiningState();
       renderMiningModals();
+      renderAchievements();
       showToast(`Собрано ${collected.toLocaleString('ru-RU')} монет`);
     });
 
@@ -2812,12 +3088,16 @@
     saveMiningState();
     syncDailyStreakByCalendar(Date.now(), true);
     renderDailyQuests();
+    renderAchievements();
     tickMining();
     setActiveTab('lager');
     setInterval(() => {
       const now = Date.now();
       tickMining(now);
-      if (activeTab === 'zadanya') renderDailyQuests(now);
+      if (activeTab === 'zadanya') {
+        if (activeQuestsTab === 'quests') renderDailyQuests(now);
+        else renderAchievements();
+      }
     }, 1000);
   </script>
 </body>
