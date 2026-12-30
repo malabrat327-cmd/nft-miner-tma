@@ -302,17 +302,17 @@
       z-index: 15;
       display: none;
       flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      gap: 10px;
-      padding: 12px;
+      justify-content: flex-start;
+      align-items: stretch;
+      gap: 12px;
+      padding: 14px;
       border-radius: 22px;
       border: 1px solid rgba(255, 218, 130, 0.34);
-      background: linear-gradient(180deg, rgba(18, 15, 12, 0.72), rgba(10, 8, 7, 0.88));
+      background: linear-gradient(180deg, rgba(18, 15, 12, 0.86), rgba(10, 8, 7, 0.95));
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      text-align: center;
-      overflow: hidden;
+      text-align: left;
+      overflow-y: auto;
     }
 
     .tab-panel.open { display: flex; }
@@ -326,6 +326,147 @@
       background: transparent;
       backdrop-filter: none;
       -webkit-backdrop-filter: none;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .quests-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .quests-subtitle {
+      font-size: 12.5px;
+      color: #d9c5a2;
+      line-height: 1.4;
+    }
+
+    .daily-card {
+      padding: 14px;
+      border-radius: 18px;
+      border: 1.5px solid rgba(235, 194, 112, 0.44);
+      background: linear-gradient(180deg, rgba(38, 29, 20, 0.86), rgba(16, 13, 10, 0.96));
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .daily-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .daily-title {
+      font-family: "Cinzel Decorative", "Cormorant Garamond", Georgia, serif;
+      font-size: 16px;
+      font-weight: 900;
+      color: #ffe394;
+      line-height: 1.2;
+    }
+
+    .daily-meta {
+      margin-top: 3px;
+      font-size: 12px;
+      color: #dfc89e;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .daily-toggle-btn {
+      padding: 7px 11px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 215, 118, 0.55);
+      background: rgba(255, 214, 112, 0.14);
+      color: #ffe8a3;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .daily-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .daily-day {
+      padding: 8px 4px;
+      border-radius: 12px;
+      border: 1px solid rgba(235, 194, 112, 0.3);
+      background: rgba(22, 17, 12, 0.85);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .daily-day-num {
+      font-size: 10px;
+      font-weight: 700;
+      color: #cbb58d;
+    }
+
+    .daily-day-reward {
+      font-family: "Orbitron", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 10.5px;
+      font-weight: 900;
+      color: #fff2d1;
+    }
+
+    .daily-day-state {
+      font-size: 9px;
+      font-weight: 800;
+      color: #9e8d71;
+    }
+
+    .daily-day.is-claimed {
+      border-color: rgba(132, 224, 152, 0.65);
+      background: rgba(24, 52, 32, 0.72);
+    }
+
+    .daily-day.is-claimed .daily-day-state { color: #9df0b0; }
+
+    .daily-day.is-today {
+      border-color: #ffd76a;
+      background: linear-gradient(180deg, rgba(255, 206, 86, 0.28), rgba(78, 52, 16, 0.92));
+      box-shadow: 0 0 14px rgba(255, 208, 86, 0.25);
+    }
+
+    .daily-day.is-today .daily-day-state { color: #ffe79e; }
+
+    .daily-claim-btn {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 226, 148, 0.72);
+      background: linear-gradient(180deg, #ffd97d, #c98f29);
+      color: #211405;
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+    }
+
+    .daily-claim-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .daily-warning {
+      font-size: 11.5px;
+      color: #e8b96a;
+      text-align: center;
+      line-height: 1.35;
     }
 
     .profile-art-wrap {
@@ -549,13 +690,6 @@
       font-size: 20px;
       font-weight: 900;
       color: #ffe394;
-    }
-
-    .tab-panel-text {
-      font-size: 13px;
-      color: #e8d7b2;
-      max-width: 280px;
-      line-height: 1.45;
     }
 
     .home-character-layer {
@@ -820,9 +954,7 @@
       gap: 9px;
     }
 
-    .zone-card--compact .furnace-name {
-      font-size: 17px;
-    }
+    .zone-card--compact .furnace-name { font-size: 17px; }
 
     .zone-card--compact .furnace-meta {
       margin-top: 0;
@@ -1511,8 +1643,25 @@
   </section>
 
   <section id="panel-zadanya" class="tab-panel" aria-label="Задания">
-    <h2 class="tab-panel-title">Задания</h2>
-    <p class="tab-panel-text">Ежедневные контракты и награды за добычу появятся здесь.</p>
+    <div class="quests-head">
+      <h2 class="tab-panel-title">Задания</h2>
+      <span class="quests-subtitle">Ежедневные контракты и награды</span>
+    </div>
+
+    <div class="daily-card">
+      <div class="daily-card-top">
+        <div>
+          <div class="daily-title">Ежедневный заход · 30 дней</div>
+          <div id="daily-streak-meta" class="daily-meta">Серия: 0 / 30 дней · Старт от 5 CS</div>
+        </div>
+        <button id="daily-expand-btn" class="daily-toggle-btn" type="button">Развернуть 30 дней</button>
+      </div>
+
+      <div id="daily-grid" class="daily-grid" aria-label="Награды за ежедневный вход"></div>
+
+      <button id="daily-claim-btn" class="daily-claim-btn" type="button">Забрать награду</button>
+      <p id="daily-warning" class="daily-warning">Пропустил день — серия сбрасывается на 1-й день.</p>
+    </div>
   </section>
 
   <section id="forge-modal" class="zone-drawer" role="dialog" aria-label="Кузница">
@@ -1681,11 +1830,13 @@
     const ASSET_VERSION = '4';
     const LEGACY_MINING_STORAGE_KEY = 'cryptoSecretMiningStateV1';
     const MINING_STORAGE_KEY = 'cryptoSecretMiningStateV2';
+    const DAILY_STORAGE_KEY = 'cryptoSecretDailyLoginV1';
     const MAX_FURNACE_LEVEL = 100;
     const COINS_PER_HASH_PER_HOUR = 53.25;
     const MAX_WAREHOUSE_HOURS = 8;
     const MIN_WAREHOUSE_HOURS = 1;
     const WAREHOUSE_UPGRADE_STEP_HOURS = 0.5;
+    const DAILY_DAYS_COUNT = 30;
     const tg = window.Telegram && window.Telegram.WebApp;
 
     const NFT_TROPHIES = [
@@ -1728,6 +1879,139 @@
     let tonConnectUI = null;
     let toastTimer = null;
     let currentReferralLink = '';
+    let isDailyExpanded = false;
+
+    function getDayKey(ms = Date.now()) {
+      const d = new Date(ms);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function dayIndexFromKey(dayKey) {
+      const [y, m, d] = String(dayKey || '').split('-').map(Number);
+      if (!y || !m || !d) return null;
+      return Math.floor(Date.UTC(y, m - 1, d) / 86400000);
+    }
+
+    function getDailyReward(dayNumber) {
+      const day = Math.min(DAILY_DAYS_COUNT, Math.max(1, Number(dayNumber) || 1));
+      return day * 5;
+    }
+
+    function loadDailyState() {
+      const defaults = { streak: 0, lastClaimDayKey: null, claimedDays: [] };
+      try {
+        const saved = JSON.parse(localStorage.getItem(DAILY_STORAGE_KEY) || 'null');
+        if (saved && typeof saved === 'object') {
+          return {
+            streak: Math.min(DAILY_DAYS_COUNT, Math.max(0, Number(saved.streak) || 0)),
+            lastClaimDayKey: typeof saved.lastClaimDayKey === 'string' ? saved.lastClaimDayKey : null,
+            claimedDays: Array.isArray(saved.claimedDays) ? saved.claimedDays.map(Number).filter((n) => n >= 1 && n <= DAILY_DAYS_COUNT) : []
+          };
+        }
+      } catch (_) {}
+      return defaults;
+    }
+
+    let dailyState = loadDailyState();
+
+    function saveDailyState() {
+      localStorage.setItem(DAILY_STORAGE_KEY, JSON.stringify(dailyState));
+    }
+
+    function syncDailyStreakByCalendar(now = Date.now(), notifyReset = false) {
+      const todayKey = getDayKey(now);
+      const todayIdx = dayIndexFromKey(todayKey);
+      const lastIdx = dayIndexFromKey(dailyState.lastClaimDayKey);
+      if (lastIdx !== null && todayIdx !== null && todayIdx - lastIdx > 1 && dailyState.streak > 0) {
+        dailyState.streak = 0;
+        dailyState.claimedDays = [];
+        saveDailyState();
+        if (notifyReset) showToast('День пропущен — серия ежедневного входа сброшена');
+      }
+      return { todayKey, todayIdx, lastIdx };
+    }
+
+    function renderDailyQuests(now = Date.now()) {
+      const { todayKey } = syncDailyStreakByCalendar(now, false);
+      const grid = document.getElementById('daily-grid');
+      const meta = document.getElementById('daily-streak-meta');
+      const claimBtn = document.getElementById('daily-claim-btn');
+      const expandBtn = document.getElementById('daily-expand-btn');
+      if (!grid) return;
+
+      const claimedToday = dailyState.lastClaimDayKey === todayKey;
+      const nextDayNumber = claimedToday
+        ? Math.min(DAILY_DAYS_COUNT, Math.max(1, dailyState.streak))
+        : (dailyState.streak >= DAILY_DAYS_COUNT ? 1 : dailyState.streak + 1);
+
+      if (meta) {
+        meta.textContent = `Серия: ${dailyState.streak} / ${DAILY_DAYS_COUNT} дней · Сегодня: ${getDailyReward(nextDayNumber)} CS`;
+      }
+      if (expandBtn) {
+        expandBtn.textContent = isDailyExpanded ? 'Свернуть (5 дн.)' : 'Развернуть 30 дней';
+      }
+
+      let startDay = 1;
+      let endDay = 5;
+      if (isDailyExpanded) {
+        startDay = 1;
+        endDay = DAILY_DAYS_COUNT;
+      } else {
+        const anchor = claimedToday ? Math.max(1, dailyState.streak) : nextDayNumber;
+        startDay = Math.min(DAILY_DAYS_COUNT - 4, Math.max(1, Math.floor((anchor - 1) / 5) * 5 + 1));
+        endDay = startDay + 4;
+      }
+
+      const cards = [];
+      for (let day = startDay; day <= endDay; day += 1) {
+        const reward = getDailyReward(day);
+        const isClaimed = dailyState.claimedDays.includes(day);
+        const isTodayTarget = !claimedToday && day === nextDayNumber;
+        const stateLabel = isClaimed ? 'Забрано' : isTodayTarget ? 'Сегодня' : `День ${day}`;
+        cards.push(`
+          <div class="daily-day${isClaimed ? ' is-claimed' : ''}${isTodayTarget ? ' is-today' : ''}">
+            <span class="daily-day-num">Д${day}</span>
+            <span class="daily-day-reward">+${reward}</span>
+            <span class="daily-day-state">${stateLabel}</span>
+          </div>
+        `);
+      }
+      grid.innerHTML = cards.join('');
+
+      if (claimBtn) {
+        claimBtn.disabled = claimedToday;
+        claimBtn.textContent = claimedToday
+          ? 'Награда за сегодня получена'
+          : `Забрать +${getDailyReward(nextDayNumber)} CS (День ${nextDayNumber})`;
+      }
+    }
+
+    function claimDailyReward() {
+      const now = Date.now();
+      const { todayKey } = syncDailyStreakByCalendar(now, true);
+      if (dailyState.lastClaimDayKey === todayKey) {
+        showToast('Награда за сегодня уже получена');
+        return;
+      }
+      const nextDayNumber = dailyState.streak >= DAILY_DAYS_COUNT ? 1 : dailyState.streak + 1;
+      const reward = getDailyReward(nextDayNumber);
+
+      dailyState.streak = nextDayNumber;
+      dailyState.lastClaimDayKey = todayKey;
+      dailyState.claimedDays = nextDayNumber === 1
+        ? [1]
+        : Array.from(new Set([...dailyState.claimedDays, nextDayNumber]));
+      saveDailyState();
+
+      miningState.coins += reward;
+      saveMiningState();
+      renderMiningModals(now);
+      renderDailyQuests(now);
+      showToast(`Получено +${reward} CS за день ${nextDayNumber}`);
+    }
 
     function createFreshMiningState(now = Date.now()) {
       return {
@@ -2332,6 +2616,7 @@
       document.getElementById('profile-players-wrap')?.classList.toggle('open', activeTab === 'profil');
       document.getElementById('panel-zadanya')?.classList.toggle('open', activeTab === 'zadanya');
       if (activeTab === 'profil') { mountTonConnect(); syncPlayersCountFromFirebase(); renderMiningModals(); }
+      if (activeTab === 'zadanya') { renderDailyQuests(); }
       window.dispatchEvent(new CustomEvent('app:tab-change', { detail: { tab: activeTab } }));
     }
 
@@ -2439,6 +2724,12 @@
       if (next) { toggleTrophiesDrawer(false); closeZoneModals(); renderTopLeaderboard(); }
     }
 
+    document.getElementById('daily-expand-btn')?.addEventListener('click', () => {
+      isDailyExpanded = !isDailyExpanded;
+      renderDailyQuests();
+    });
+    document.getElementById('daily-claim-btn')?.addEventListener('click', claimDailyReward);
+
     document.getElementById('forge-upgrade-btn')?.addEventListener('click', () => {
       tickMining();
       if (miningState.craftTargetLevel || miningState.furnaceLevel >= miningState.maxFurnaceLevel) return;
@@ -2519,9 +2810,15 @@
     syncHomeCharacter();
     renderTrophies();
     saveMiningState();
+    syncDailyStreakByCalendar(Date.now(), true);
+    renderDailyQuests();
     tickMining();
     setActiveTab('lager');
-    setInterval(() => tickMining(Date.now()), 1000);
+    setInterval(() => {
+      const now = Date.now();
+      tickMining(now);
+      if (activeTab === 'zadanya') renderDailyQuests(now);
+    }, 1000);
   </script>
 </body>
 </html>
