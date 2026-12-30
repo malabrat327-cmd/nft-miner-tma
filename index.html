@@ -1567,7 +1567,13 @@
   <section id="warehouse-modal" class="zone-drawer" role="dialog" aria-label="Склад">
     <div class="zone-drawer-head">
       <div class="zone-drawer-title-wrap">
-        <div class="zone-drawer-badge" aria-hidden="true">🏛️</div>
+        <div class="zone-drawer-badge" aria-hidden="true">
+          <img
+            src="assets/icons/sclad.png?v=4"
+            alt="Склад"
+            onerror="this.replaceWith(Object.assign(document.createElement('span'), { textContent: '🏛️' }))"
+          />
+        </div>
         <h2 class="zone-drawer-title">Склад</h2>
       </div>
       <button id="warehouse-close" class="zone-drawer-close" type="button" aria-label="Закрыть">×</button>
@@ -1603,7 +1609,7 @@
             <span id="warehouse-hours-badge" class="furnace-next" style="margin-top: 0;">8,0 / 8,0 ч</span>
           </div>
           <p id="warehouse-capacity-note" class="furnace-meta">
-            Каждый уровень кузни уменьшает вместимость на 1 ч. Улучшение добавляет +0,5 ч (до 8,0 ч).
+            Каждый уровень кузни уменьшает вместимость на 1 ч. Улучшение добавит +30мин (до 8,0 ч).
           </p>
           <button id="warehouse-upgrade-btn" class="zone-cta-btn" type="button">МАКС. ВМЕСТИМОСТЬ (8 ч)</button>
         </div>
@@ -2042,13 +2048,13 @@
       if (whNote) {
         whNote.textContent = isWhMax
           ? `Максимум достигнут: ${hoursText} ч (${Math.round(ratePerHour).toLocaleString('ru-RU')} монет/ч при ${hashrateText}).`
-          : `Сейчас вмещает ${hoursText} ч (${Math.round(ratePerHour).toLocaleString('ru-RU')} монет/ч). Улучшение добавит +0,5 ч (до 8,0 ч).`;
+          : `Сейчас вмещает ${hoursText} ч (${Math.round(ratePerHour).toLocaleString('ru-RU')} монет/ч). Улучшение добавит +30мин (до 8,0 ч).`;
       }
       if (whUpgradeBtn) {
         whUpgradeBtn.disabled = isWhMax || miningState.coins < whUpgradeCost;
         whUpgradeBtn.textContent = isWhMax
           ? 'МАКС. ВМЕСТИМОСТЬ (8 ч)'
-          : `УЛУЧШИТЬ (+0,5 ч) · ${whUpgradeCost.toLocaleString('ru-RU')}`;
+          : `УЛУЧШИТЬ (+30мин) · ${whUpgradeCost.toLocaleString('ru-RU')}`;
       }
     }
 
