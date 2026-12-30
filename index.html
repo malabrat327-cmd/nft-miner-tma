@@ -820,6 +820,11 @@
       gap: 14px;
     }
 
+    .furnace-row > div:last-child {
+      flex: 1;
+      min-width: 0;
+    }
+
     .furnace-art {
       width: 96px;
       height: 96px;
@@ -831,6 +836,12 @@
       font-size: 36px;
       flex-shrink: 0;
       overflow: hidden;
+    }
+
+    .furnace-art--warehouse {
+      width: 78px;
+      height: 78px;
+      font-size: 30px;
     }
 
     .furnace-art img {
@@ -1549,16 +1560,28 @@
     <div class="zone-drawer-body">
       <div class="zone-drawer-stack">
         <div class="zone-card">
-          <div class="zone-line-meta">
-            <span>Добыча на складе</span>
-            <span id="warehouse-level">ур. 1</span>
-          </div>
-          <div class="zone-progress">
-            <div id="warehouse-fill" class="zone-progress-fill" style="width: 0%;"></div>
-          </div>
-          <div class="zone-line-meta">
-            <span id="warehouse-stored">0 / 426</span>
-            <span id="warehouse-eta">Заполнится через 8 ч 00 мин</span>
+          <div class="furnace-row">
+            <div class="furnace-art furnace-art--warehouse" aria-hidden="true">
+              <img
+                id="warehouse-art-img"
+                src="assets/icons/sclad.png?v=4"
+                alt="Добыча на складе"
+                onerror="this.replaceWith(Object.assign(document.createElement('span'), { textContent: '🏛️' }))"
+              />
+            </div>
+            <div>
+              <div class="zone-line-meta">
+                <span>Добыча на складе</span>
+                <span id="warehouse-level">ур. 1</span>
+              </div>
+              <div class="zone-progress" style="margin-top: 8px;">
+                <div id="warehouse-fill" class="zone-progress-fill" style="width: 0%;"></div>
+              </div>
+              <div class="zone-line-meta" style="margin-top: 8px;">
+                <span id="warehouse-stored">0 / 426</span>
+                <span id="warehouse-eta">Заполнится через 8 ч 00 мин</span>
+              </div>
+            </div>
           </div>
           <button id="warehouse-collect-btn" class="zone-cta-btn" type="button">Собрать</button>
         </div>
