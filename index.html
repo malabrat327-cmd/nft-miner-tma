@@ -135,27 +135,14 @@
     }
 
     @keyframes boltCurrentFlow {
-      0%, 42% {
-        transform: translateY(-18px);
-        opacity: 0;
-      }
-      47% {
-        opacity: 1;
-      }
-      84% {
-        transform: translateY(18px);
-        opacity: 1;
-      }
-      92%, 100% {
-        transform: translateY(20px);
-        opacity: 0;
-      }
+      0%, 42% { transform: translateY(-18px); opacity: 0; }
+      47% { opacity: 1; }
+      84% { transform: translateY(18px); opacity: 1; }
+      92%, 100% { transform: translateY(20px); opacity: 0; }
     }
 
     @keyframes boltGlowPulse {
-      0%, 42%, 100% {
-        filter: drop-shadow(0 0 4px rgba(255, 200, 64, 0.72));
-      }
+      0%, 42%, 100% { filter: drop-shadow(0 0 4px rgba(255, 200, 64, 0.72)); }
       62% {
         filter:
           drop-shadow(0 0 11px rgba(255, 250, 195, 1))
@@ -170,14 +157,8 @@
       animation: boltGlowPulse 2.4s ease-in-out infinite;
     }
 
-    .bolt-pulse-beam {
-      animation: boltCurrentFlow 2.4s cubic-bezier(0.22, 0.85, 0.36, 1) infinite;
-    }
-
-    .bolt-pulse-beam--core {
-      animation: boltCurrentFlow 2.4s cubic-bezier(0.22, 0.85, 0.36, 1) infinite;
-      animation-delay: -0.14s;
-    }
+    .bolt-pulse-beam { animation: boltCurrentFlow 2.4s cubic-bezier(0.22, 0.85, 0.36, 1) infinite; }
+    .bolt-pulse-beam--core { animation: boltCurrentFlow 2.4s cubic-bezier(0.22, 0.85, 0.36, 1) infinite; animation-delay: -0.14s; }
 
     @keyframes csCoinSpinStop {
       0% { transform: rotateY(0deg) scale(1); }
@@ -211,8 +192,7 @@
       justify-content: center;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
-      background:
-        radial-gradient(circle at 30% 25%, #fff5be 0%, #ffd257 38%, #c9861a 78%, #6d4108 100%);
+      background: radial-gradient(circle at 30% 25%, #fff5be 0%, #ffd257 38%, #c9861a 78%, #6d4108 100%);
       border: 1px solid rgba(255, 240, 175, 0.92);
       box-shadow: inset 0 0 0 1px rgba(122, 72, 10, 0.58);
     }
@@ -281,19 +261,9 @@
       transition: opacity 0.22s ease, transform 0.22s ease;
     }
 
-    .toast.show {
-      opacity: 1;
-      transform: translate3d(-50%, 0, 0);
-    }
+    .toast.show { opacity: 1; transform: translate3d(-50%, 0, 0); }
 
-    #game-root {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 1;
-    }
-
+    #game-root { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; }
     #game-root.hidden { display: none; }
 
     .tab-panel {
@@ -331,25 +301,10 @@
       overflow: hidden;
     }
 
-    .quests-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .quests-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .quests-subtitle { font-size: 12.5px; color: #d9c5a2; line-height: 1.4; }
 
-    .quests-subtitle {
-      font-size: 12.5px;
-      color: #d9c5a2;
-      line-height: 1.4;
-    }
-
-    .quests-subtabs {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-    }
+    .quests-subtabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 
     .quests-subtab-btn {
       padding: 10px 12px;
@@ -366,7 +321,6 @@
     }
 
     .quests-subtab-btn:active { transform: scale(0.97); }
-
     .quests-subtab-btn.active {
       border-color: #ffd76a;
       background: linear-gradient(180deg, #ffe699, #c89532);
@@ -374,12 +328,7 @@
       box-shadow: 0 4px 14px rgba(212, 152, 42, 0.28);
     }
 
-    .quests-view {
-      display: none;
-      flex-direction: column;
-      gap: 10px;
-    }
-
+    .quests-view { display: none; flex-direction: column; gap: 10px; }
     .quests-view.open { display: flex; }
 
     .daily-card {
@@ -392,27 +341,9 @@
       gap: 11px;
     }
 
-    .daily-card-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .daily-title {
-      font-family: "Cinzel Decorative", "Cormorant Garamond", Georgia, serif;
-      font-size: 16px;
-      font-weight: 900;
-      color: #ffe394;
-      line-height: 1.2;
-    }
-
-    .daily-meta {
-      margin-top: 3px;
-      font-size: 12px;
-      color: #dfc89e;
-      font-variant-numeric: tabular-nums;
-    }
+    .daily-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .daily-title { font-family: "Cinzel Decorative", "Cormorant Garamond", Georgia, serif; font-size: 16px; font-weight: 900; color: #ffe394; line-height: 1.2; }
+    .daily-meta { margin-top: 3px; font-size: 12px; color: #dfc89e; font-variant-numeric: tabular-nums; }
 
     .daily-toggle-btn {
       padding: 7px 11px;
@@ -427,11 +358,7 @@
       flex-shrink: 0;
     }
 
-    .daily-grid {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 7px;
-    }
+    .daily-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; }
 
     .daily-day {
       padding: 8px 4px;
@@ -447,38 +374,12 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .daily-day-num {
-      font-size: 10px;
-      font-weight: 700;
-      color: #cbb58d;
-    }
-
-    .daily-day-reward {
-      font-family: "Orbitron", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 10.5px;
-      font-weight: 900;
-      color: #fff2d1;
-    }
-
-    .daily-day-state {
-      font-size: 9px;
-      font-weight: 800;
-      color: #9e8d71;
-    }
-
-    .daily-day.is-claimed {
-      border-color: rgba(132, 224, 152, 0.65);
-      background: rgba(24, 52, 32, 0.72);
-    }
-
+    .daily-day-num { font-size: 10px; font-weight: 700; color: #cbb58d; }
+    .daily-day-reward { font-family: "Orbitron", sans-serif; font-size: 10.5px; font-weight: 900; color: #fff2d1; }
+    .daily-day-state { font-size: 9px; font-weight: 800; color: #9e8d71; }
+    .daily-day.is-claimed { border-color: rgba(132, 224, 152, 0.65); background: rgba(24, 52, 32, 0.72); }
     .daily-day.is-claimed .daily-day-state { color: #9df0b0; }
-
-    .daily-day.is-today {
-      border-color: #ffd76a;
-      background: linear-gradient(180deg, rgba(255, 206, 86, 0.28), rgba(78, 52, 16, 0.92));
-      box-shadow: 0 0 14px rgba(255, 208, 86, 0.25);
-    }
-
+    .daily-day.is-today { border-color: #ffd76a; background: linear-gradient(180deg, rgba(255, 206, 86, 0.28), rgba(78, 52, 16, 0.92)); box-shadow: 0 0 14px rgba(255, 208, 86, 0.25); }
     .daily-day.is-today .daily-day-state { color: #ffe79e; }
 
     .daily-claim-btn {
@@ -494,23 +395,10 @@
       cursor: pointer;
     }
 
-    .daily-claim-btn:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
+    .daily-claim-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .daily-warning { font-size: 11.5px; color: #e8b96a; text-align: center; line-height: 1.35; }
 
-    .daily-warning {
-      font-size: 11.5px;
-      color: #e8b96a;
-      text-align: center;
-      line-height: 1.35;
-    }
-
-    .achievements-list {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
+    .achievements-list { display: flex; flex-direction: column; gap: 9px; }
 
     .achievement-card {
       padding: 12px 13px;
@@ -522,58 +410,32 @@
       gap: 8px;
     }
 
-    .achievement-card.is-claimed {
-      border-color: rgba(132, 224, 152, 0.55);
-    }
+    .achievement-card.is-claimed { border-color: rgba(132, 224, 152, 0.55); }
+    .achievement-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .achievement-title { font-family: "Cinzel Decorative", "Cormorant Garamond", Georgia, serif; font-size: 14.5px; font-weight: 900; color: #ffe7a3; }
+    .achievement-reward { font-family: "Orbitron", sans-serif; font-size: 11px; font-weight: 800; color: #ffd875; white-space: nowrap; }
+    .achievement-desc { font-size: 12px; color: #d9c5a2; line-height: 1.35; }
 
-    .achievement-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .achievement-title {
-      font-family: "Cinzel Decorative", "Cormorant Garamond", Georgia, serif;
-      font-size: 14.5px;
-      font-weight: 900;
-      color: #ffe7a3;
-    }
-
-    .achievement-reward {
-      font-family: "Orbitron", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 11px;
+    .achievement-choice-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+    .achievement-choice-btn {
+      padding: 7px 8px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 215, 118, 0.45);
+      background: rgba(26, 20, 14, 0.88);
+      color: #ebd6ab;
+      font-size: 11.5px;
       font-weight: 800;
-      color: #ffd875;
-      white-space: nowrap;
+      cursor: pointer;
+    }
+    .achievement-choice-btn.selected {
+      border-color: #ffd76a;
+      background: linear-gradient(180deg, #ffe699, #c89532);
+      color: #1f1407;
     }
 
-    .achievement-desc {
-      font-size: 12px;
-      color: #d9c5a2;
-      line-height: 1.35;
-    }
-
-    .achievement-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .achievement-progress-wrap {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .achievement-progress-label {
-      font-size: 11px;
-      font-weight: 700;
-      color: #dfc89e;
-      font-variant-numeric: tabular-nums;
-    }
+    .achievement-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .achievement-progress-wrap { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+    .achievement-progress-label { font-size: 11px; font-weight: 700; color: #dfc89e; font-variant-numeric: tabular-nums; }
 
     .achievement-btn {
       padding: 8px 12px;
@@ -587,10 +449,7 @@
       cursor: pointer;
     }
 
-    .achievement-btn:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
+    .achievement-btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
     .profile-art-wrap {
       position: relative;
@@ -602,19 +461,8 @@
       overflow: hidden;
     }
 
-    .profile-art-img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      object-position: center;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
-    }
-
-    .profile-art-fallback {
-      font-size: 13px;
-      font-weight: 700;
-      color: #e8d7b2;
-    }
+    .profile-art-img { width: 100%; height: 100%; object-fit: contain; object-position: center; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65); }
+    .profile-art-fallback { font-size: 13px; font-weight: 700; color: #e8d7b2; }
 
     .profile-scroll-top {
       position: fixed;
@@ -661,15 +509,7 @@
       pointer-events: none;
     }
 
-    .profile-stats-row {
-      margin-top: 2px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      pointer-events: none;
-    }
+    .profile-stats-row { margin-top: 2px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; pointer-events: none; }
 
     .profile-stat-chip {
       display: inline-flex;
@@ -683,7 +523,7 @@
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.48);
-      font-family: "Orbitron", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: "Orbitron", sans-serif;
       font-size: 11px;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
@@ -703,14 +543,7 @@
       pointer-events: none;
     }
 
-    .profile-ref-box {
-      margin-top: 8px;
-      width: min(56vw, 240px);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 5px;
-    }
+    .profile-ref-box { margin-top: 8px; width: min(56vw, 240px); display: flex; flex-direction: column; align-items: center; gap: 5px; }
 
     .profile-ref-label {
       font-family: "Cormorant Garamond", Georgia, serif;
@@ -735,18 +568,7 @@
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 4px 12px rgba(56, 31, 8, 0.2);
     }
 
-    .profile-ref-link {
-      flex: 1;
-      min-width: 0;
-      font-size: 11px;
-      font-weight: 700;
-      color: #2f1906;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      text-align: left;
-      user-select: text;
-    }
+    .profile-ref-link { flex: 1; min-width: 0; font-size: 11px; font-weight: 700; color: #2f1906; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; user-select: text; }
 
     .profile-ref-copy {
       flex-shrink: 0;
@@ -788,32 +610,10 @@
       box-shadow: inset 0 1px 0 rgba(255, 236, 184, 0.25), 0 4px 12px rgba(0, 0, 0, 0.52);
     }
 
-    .profile-players-title {
-      font-family: "Cinzel Decorative", "Cormorant Garamond", Georgia, serif;
-      font-size: 7.5px;
-      font-weight: 900;
-      letter-spacing: 0.6px;
-      line-height: 1;
-      color: #ffe394;
-      white-space: nowrap;
-    }
+    .profile-players-title { font-family: "Cinzel Decorative", Georgia, serif; font-size: 7.5px; font-weight: 900; letter-spacing: 0.6px; line-height: 1; color: #ffe394; white-space: nowrap; }
+    .profile-players-count { font-family: "Orbitron", sans-serif; font-size: 12px; font-weight: 900; line-height: 1.1; font-variant-numeric: tabular-nums; color: #fff6dc; white-space: nowrap; }
 
-    .profile-players-count {
-      font-family: "Orbitron", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 12px;
-      font-weight: 900;
-      line-height: 1.1;
-      font-variant-numeric: tabular-nums;
-      color: #fff6dc;
-      white-space: nowrap;
-    }
-
-    .tab-panel-title {
-      font-family: "Cinzel Decorative", "Cormorant Garamond", Georgia, serif;
-      font-size: 20px;
-      font-weight: 900;
-      color: #ffe394;
-    }
+    .tab-panel-title { font-family: "Cinzel Decorative", "Cormorant Garamond", Georgia, serif; font-size: 20px; font-weight: 900; color: #ffe394; }
 
     .home-character-layer {
       position: fixed;
@@ -866,10 +666,7 @@
       letter-spacing: 0.4px;
       line-height: 1.08;
       cursor: pointer;
-      box-shadow:
-        inset 0 0 8px rgba(255, 224, 130, 0.28),
-        0 4px 16px rgba(0, 0, 0, 0.55),
-        0 0 15px rgba(255, 210, 96, 0.52);
+      box-shadow: inset 0 0 8px rgba(255, 224, 130, 0.28), 0 4px 16px rgba(0, 0, 0, 0.55), 0 0 15px rgba(255, 210, 96, 0.52);
       text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95), 0 0 10px rgba(255, 210, 110, 0.42);
       transition: transform 0.14s ease, filter 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
@@ -884,40 +681,11 @@
     }
 
     .scene-hotspot:active { transform: scale(0.95); }
-    .scene-hotspot:hover,
-    .scene-hotspot.active {
-      color: #ffe599;
-      border-color: rgba(255, 238, 168, 0.98);
-    }
+    .scene-hotspot:hover, .scene-hotspot.active { color: #ffe599; border-color: rgba(255, 238, 168, 0.98); }
 
-    .hotspot-sklad {
-      top: 23%;
-      left: 11%;
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-    }
-
-    .hotspot-warehouse-bar {
-      width: 100%;
-      height: 4px;
-      border-radius: 999px;
-      background: rgba(14, 10, 6, 0.78);
-      border: 1px solid rgba(255, 224, 148, 0.45);
-      overflow: hidden;
-      padding: 0;
-    }
-
-    .hotspot-warehouse-fill {
-      display: block;
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #d88f22, #ffd86b, #fff0b3);
-      box-shadow: 0 0 6px rgba(255, 212, 96, 0.75);
-      transition: width 0.25s ease;
-    }
+    .hotspot-sklad { top: 23%; left: 11%; display: inline-flex; flex-direction: column; align-items: center; gap: 2px; }
+    .hotspot-warehouse-bar { width: 100%; height: 4px; border-radius: 999px; background: rgba(14, 10, 6, 0.78); border: 1px solid rgba(255, 224, 148, 0.45); overflow: hidden; padding: 0; }
+    .hotspot-warehouse-fill { display: block; height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #d88f22, #ffd86b, #fff0b3); box-shadow: 0 0 6px rgba(255, 212, 96, 0.75); transition: width 0.25s ease; }
 
     .hotspot-trofei {
       top: 21.5%;
@@ -925,37 +693,11 @@
       padding: 6px 13px;
       font-size: 14.5px;
       border-color: rgba(255, 230, 148, 0.95);
-      box-shadow:
-        inset 0 0 10px rgba(255, 226, 134, 0.34),
-        0 4px 18px rgba(0, 0, 0, 0.6),
-        0 0 18px rgba(255, 214, 98, 0.65);
+      box-shadow: inset 0 0 10px rgba(255, 226, 134, 0.34), 0 4px 18px rgba(0, 0, 0, 0.6), 0 0 18px rgba(255, 214, 98, 0.65);
     }
 
-    .hotspot-kuznya {
-      top: 29%;
-      right: 6%;
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 1px;
-    }
-
-    .hotspot-timer {
-      display: none;
-      font-family: "Orbitron", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 8.5px;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: 0.3px;
-      line-height: 1.15;
-      color: #ffd875;
-      padding: 0 4px;
-      border-radius: 999px;
-      background: rgba(18, 13, 9, 0.9);
-      border: 1px solid rgba(255, 216, 118, 0.55);
-      text-shadow: none;
-    }
-
+    .hotspot-kuznya { top: 29%; right: 6%; display: inline-flex; flex-direction: column; align-items: center; gap: 1px; }
+    .hotspot-timer { display: none; font-family: "Orbitron", sans-serif; font-size: 8.5px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: 0.3px; line-height: 1.15; color: #ffd875; padding: 0 4px; border-radius: 999px; background: rgba(18, 13, 9, 0.9); border: 1px solid rgba(255, 216, 118, 0.55); text-shadow: none; }
     .hotspot-kuznya.crafting .hotspot-timer { display: inline-block; }
 
     .zone-drawer {
@@ -977,28 +719,9 @@
       transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
     }
 
-    .zone-drawer.open {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateY(0);
-    }
-
-    .zone-drawer-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 14px 16px 12px;
-      border-bottom: 1px solid rgba(255, 215, 120, 0.2);
-      flex-shrink: 0;
-    }
-
-    .zone-drawer-title-wrap {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      min-width: 0;
-    }
+    .zone-drawer.open { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .zone-drawer-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px 12px; border-bottom: 1px solid rgba(255, 215, 120, 0.2); flex-shrink: 0; }
+    .zone-drawer-title-wrap { display: flex; align-items: center; gap: 11px; min-width: 0; }
 
     .zone-drawer-badge {
       width: 40px;
@@ -1013,51 +736,12 @@
       overflow: hidden;
     }
 
-    .zone-drawer-badge img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      padding: 3px;
-    }
+    .zone-drawer-badge img { width: 100%; height: 100%; object-fit: contain; padding: 3px; }
+    .zone-drawer-title { font-family: "Cinzel Decorative", Georgia, serif; font-size: 18px; font-weight: 900; color: #ffe394; letter-spacing: 0.8px; }
+    .zone-drawer-close { width: 36px; height: 36px; border-radius: 999px; border: 1px solid rgba(255, 215, 120, 0.35); background: rgba(255, 215, 120, 0.08); color: #ffe7a3; font-size: 18px; font-weight: 700; cursor: pointer; flex-shrink: 0; }
 
-    .zone-drawer-title {
-      font-family: "Cinzel Decorative", "Cormorant Garamond", Georgia, serif;
-      font-size: 18px;
-      font-weight: 900;
-      color: #ffe394;
-      letter-spacing: 0.8px;
-    }
-
-    .zone-drawer-close {
-      width: 36px;
-      height: 36px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 215, 120, 0.35);
-      background: rgba(255, 215, 120, 0.08);
-      color: #ffe7a3;
-      font-size: 18px;
-      font-weight: 700;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .zone-drawer-body {
-      flex: 1;
-      overflow-y: auto;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .zone-drawer-stack {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-    }
+    .zone-drawer-body { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .zone-drawer-stack { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
 
     .zone-card {
       flex: 1;
@@ -1071,35 +755,13 @@
       gap: 12px;
     }
 
-    .zone-card--compact {
-      flex: 0 0 auto;
-      padding: 13px 15px;
-      gap: 9px;
-    }
-
+    .zone-card--compact { flex: 0 0 auto; padding: 13px 15px; gap: 9px; }
     .zone-card--compact .furnace-name { font-size: 17px; }
+    .zone-card--compact .furnace-meta { margin-top: 0; font-size: 13px; line-height: 1.35; }
+    .zone-card--compact .zone-cta-btn { padding: 13px 14px; font-size: 14px; }
 
-    .zone-card--compact .furnace-meta {
-      margin-top: 0;
-      font-size: 13px;
-      line-height: 1.35;
-    }
-
-    .zone-card--compact .zone-cta-btn {
-      padding: 13px 14px;
-      font-size: 14px;
-    }
-
-    .furnace-row {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .furnace-row > div:last-child {
-      flex: 1;
-      min-width: 0;
-    }
+    .furnace-row { display: flex; align-items: center; gap: 14px; }
+    .furnace-row > div:last-child { flex: 1; min-width: 0; }
 
     .furnace-art {
       width: 96px;
@@ -1114,61 +776,14 @@
       overflow: hidden;
     }
 
-    .furnace-art img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      padding: 4px;
-    }
+    .furnace-art img { width: 100%; height: 100%; object-fit: contain; padding: 4px; }
+    .furnace-name { font-family: "Cinzel Decorative", Georgia, serif; font-size: 19px; font-weight: 900; color: #fff2d1; }
+    .furnace-meta { margin-top: 4px; font-size: 14px; color: #dfc89e; font-variant-numeric: tabular-nums; line-height: 1.4; }
+    .furnace-next { margin-top: 6px; font-size: 13.5px; color: #f3c46b; font-weight: 700; }
 
-    .furnace-name {
-      font-family: "Cinzel Decorative", "Cormorant Garamond", Georgia, serif;
-      font-size: 19px;
-      font-weight: 900;
-      color: #fff2d1;
-    }
-
-    .furnace-meta {
-      margin-top: 4px;
-      font-size: 14px;
-      color: #dfc89e;
-      font-variant-numeric: tabular-nums;
-      line-height: 1.4;
-    }
-
-    .furnace-next {
-      margin-top: 6px;
-      font-size: 13.5px;
-      color: #f3c46b;
-      font-weight: 700;
-    }
-
-    .zone-line-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 15px;
-      font-weight: 800;
-      color: #f4e6cc;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .zone-progress {
-      width: 100%;
-      height: 12px;
-      border-radius: 999px;
-      background: rgba(255, 214, 120, 0.14);
-      overflow: hidden;
-    }
-
-    .zone-progress-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #e5a93c, #ffd875);
-      transition: width 0.25s ease;
-    }
+    .zone-line-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 15px; font-weight: 800; color: #f4e6cc; font-variant-numeric: tabular-nums; }
+    .zone-progress { width: 100%; height: 12px; border-radius: 999px; background: rgba(255, 214, 120, 0.14); overflow: hidden; }
+    .zone-progress-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #e5a93c, #ffd875); transition: width 0.25s ease; }
 
     .zone-cta-btn {
       width: 100%;
@@ -1188,48 +803,13 @@
     .zone-cta-btn:active { transform: scale(0.97); }
     .zone-cta-btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
-    .forge-tiers {
-      flex: 0.72;
-      display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 7px;
-      align-items: stretch;
-    }
-
-    .forge-tier {
-      padding: 8px 4px;
-      border-radius: 14px;
-      border: 1px solid rgba(255, 212, 115, 0.26);
-      background: rgba(24, 17, 11, 0.88);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      font-size: 12.5px;
-      font-weight: 800;
-      color: #b7a382;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .forge-tier img {
-      width: 46px;
-      height: 46px;
-      object-fit: contain;
-      border-radius: 8px;
-    }
-
+    .forge-tiers { flex: 0.72; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 7px; align-items: stretch; }
+    .forge-tier { padding: 8px 4px; border-radius: 14px; border: 1px solid rgba(255, 212, 115, 0.26); background: rgba(24, 17, 11, 0.88); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; font-size: 12.5px; font-weight: 800; color: #b7a382; font-variant-numeric: tabular-nums; }
+    .forge-tier img { width: 46px; height: 46px; object-fit: contain; border-radius: 8px; }
     .forge-tier.reached { border-color: rgba(255, 215, 110, 0.55); color: #ffe599; }
     .forge-tier.current { border-color: #ffd76a; background: rgba(255, 206, 86, 0.18); }
 
-    .forge-note {
-      font-size: 13px;
-      color: #d9c5a2;
-      text-align: center;
-      line-height: 1.4;
-      padding-top: 2px;
-      flex-shrink: 0;
-    }
+    .forge-note { font-size: 13px; color: #d9c5a2; text-align: center; line-height: 1.4; padding-top: 2px; flex-shrink: 0; }
 
     .trofei-drawer {
       position: fixed;
@@ -1247,23 +827,8 @@
     }
 
     .trofei-drawer.open { display: flex; }
-
-    .trofei-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 12px 16px 8px;
-    }
-
-    .trofei-title {
-      font-family: "Cinzel Decorative", "Cormorant Garamond", Georgia, serif;
-      font-size: 16px;
-      font-weight: 900;
-      color: #ffe394;
-      letter-spacing: 0.8px;
-    }
-
+    .trofei-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 16px 8px; }
+    .trofei-title { font-family: "Cinzel Decorative", Georgia, serif; font-size: 16px; font-weight: 900; color: #ffe394; letter-spacing: 0.8px; }
     .trofei-actions { display: flex; align-items: center; gap: 8px; }
 
     .trofei-clear, .trofei-close {
@@ -1278,40 +843,11 @@
     .trofei-clear { padding: 6px 10px; font-size: 11px; }
     .trofei-close { width: 32px; height: 32px; font-size: 16px; }
 
-    .trofei-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 6px;
-      padding: 0 12px 10px;
-      border-bottom: 1px solid rgba(255, 215, 120, 0.2);
-    }
+    .trofei-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 0 12px 10px; border-bottom: 1px solid rgba(255, 215, 120, 0.2); }
+    .trofei-tab-btn { padding: 7px 6px; border-radius: 11px; border: 1px solid rgba(255, 215, 120, 0.28); background: rgba(34, 26, 18, 0.65); color: #e8d3a6; font-size: 11px; font-weight: 800; cursor: pointer; }
+    .trofei-tab-btn.active { border-color: #ffd76a; background: linear-gradient(180deg, #ffe699, #c89532); color: #1f1407; }
 
-    .trofei-tab-btn {
-      padding: 7px 6px;
-      border-radius: 11px;
-      border: 1px solid rgba(255, 215, 120, 0.28);
-      background: rgba(34, 26, 18, 0.65);
-      color: #e8d3a6;
-      font-size: 11px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .trofei-tab-btn.active {
-      border-color: #ffd76a;
-      background: linear-gradient(180deg, #ffe699, #c89532);
-      color: #1f1407;
-    }
-
-    .trofei-grid {
-      flex: 1;
-      overflow-y: auto;
-      padding: 12px;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      align-content: start;
-    }
+    .trofei-grid { flex: 1; overflow-y: auto; padding: 12px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-content: start; }
 
     .trofei-empty {
       grid-column: 1 / -1;
@@ -1338,19 +874,9 @@
       background: linear-gradient(180deg, rgba(42, 31, 20, 0.82), rgba(16, 12, 9, 0.94));
     }
 
-    .sborka-preview {
-      width: 148px;
-      height: 148px;
-      border-radius: 16px;
-      border: 1.5px solid rgba(255, 224, 150, 0.55);
-      background: radial-gradient(circle at 50% 35%, rgba(255, 214, 120, 0.2), rgba(12, 10, 9, 0.92));
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-    }
-
+    .sborka-preview { width: 148px; height: 148px; border-radius: 16px; border: 1.5px solid rgba(255, 224, 150, 0.55); background: radial-gradient(circle at 50% 35%, rgba(255, 214, 120, 0.2), rgba(12, 10, 9, 0.92)); display: grid; place-items: center; overflow: hidden; }
     .sborka-preview img { width: 100%; height: 100%; object-fit: contain; }
-    .sborka-name { font-family: "Cinzel Decorative", "Cormorant Garamond", Georgia, serif; font-size: 18px; font-weight: 900; color: #ffe599; }
+    .sborka-name { font-family: "Cinzel Decorative", Georgia, serif; font-size: 18px; font-weight: 900; color: #ffe599; }
     .sborka-desc { font-size: 12px; color: #e2cca0; max-width: 260px; line-height: 1.45; text-align: center; }
     .sborka-actions { width: 100%; display: flex; gap: 8px; }
 
@@ -1367,6 +893,7 @@
     }
 
     .nft-card.equipped { border-color: #ffd76a; }
+    .nft-card.locked { opacity: 0.74; border-style: dashed; }
 
     .nft-frame {
       position: relative;
@@ -1381,6 +908,7 @@
     }
 
     .nft-frame img { width: 100%; height: 100%; object-fit: cover; }
+    .nft-card.locked .nft-frame img { filter: grayscale(0.85) brightness(0.55); }
     .nft-fallback { font-size: 11px; font-weight: 700; color: #d6be8e; text-align: center; padding: 8px; }
 
     .nft-hash-badge {
@@ -1389,7 +917,7 @@
       left: 6px;
       padding: 2px 7px;
       border-radius: 999px;
-      font-family: "Orbitron", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: "Orbitron", sans-serif;
       font-size: 10px;
       font-weight: 800;
       color: #ffe8a3;
@@ -1412,7 +940,13 @@
       z-index: 2;
     }
 
-    .nft-name { font-family: "Cinzel Decorative", "Cormorant Garamond", Georgia, serif; font-size: 14px; font-weight: 900; color: #fff2d1; }
+    .nft-badge.locked-badge {
+      color: #f5d89e;
+      background: rgba(24, 19, 14, 0.92);
+      border: 1px solid rgba(255, 215, 118, 0.45);
+    }
+
+    .nft-name { font-family: "Cinzel Decorative", Georgia, serif; font-size: 13.5px; font-weight: 900; color: #fff2d1; text-align: center; }
 
     .nft-place-btn {
       width: 100%;
@@ -1426,10 +960,8 @@
       cursor: pointer;
     }
 
-    .nft-card.equipped .nft-place-btn {
-      background: linear-gradient(180deg, #ffe699, #cfa03b);
-      color: #1e1508;
-    }
+    .nft-place-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .nft-card.equipped .nft-place-btn { background: linear-gradient(180deg, #ffe699, #cfa03b); color: #1e1508; }
 
     .top-modal {
       position: fixed;
@@ -1444,17 +976,7 @@
     }
 
     .top-modal.open { display: flex; }
-
-    .top-modal-card--frameless {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
+    .top-modal-card--frameless { position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; }
     .top-modal-art-img { width: 100%; height: 100%; object-fit: contain; object-position: center; }
     .top-modal-art-fallback { font-size: 13px; font-weight: 700; color: #e8d7b2; }
 
@@ -1464,7 +986,7 @@
       left: 50%;
       transform: translateX(-50%);
       z-index: 46;
-      font-family: "Cinzel Decorative", "Cormorant Garamond", Georgia, serif;
+      font-family: "Cinzel Decorative", Georgia, serif;
       font-size: clamp(21px, 5.8vw, 29px);
       font-weight: 900;
       letter-spacing: 1.5px;
@@ -1507,44 +1029,12 @@
       flex-direction: column;
     }
 
-    .top-row {
-      display: grid;
-      grid-template-columns: 24px auto minmax(0, 1fr);
-      align-items: center;
-      gap: 8px;
-      height: 28px;
-      min-height: 28px;
-      flex-shrink: 0;
-    }
-
-    .top-row--self .top-rank,
-    .top-row--self .top-player,
-    .top-row--self .top-score { text-decoration: underline; text-underline-offset: 2px; }
-
-    .top-rank, .top-player, .top-score {
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 13.5px;
-      font-weight: 900;
-      line-height: 1.2;
-      font-variant-numeric: tabular-nums;
-      color: #3d240b;
-      white-space: nowrap;
-    }
-
+    .top-row { display: grid; grid-template-columns: 24px auto minmax(0, 1fr); align-items: center; gap: 8px; height: 28px; min-height: 28px; flex-shrink: 0; }
+    .top-row--self .top-rank, .top-row--self .top-player, .top-row--self .top-score { text-decoration: underline; text-underline-offset: 2px; }
+    .top-rank, .top-player, .top-score { font-family: "Cormorant Garamond", Georgia, serif; font-size: 13.5px; font-weight: 900; line-height: 1.2; font-variant-numeric: tabular-nums; color: #3d240b; white-space: nowrap; }
     .top-player { overflow: hidden; text-overflow: ellipsis; }
 
-    .top-self-rank-wrap {
-      position: fixed;
-      bottom: 174px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 47;
-      pointer-events: none;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-    }
-
+    .top-self-rank-wrap { position: fixed; bottom: 174px; left: 50%; transform: translateX(-50%); z-index: 47; pointer-events: none; display: none; flex-direction: column; align-items: center; }
     .top-modal.open .top-self-rank-wrap { display: flex; }
 
     .bottom-dock {
@@ -1567,30 +1057,8 @@
       z-index: 30;
     }
 
-    .dock-btn {
-      position: relative;
-      flex: 1;
-      min-width: 0;
-      background: transparent;
-      border: none;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 1px;
-      cursor: pointer;
-      color: #f5e6c8;
-    }
-
-    .dock-btn img {
-      width: 34px;
-      height: 34px;
-      object-fit: contain;
-      margin-top: -6px;
-      filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.75));
-    }
-
+    .dock-btn { position: relative; flex: 1; min-width: 0; background: transparent; border: none; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; cursor: pointer; color: #f5e6c8; }
+    .dock-btn img { width: 34px; height: 34px; object-fit: contain; margin-top: -6px; filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.75)); }
     .dock-label { font-size: 11px; font-weight: 700; color: #f7ebd2; white-space: nowrap; }
     .dock-btn.active .dock-label { color: #ffe28a; }
   </style>
@@ -1650,12 +1118,8 @@
       <div class="hud-pill" title="Текущее количество монет CS">
         <span class="hud-pill-icon" aria-hidden="true">
           <span class="cs-coin">
-            <span class="cs-coin-face cs-coin-face--front">
-              <span class="cs-coin-label">CS</span>
-            </span>
-            <span class="cs-coin-face cs-coin-face--back">
-              <span class="cs-coin-label">CS</span>
-            </span>
+            <span class="cs-coin-face cs-coin-face--front"><span class="cs-coin-label">CS</span></span>
+            <span class="cs-coin-face cs-coin-face--back"><span class="cs-coin-label">CS</span></span>
           </span>
         </span>
         <span id="hud-coins">0</span>
@@ -1730,12 +1194,8 @@
           <div class="profile-stat-chip" title="Текущее количество монет CS">
             <span class="hud-pill-icon" aria-hidden="true">
               <span class="cs-coin">
-                <span class="cs-coin-face cs-coin-face--front">
-                  <span class="cs-coin-label">CS</span>
-                </span>
-                <span class="cs-coin-face cs-coin-face--back">
-                  <span class="cs-coin-label">CS</span>
-                </span>
+                <span class="cs-coin-face cs-coin-face--front"><span class="cs-coin-label">CS</span></span>
+                <span class="cs-coin-face cs-coin-face--back"><span class="cs-coin-label">CS</span></span>
               </span>
             </span>
             <span id="profile-coins">0</span>
@@ -1906,7 +1366,7 @@
     <div class="trofei-header">
       <h2 class="trofei-title">Трофеи</h2>
       <div class="trofei-actions">
-        <button id="trofei-clear" class="trofei-clear" type="button">Убрать с экрана</button>
+        <button id="trofei-clear" class="trofei-clear" type="button">Собака на экран</button>
         <button id="trofei-close" class="trofei-close" type="button" aria-label="Закрыть">×</button>
       </div>
     </div>
@@ -1961,11 +1421,13 @@
     const MANIFEST_URL = 'https://nft-miner-tma-1.onrender.com/tonconnect-manifest.json';
     const BOT_USERNAME = 'crypto_secret_miner_bot';
     const FIREBASE_DB_URL = 'https://nft-miner-tma-461dc-default-rtdb.firebaseio.com';
-    const ASSET_VERSION = '4';
+    const ASSET_VERSION = '5';
+    const STARTER_CHARACTER_ID = 'dog_starter';
     const LEGACY_MINING_STORAGE_KEY = 'cryptoSecretMiningStateV1';
     const MINING_STORAGE_KEY = 'cryptoSecretMiningStateV2';
     const DAILY_STORAGE_KEY = 'cryptoSecretDailyLoginV1';
     const ACHIEVEMENTS_STORAGE_KEY = 'cryptoSecretAchievementsV1';
+    const WEEK_REWARD_CHOICE_KEY = 'cryptoSecretWeekRewardChoiceV1';
     const MAX_FURNACE_LEVEL = 100;
     const COINS_PER_HASH_PER_HOUR = 53.25;
     const MAX_WAREHOUSE_HOURS = 8;
@@ -1975,9 +1437,10 @@
     const tg = window.Telegram && window.Telegram.WebApp;
 
     const NFT_TROPHIES = [
-      { id: 'char1', name: 'Рагнар', image: 'assets/characters/char1.png', hashrateBonus: 1, scale: 1.0, offsetY: 0 },
+      { id: 'dog_starter', name: 'Собака', image: 'assets/characters/dog.png', hashrateBonus: 0, starter: true, scale: 0.92, offsetY: 8 },
       { id: 'char2', name: 'Фрея', image: 'assets/characters/char2.png', hashrateBonus: 5, scale: 0.94, offsetY: 6 },
       { id: 'char3', name: 'Бьорн', image: 'assets/characters/char3.png', hashrateBonus: 5, scale: 0.95, offsetY: 5 },
+      { id: 'char1', name: 'Рагнар', image: 'assets/characters/char1.png', hashrateBonus: 1, scale: 1.0, offsetY: 0 },
       { id: 'char4', name: 'Астрид', image: 'assets/characters/char4.png', hashrateBonus: 10, scale: 1.0, offsetY: 0 },
       { id: 'char5', name: 'Сигурд', image: 'assets/characters/char5.png', hashrateBonus: 10, scale: 1.02, offsetY: 0 },
       { id: 'char6', name: 'Торвальд', image: 'assets/characters/char6.png', hashrateBonus: 10, scale: 1.12, offsetY: 0 }
@@ -1997,61 +1460,32 @@
       6: 30, 7: 40, 8: 55, 9: 75, 10: 120
     };
 
-    const ACHIEVEMENTS = [
-      {
-        id: 'streak_7',
-        title: 'Неделя в строю',
-        desc: 'Удерживайте серию ежедневного входа 7 дней подряд.',
-        reward: 150,
-        target: 7,
-        metric: () => dailyState.streak
-      },
-      {
-        id: 'streak_30',
-        title: 'Хранитель месяца',
-        desc: 'Завершите полный цикл из 30 дней ежедневного входа.',
-        reward: 1000,
-        target: 30,
-        metric: () => dailyState.streak
-      },
-      {
-        id: 'furnace_10',
-        title: 'Мастер кузни',
-        desc: 'Прокачайте горн до 10-го уровня.',
-        reward: 300,
-        target: 10,
-        metric: () => miningState.furnaceLevel
-      },
-      {
-        id: 'coins_5000',
-        title: 'Золотой запас',
-        desc: 'Накопите 5 000 монет CS на балансе.',
-        reward: 500,
-        target: 5000,
-        metric: () => Math.floor(miningState.coins)
-      },
-      {
-        id: 'nft_1',
-        title: 'Первый трофей',
-        desc: 'Получите или выставьте на главный экран 1 NFT-трофей.',
-        reward: 250,
-        target: 1,
-        metric: () => Math.max(ownedNftIds.length, homeNftId ? 1 : 0)
-      }
-    ];
-
     localStorage.removeItem('tonWalletAddress');
     localStorage.removeItem(LEGACY_MINING_STORAGE_KEY);
     let connectedWalletAddress = null;
     let userRequestedWalletAction = false;
-    let homeNftId = localStorage.getItem('homeNftId') || '';
+
     let ownedNftIds = (() => {
       try {
         const parsed = JSON.parse(localStorage.getItem('ownedNftIds') || '[]');
-        if (Array.isArray(parsed) && parsed.length) return parsed;
+        if (Array.isArray(parsed)) {
+          const validIds = parsed.filter((id) => NFT_TROPHIES.some((t) => t.id === id));
+          return Array.from(new Set([STARTER_CHARACTER_ID, ...validIds]));
+        }
       } catch (_) {}
-      return homeNftId ? [homeNftId] : [];
+      return [STARTER_CHARACTER_ID];
     })();
+
+    let homeNftId = (() => {
+      const saved = localStorage.getItem('homeNftId') || STARTER_CHARACTER_ID;
+      return ownedNftIds.includes(saved) ? saved : STARTER_CHARACTER_ID;
+    })();
+
+    let selectedWeekReward = (() => {
+      const saved = localStorage.getItem(WEEK_REWARD_CHOICE_KEY);
+      return saved === 'char3' ? 'char3' : 'char2';
+    })();
+
     let activeTrofeiTab = 'all';
     let activeTab = 'lager';
     let activeQuestsTab = 'quests';
@@ -2115,6 +1549,50 @@
       localStorage.setItem(ACHIEVEMENTS_STORAGE_KEY, JSON.stringify(claimedAchievementIds));
     }
 
+    const ACHIEVEMENTS = [
+      {
+        id: 'streak_7',
+        title: 'Неделя в строю',
+        desc: 'Удерживайте серию входа 7 дней. Награда на выбор: только Фрея или только Бьорн.',
+        reward: 150,
+        target: 7,
+        hasChoice: true,
+        metric: () => dailyState.streak
+      },
+      {
+        id: 'streak_30',
+        title: 'Хранитель месяца',
+        desc: 'Завершите полный цикл из 30 дней ежедневного входа.',
+        reward: 1000,
+        target: 30,
+        metric: () => dailyState.streak
+      },
+      {
+        id: 'furnace_10',
+        title: 'Мастер кузни',
+        desc: 'Прокачайте горн до 10-го уровня.',
+        reward: 300,
+        target: 10,
+        metric: () => miningState.furnaceLevel
+      },
+      {
+        id: 'coins_5000',
+        title: 'Золотой запас',
+        desc: 'Накопите 5 000 монет CS на балансе.',
+        reward: 500,
+        target: 5000,
+        metric: () => Math.floor(miningState.coins)
+      },
+      {
+        id: 'nft_1',
+        title: 'Первый трофей',
+        desc: 'Откройте хотя бы 1 NFT-трофей сверх бесплатной Собаки.',
+        reward: 250,
+        target: 1,
+        metric: () => ownedNftIds.filter((id) => id !== STARTER_CHARACTER_ID).length
+      }
+    ];
+
     function setQuestsSubtab(tab) {
       activeQuestsTab = tab === 'achievements' ? 'achievements' : 'quests';
       const isQuests = activeQuestsTab === 'quests';
@@ -2137,6 +1615,15 @@
         const pct = Math.min(100, (current / ach.target) * 100);
         const isClaimed = claimedAchievementIds.includes(ach.id);
         const isReady = !isClaimed && current >= ach.target;
+        const chosenName = selectedWeekReward === 'char3' ? 'Бьорн' : 'Фрея';
+
+        const choiceHtml = ach.hasChoice ? `
+          <div class="achievement-choice-row">
+            <button class="achievement-choice-btn${selectedWeekReward === 'char2' ? ' selected' : ''}" data-week-choice="char2" type="button" ${isClaimed ? 'disabled' : ''}>Награда: Фрея</button>
+            <button class="achievement-choice-btn${selectedWeekReward === 'char3' ? ' selected' : ''}" data-week-choice="char3" type="button" ${isClaimed ? 'disabled' : ''}>Награда: Бьорн</button>
+          </div>
+        ` : '';
+
         const btnLabel = isClaimed
           ? 'Получено'
           : isReady
@@ -2147,9 +1634,10 @@
           <div class="achievement-card${isClaimed ? ' is-claimed' : ''}">
             <div class="achievement-top">
               <div class="achievement-title">${ach.title}</div>
-              <div class="achievement-reward">+${ach.reward} CS</div>
+              <div class="achievement-reward">+${ach.reward} CS${ach.hasChoice ? ` + ${chosenName}` : ''}</div>
             </div>
             <p class="achievement-desc">${ach.desc}</p>
+            ${choiceHtml}
             <div class="achievement-bottom">
               <div class="achievement-progress-wrap">
                 <span class="achievement-progress-label">${current.toLocaleString('ru-RU')} / ${ach.target.toLocaleString('ru-RU')}</span>
@@ -2179,10 +1667,23 @@
       claimedAchievementIds = Array.from(new Set([...claimedAchievementIds, ach.id]));
       saveClaimedAchievements();
       miningState.coins += ach.reward;
+
+      if (ach.id === 'streak_7') {
+        const chosenId = selectedWeekReward === 'char3' ? 'char3' : 'char2';
+        if (!ownedNftIds.includes(chosenId)) {
+          ownedNftIds.push(chosenId);
+          saveOwnedNfts();
+        }
+        const chosenChar = NFT_TROPHIES.find((t) => t.id === chosenId);
+        showToast(`«Неделя в строю»: +${ach.reward} CS и персонаж ${chosenChar?.name || ''}`);
+      } else {
+        showToast(`Достижение «${ach.title}»: +${ach.reward} CS`);
+      }
+
       saveMiningState();
       renderMiningModals();
+      renderTrophies();
       renderAchievements();
-      showToast(`Достижение «${ach.title}»: +${ach.reward} CS`);
     }
 
     function syncDailyStreakByCalendar(now = Date.now(), notifyReset = false) {
@@ -2336,10 +1837,7 @@
       return getHashrate(level) * COINS_PER_HASH_PER_HOUR;
     }
 
-    function getWarehouseCapacityHours(
-      furnaceLevel = miningState.furnaceLevel,
-      warehouseUpgrades = miningState.warehouseUpgrades
-    ) {
+    function getWarehouseCapacityHours(furnaceLevel = miningState.furnaceLevel, warehouseUpgrades = miningState.warehouseUpgrades) {
       const penaltyHours = Math.max(0, (Number(furnaceLevel) || 1) - 1);
       const bonusHours = Math.max(0, Number(warehouseUpgrades) || 0) * WAREHOUSE_UPGRADE_STEP_HOURS;
       return Math.min(MAX_WAREHOUSE_HOURS, Math.max(MIN_WAREHOUSE_HOURS, MAX_WAREHOUSE_HOURS - penaltyHours + bonusHours));
@@ -2485,14 +1983,8 @@
 
       if (forgeName) forgeName.textContent = current.title;
       if (forgeMeta) forgeMeta.textContent = `Уровень ${miningState.furnaceLevel} из ${miningState.maxFurnaceLevel} · ${hashrateText}`;
-      if (forgeNext) {
-        forgeNext.textContent = next
-          ? `До «${next.title}» — ур. ${next.level}`
-          : 'Достигнут максимальный этап горна';
-      }
-      if (forgeStageFill) {
-        forgeStageFill.style.width = `${Math.min(100, (miningState.furnaceLevel / miningState.maxFurnaceLevel) * 100)}%`;
-      }
+      if (forgeNext) forgeNext.textContent = next ? `До «${next.title}» — ур. ${next.level}` : 'Достигнут максимальный этап горна';
+      if (forgeStageFill) forgeStageFill.style.width = `${Math.min(100, (miningState.furnaceLevel / miningState.maxFurnaceLevel) * 100)}%`;
 
       const isCrafting = Boolean(miningState.craftTargetLevel && miningState.craftEndsAt > now);
       const nextLevel = Math.min(miningState.maxFurnaceLevel, miningState.furnaceLevel + 1);
@@ -2506,14 +1998,8 @@
         if (forgeCraftLabel) forgeCraftLabel.textContent = `Куётся уровень ${miningState.craftTargetLevel}`;
         if (forgeCraftTimer) forgeCraftTimer.textContent = clockText;
         if (forgeCraftFill) forgeCraftFill.style.width = `${pct}%`;
-        if (forgeUpgradeBtn) {
-          forgeUpgradeBtn.disabled = true;
-          forgeUpgradeBtn.textContent = `КУЁТСЯ · ${clockText}`;
-        }
-        if (forgeHotspot) {
-          forgeHotspot.classList.add('crafting', 'is-active');
-          forgeHotspot.classList.remove('is-idle');
-        }
+        if (forgeUpgradeBtn) { forgeUpgradeBtn.disabled = true; forgeUpgradeBtn.textContent = `КУЁТСЯ · ${clockText}`; }
+        if (forgeHotspot) { forgeHotspot.classList.add('crafting', 'is-active'); forgeHotspot.classList.remove('is-idle'); }
         if (forgeHotspotTimer) forgeHotspotTimer.textContent = clockText;
       } else {
         if (forgeCraftLabel) forgeCraftLabel.textContent = `Следующий уровень ${nextLevel}`;
@@ -2522,9 +2008,7 @@
         if (forgeUpgradeBtn) {
           const isMax = miningState.furnaceLevel >= miningState.maxFurnaceLevel;
           forgeUpgradeBtn.disabled = isMax || miningState.coins < upgradeCost;
-          forgeUpgradeBtn.textContent = isMax
-            ? 'МАКС. УРОВЕНЬ'
-            : `УЛУЧШИТЬ · ${upgradeCost.toLocaleString('ru-RU')}`;
+          forgeUpgradeBtn.textContent = isMax ? 'МАКС. УРОВЕНЬ' : `УЛУЧШИТЬ · ${upgradeCost.toLocaleString('ru-RU')}`;
         }
         if (forgeHotspot) {
           forgeHotspot.classList.remove('crafting', 'is-active');
@@ -2541,12 +2025,7 @@
           const isCurrent = miningState.furnaceLevel >= stage.level && miningState.furnaceLevel < nextStageLevel;
           return `
             <div class="forge-tier${reached ? ' reached' : ''}${isCurrent ? ' current' : ''}">
-              <img
-                src="${withAssetVersion(stage.image)}"
-                alt="${stage.title}"
-                loading="lazy"
-                onerror="this.replaceWith(Object.assign(document.createElement('span'), { textContent: '${stage.icon}' }))"
-              />
+              <img src="${withAssetVersion(stage.image)}" alt="${stage.title}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'), { textContent: '${stage.icon}' }))" />
               <span>${stage.level}</span>
             </div>
           `;
@@ -2574,37 +2053,15 @@
       const whUpgradeCost = getWarehouseUpgradeCost();
       const isWhMax = capacityHours >= MAX_WAREHOUSE_HOURS;
 
-      if (whHotspot) {
-        whHotspot.classList.toggle('is-active', isWarehouseFilling);
-        whHotspot.classList.toggle('is-idle', !isWarehouseFilling);
-      }
-
-      if (whLevel) {
-        whLevel.textContent = `Уровень ${miningState.furnaceLevel} · ${storedFloor.toLocaleString('ru-RU')} / ${capacity.toLocaleString('ru-RU')}`;
-      }
+      if (whHotspot) { whHotspot.classList.toggle('is-active', isWarehouseFilling); whHotspot.classList.toggle('is-idle', !isWarehouseFilling); }
+      if (whLevel) whLevel.textContent = `Уровень ${miningState.furnaceLevel} · ${storedFloor.toLocaleString('ru-RU')} / ${capacity.toLocaleString('ru-RU')}`;
       if (whFill) whFill.style.width = ratioPct;
       if (whHotspotFill) whHotspotFill.style.width = hotspotPct;
-      if (whEta) {
-        whEta.textContent = !isWarehouseFilling
-          ? 'Склад полон — добыча на паузе'
-          : `Заполнится через ${formatDuration(etaMs)}`;
-      }
-      if (whCollect) {
-        whCollect.disabled = storedFloor <= 0;
-        whCollect.textContent = storedFloor > 0 ? `Собрать · ${storedFloor.toLocaleString('ru-RU')}` : 'Собрать';
-      }
+      if (whEta) whEta.textContent = !isWarehouseFilling ? 'Склад полон — добыча на паузе' : `Заполнится через ${formatDuration(etaMs)}`;
+      if (whCollect) { whCollect.disabled = storedFloor <= 0; whCollect.textContent = storedFloor > 0 ? `Собрать · ${storedFloor.toLocaleString('ru-RU')}` : 'Собрать'; }
       if (whHoursBadge) whHoursBadge.textContent = `${hoursText} / 8,0 ч`;
-      if (whNote) {
-        whNote.textContent = isWhMax
-          ? `Максимум достигнут: ${hoursText} ч (${Math.round(ratePerHour).toLocaleString('ru-RU')} монет/ч при ${hashrateText}).`
-          : `Сейчас вмещает ${hoursText} ч (${Math.round(ratePerHour).toLocaleString('ru-RU')} монет/ч). Улучшение добавит +30мин (до 8,0 ч).`;
-      }
-      if (whUpgradeBtn) {
-        whUpgradeBtn.disabled = isWhMax || miningState.coins < whUpgradeCost;
-        whUpgradeBtn.textContent = isWhMax
-          ? 'МАКС. ВМЕСТИМОСТЬ (8 ч)'
-          : `УЛУЧШИТЬ (+30мин) · ${whUpgradeCost.toLocaleString('ru-RU')}`;
-      }
+      if (whNote) whNote.textContent = isWhMax ? `Максимум достигнут: ${hoursText} ч (${Math.round(ratePerHour).toLocaleString('ru-RU')} монет/ч при ${hashrateText}).` : `Сейчас вмещает ${hoursText} ч (${Math.round(ratePerHour).toLocaleString('ru-RU')} монет/ч). Улучшение добавит +30мин (до 8,0 ч).`;
+      if (whUpgradeBtn) { whUpgradeBtn.disabled = isWhMax || miningState.coins < whUpgradeCost; whUpgradeBtn.textContent = isWhMax ? 'МАКС. ВМЕСТИМОСТЬ (8 ч)' : `УЛУЧШИТЬ (+30мин) · ${whUpgradeCost.toLocaleString('ru-RU')}`; }
     }
 
     function openZoneModal(zone) {
@@ -2646,11 +2103,7 @@
         score: Math.max(0, Number(entry?.score) || 0),
         isSelf: Boolean(entry?.isSelf) || (selfName && entry?.name === selfName)
       }));
-
-      if (selfName && !normalized.some((r) => r.isSelf)) {
-        normalized.push({ name: selfName, score: 0, isSelf: true });
-      }
-
+      if (selfName && !normalized.some((r) => r.isSelf)) normalized.push({ name: selfName, score: 0, isSelf: true });
       const usedNames = new Set(normalized.map((r) => r.name.toLowerCase()));
       let fillerIdx = 1;
       while (normalized.length < 100) {
@@ -2659,15 +2112,14 @@
         fillerIdx += 1;
         if (usedNames.has(candidate.toLowerCase())) continue;
         usedNames.add(candidate.toLowerCase());
-        const syntheticScore = Math.max(10, 2600 - normalized.length * 24);
-        normalized.push({ name: candidate, score: syntheticScore, isSelf: false });
+        normalized.push({ name: candidate, score: Math.max(10, 2600 - normalized.length * 24), isSelf: false });
       }
-
       normalized.sort((a, b) => (b.score || 0) - (a.score || 0));
       return normalized.slice(0, 100);
     }
 
     function saveOwnedNfts() {
+      ownedNftIds = Array.from(new Set([STARTER_CHARACTER_ID, ...ownedNftIds]));
       localStorage.setItem('ownedNftIds', JSON.stringify(ownedNftIds));
     }
 
@@ -2704,11 +2156,7 @@
         await fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(String(user.id))}.json`, {
           method: 'PATCH',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            username: user.username ? `@${user.username}` : '',
-            firstName: user.first_name || '',
-            updatedAt: Date.now()
-          })
+          body: JSON.stringify({ username: user.username ? `@${user.username}` : '', firstName: user.first_name || '', updatedAt: Date.now() })
         });
       } catch (_) {}
     }
@@ -2738,20 +2186,14 @@
     function getOrCreateRefCode(user) {
       if (user?.id) return `ref_${user.id}`;
       let savedCode = localStorage.getItem('cryptoSecretRefCode');
-      if (!savedCode) {
-        savedCode = `ref_${Math.random().toString(36).slice(2, 8)}`;
-        localStorage.setItem('cryptoSecretRefCode', savedCode);
-      }
+      if (!savedCode) { savedCode = `ref_${Math.random().toString(36).slice(2, 8)}`; localStorage.setItem('cryptoSecretRefCode', savedCode); }
       return savedCode;
     }
 
     function syncReferralLink(user) {
       currentReferralLink = `https://t.me/${BOT_USERNAME}?start=${getOrCreateRefCode(user)}`;
       const el = document.getElementById('ref-link-text');
-      if (el) {
-        el.textContent = currentReferralLink;
-        el.title = currentReferralLink;
-      }
+      if (el) { el.textContent = currentReferralLink; el.title = currentReferralLink; }
     }
 
     async function copyReferralLink() {
@@ -2779,32 +2221,15 @@
       const initial = (user?.first_name || user?.username || 'U')[0].toUpperCase();
       const usernameEl = document.getElementById('scroll-username');
       const avatarBox = document.getElementById('scroll-avatar-box');
-      if (usernameEl) {
-        usernameEl.textContent = username;
-        usernameEl.style.display = username ? 'block' : 'none';
-      }
+      if (usernameEl) { usernameEl.textContent = username; usernameEl.style.display = username ? 'block' : 'none'; }
       syncReferralLink(user);
       if (!avatarBox) return;
       if (user?.photo_url) {
-        if (avatarBox.tagName === 'IMG') {
-          avatarBox.src = user.photo_url;
-        } else {
-          const img = document.createElement('img');
-          img.id = 'scroll-avatar-box';
-          img.className = 'profile-scroll-avatar';
-          img.src = user.photo_url;
-          img.alt = 'Avatar';
-          avatarBox.replaceWith(img);
-        }
+        if (avatarBox.tagName === 'IMG') { avatarBox.src = user.photo_url; }
+        else { const img = document.createElement('img'); img.id = 'scroll-avatar-box'; img.className = 'profile-scroll-avatar'; img.src = user.photo_url; img.alt = 'Avatar'; avatarBox.replaceWith(img); }
       } else if (avatarBox.tagName === 'IMG') {
-        const fallback = document.createElement('div');
-        fallback.id = 'scroll-avatar-box';
-        fallback.className = 'profile-scroll-avatar';
-        fallback.textContent = initial;
-        avatarBox.replaceWith(fallback);
-      } else {
-        avatarBox.textContent = initial;
-      }
+        const fallback = document.createElement('div'); fallback.id = 'scroll-avatar-box'; fallback.className = 'profile-scroll-avatar'; fallback.textContent = initial; avatarBox.replaceWith(fallback);
+      } else { avatarBox.textContent = initial; }
     }
 
     function initTelegramProfile() {
@@ -2838,16 +2263,10 @@
           event.preventDefault();
           event.stopPropagation();
           userRequestedWalletAction = true;
-          if (tonConnectUI.connected || connectedWalletAddress) {
-            tonConnectUI.disconnect().catch(() => {});
-            return;
-          }
+          if (tonConnectUI.connected || connectedWalletAddress) { tonConnectUI.disconnect().catch(() => {}); return; }
           tonConnectUI.openModal().catch(() => { userRequestedWalletAction = false; });
         }, true);
-        tonConnectUI.onStatusChange((wallet) => {
-          connectedWalletAddress = wallet?.account?.address || null;
-          syncWalletButtonLabel();
-        });
+        tonConnectUI.onStatusChange((wallet) => { connectedWalletAddress = wallet?.account?.address || null; syncWalletButtonLabel(); });
       }
       setTimeout(syncWalletButtonLabel, 80);
     }
@@ -2856,12 +2275,7 @@
       const layer = document.getElementById('home-character-layer');
       const img = document.getElementById('home-character-img');
       if (!layer || !img) return;
-      const selected = NFT_TROPHIES.find((item) => item.id === homeNftId);
-      if (!selected) {
-        layer.classList.add('hidden');
-        img.src = '';
-        return;
-      }
+      const selected = NFT_TROPHIES.find((item) => item.id === homeNftId) || NFT_TROPHIES[0];
       img.src = withAssetVersion(selected.image);
       img.alt = selected.name;
       img.style.setProperty('--char-scale', String(selected.scale ?? 1));
@@ -2886,34 +2300,39 @@
     }
 
     function setHomeCharacter(nftId, closeDrawer = true) {
-      homeNftId = nftId || '';
-      if (homeNftId) {
-        localStorage.setItem('homeNftId', homeNftId);
-        if (!ownedNftIds.includes(homeNftId)) { ownedNftIds.push(homeNftId); saveOwnedNfts(); }
-      } else {
-        localStorage.removeItem('homeNftId');
+      const targetId = nftId || STARTER_CHARACTER_ID;
+      if (!ownedNftIds.includes(targetId)) {
+        showToast('Доступ к этому NFT закрыт. Откройте его в достижениях.');
+        return;
       }
+      homeNftId = targetId;
+      localStorage.setItem('homeNftId', homeNftId);
       syncHomeCharacter();
       renderMiningModals();
       renderTrophies();
       renderAchievements();
-      if (homeNftId) { setActiveTab('lager'); if (closeDrawer) toggleTrophiesDrawer(false); }
+      setActiveTab('lager');
+      if (closeDrawer) toggleTrophiesDrawer(false);
     }
 
     function renderNftCard(item, grid) {
+      const isOwned = ownedNftIds.includes(item.id);
       const isEquipped = item.id === homeNftId;
       const card = document.createElement('div');
-      card.className = `nft-card${isEquipped ? ' equipped' : ''}`;
+      card.className = `nft-card${isEquipped ? ' equipped' : ''}${!isOwned ? ' locked' : ''}`;
       card.innerHTML = `
         <div class="nft-frame">
           <span class="nft-hash-badge">+${item.hashrateBonus} H</span>
           <img src="${withAssetVersion(item.image)}" alt="${item.name}" loading="lazy" />
-          ${isEquipped ? '<span class="nft-badge">НА ЭКРАНЕ</span>' : ''}
+          ${isEquipped ? '<span class="nft-badge">НА ЭКРАНЕ</span>' : (!isOwned ? '<span class="nft-badge locked-badge">ЗАКРЫТО</span>' : '')}
         </div>
-        <span class="nft-name">${item.name}</span>
-        <button class="nft-place-btn" type="button">${isEquipped ? 'Стоит на экране' : 'На главный экран'}</button>
+        <span class="nft-name">${item.name}${item.starter ? ' · Старт' : ''}</span>
+        <button class="nft-place-btn" type="button" ${!isOwned ? 'disabled' : ''}>
+          ${isEquipped ? 'Стоит на экране' : (isOwned ? 'На главный экран' : 'Доступ закрыт')}
+        </button>
       `;
-      card.querySelector('.nft-place-btn').addEventListener('click', () => setHomeCharacter(item.id, true));
+      const btn = card.querySelector('.nft-place-btn');
+      if (isOwned) btn.addEventListener('click', () => setHomeCharacter(item.id, true));
       grid.appendChild(card);
     }
 
@@ -2928,26 +2347,26 @@
       if (!grid) return;
       grid.innerHTML = '';
       if (activeTrofeiTab === 'set') {
-        const equipped = NFT_TROPHIES.find((item) => item.id === homeNftId) || null;
+        const equipped = NFT_TROPHIES.find((item) => item.id === homeNftId) || NFT_TROPHIES[0];
         const panel = document.createElement('div');
         panel.className = 'sborka-panel';
         panel.innerHTML = `
-          <div class="sborka-preview">${equipped ? `<img src="${withAssetVersion(equipped.image)}" alt="${equipped.name}" />` : '<span class="nft-fallback">Сборка пуста</span>'}</div>
-          <div class="sborka-name">${equipped ? equipped.name : 'Нет активного НФТ'}</div>
-          <div class="sborka-desc">${equipped ? `+${equipped.hashrateBonus} H — активен в лагере.` : 'Выберите трофей во вкладке «Все НФТ».'}</div>
+          <div class="sborka-preview"><img src="${withAssetVersion(equipped.image)}" alt="${equipped.name}" /></div>
+          <div class="sborka-name">${equipped.name}</div>
+          <div class="sborka-desc">${equipped.starter ? 'Бесплатный стартовый персонаж.' : `+${equipped.hashrateBonus} H — открыт и активен в лагере.`}</div>
           <div class="sborka-actions">
             <button class="nft-place-btn" id="sborka-all-btn" type="button">Открыть Все НФТ</button>
-            ${equipped ? '<button class="nft-place-btn" id="sborka-clear-btn" type="button">Снять</button>' : ''}
+            ${equipped.id !== STARTER_CHARACTER_ID ? '<button class="nft-place-btn" id="sborka-clear-btn" type="button">Собака на экран</button>' : ''}
           </div>
         `;
         grid.appendChild(panel);
         panel.querySelector('#sborka-all-btn')?.addEventListener('click', () => setTrofeiTab('all'));
-        panel.querySelector('#sborka-clear-btn')?.addEventListener('click', () => setHomeCharacter('', false));
+        panel.querySelector('#sborka-clear-btn')?.addEventListener('click', () => setHomeCharacter(STARTER_CHARACTER_ID, false));
         return;
       }
-      const list = activeTrofeiTab === 'owned' ? NFT_TROPHIES.filter((item) => ownedNftIds.includes(item.id) || item.id === homeNftId) : NFT_TROPHIES;
+      const list = activeTrofeiTab === 'owned' ? NFT_TROPHIES.filter((item) => ownedNftIds.includes(item.id)) : NFT_TROPHIES;
       if (!list.length) {
-        grid.innerHTML = '<div class="trofei-empty">У вас пока нет своих НФТ.</div>';
+        grid.innerHTML = '<div class="trofei-empty">У вас пока нет открытых НФТ.</div>';
         return;
       }
       list.forEach((item) => renderNftCard(item, grid));
@@ -2994,6 +2413,13 @@
       btn.addEventListener('click', () => setQuestsSubtab(btn.dataset.questsTab));
     });
     document.getElementById('achievements-list')?.addEventListener('click', (event) => {
+      const choiceBtn = event.target.closest('[data-week-choice]');
+      if (choiceBtn && !choiceBtn.disabled) {
+        selectedWeekReward = choiceBtn.dataset.weekChoice === 'char3' ? 'char3' : 'char2';
+        localStorage.setItem(WEEK_REWARD_CHOICE_KEY, selectedWeekReward);
+        renderAchievements();
+        return;
+      }
       const btn = event.target.closest('.achievement-btn');
       if (!btn || btn.disabled) return;
       claimAchievement(btn.dataset.achievementId);
@@ -3008,10 +2434,7 @@
       tickMining();
       if (miningState.craftTargetLevel || miningState.furnaceLevel >= miningState.maxFurnaceLevel) return;
       const cost = getFurnaceUpgradeCost();
-      if (miningState.coins < cost) {
-        showToast('Недостаточно монет для улучшения горна');
-        return;
-      }
+      if (miningState.coins < cost) { showToast('Недостаточно монет для улучшения горна'); return; }
       const nextLevel = miningState.furnaceLevel + 1;
       const durationMs = getCraftDurationMs(nextLevel);
       miningState.coins -= cost;
@@ -3041,10 +2464,7 @@
       const currentHours = getWarehouseCapacityHours();
       if (currentHours >= MAX_WAREHOUSE_HOURS) return;
       const cost = getWarehouseUpgradeCost();
-      if (miningState.coins < cost) {
-        showToast('Недостаточно монет для улучшения склада');
-        return;
-      }
+      if (miningState.coins < cost) { showToast('Недостаточно монет для улучшения склада'); return; }
       miningState.coins -= cost;
       miningState.warehouseUpgrades = (Number(miningState.warehouseUpgrades) || 0) + 1;
       saveMiningState();
@@ -3055,34 +2475,29 @@
 
     document.getElementById('forge-close')?.addEventListener('click', closeZoneModals);
     document.getElementById('warehouse-close')?.addEventListener('click', closeZoneModals);
-
     document.getElementById('top-modal-close')?.addEventListener('click', () => toggleTopModal(false));
     document.getElementById('top-modal')?.addEventListener('click', (e) => { if (e.target === e.currentTarget) toggleTopModal(false); });
     document.getElementById('ref-copy-btn')?.addEventListener('click', copyReferralLink);
-
     document.querySelectorAll('.trofei-tab-btn').forEach((btn) => btn.addEventListener('click', () => setTrofeiTab(btn.dataset.trofeiTab)));
 
     document.querySelectorAll('.scene-hotspot').forEach((btn) => {
       btn.addEventListener('click', () => {
         const zone = btn.dataset.zone;
         document.querySelectorAll('.scene-hotspot').forEach((el) => el.classList.toggle('active', el === btn));
-        if (zone === 'trofei') {
-          toggleTrophiesDrawer();
-        } else {
-          toggleTrophiesDrawer(false);
-          openZoneModal(zone);
-        }
+        if (zone === 'trofei') { toggleTrophiesDrawer(); }
+        else { toggleTrophiesDrawer(false); openZoneModal(zone); }
         window.dispatchEvent(new CustomEvent('app:zone-open', { detail: { zone } }));
       });
     });
 
-    document.getElementById('trofei-clear').addEventListener('click', () => setHomeCharacter('', false));
+    document.getElementById('trofei-clear').addEventListener('click', () => setHomeCharacter(STARTER_CHARACTER_ID, false));
     document.getElementById('trofei-close').addEventListener('click', () => toggleTrophiesDrawer(false));
     document.querySelectorAll('.dock-btn').forEach((btn) => btn.addEventListener('click', () => setActiveTab(btn.dataset.tab)));
     document.getElementById('top-trophy-btn').addEventListener('click', () => toggleTopModal(true));
 
     initTelegramProfile();
     initPlayersCounter();
+    saveOwnedNfts();
     syncHomeCharacter();
     renderTrophies();
     saveMiningState();
