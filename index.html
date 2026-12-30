@@ -791,7 +791,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
     }
 
     .zone-drawer-stack {
@@ -799,19 +799,40 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
     }
 
     .zone-card {
       flex: 1;
-      padding: 18px 16px;
+      padding: 16px 15px;
       border-radius: 18px;
       border: 1.5px solid rgba(235, 194, 112, 0.42);
       background: linear-gradient(180deg, rgba(38, 29, 20, 0.84), rgba(16, 13, 10, 0.94));
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 14px;
+      gap: 12px;
+    }
+
+    .zone-card--compact {
+      flex: 0 0 auto;
+      padding: 13px 15px;
+      gap: 9px;
+    }
+
+    .zone-card--compact .furnace-name {
+      font-size: 17px;
+    }
+
+    .zone-card--compact .furnace-meta {
+      margin-top: 0;
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .zone-card--compact .zone-cta-btn {
+      padding: 13px 14px;
+      font-size: 14px;
     }
 
     .furnace-row {
@@ -896,7 +917,7 @@
 
     .zone-cta-btn {
       width: 100%;
-      padding: 16px 16px;
+      padding: 15px 16px;
       border-radius: 14px;
       border: 1px solid rgba(255, 226, 148, 0.72);
       background: linear-gradient(180deg, #ffd97d, #c98f29);
@@ -947,11 +968,12 @@
     .forge-tier.current { border-color: #ffd76a; background: rgba(255, 206, 86, 0.18); }
 
     .forge-note {
-      font-size: 13.5px;
+      font-size: 13px;
       color: #d9c5a2;
       text-align: center;
-      line-height: 1.45;
+      line-height: 1.4;
       padding-top: 2px;
+      flex-shrink: 0;
     }
 
     .trofei-drawer {
@@ -1575,10 +1597,10 @@
           <button id="warehouse-collect-btn" class="zone-cta-btn" type="button">Собрать</button>
         </div>
 
-        <div class="zone-card">
+        <div class="zone-card zone-card--compact">
           <div class="zone-line-meta">
-            <span>Вместимость склада</span>
-            <span id="warehouse-hours-badge">8,0 / 8,0 ч</span>
+            <span class="furnace-name">Вместимость склада</span>
+            <span id="warehouse-hours-badge" class="furnace-next" style="margin-top: 0;">8,0 / 8,0 ч</span>
           </div>
           <p id="warehouse-capacity-note" class="furnace-meta">
             Каждый уровень кузни уменьшает вместимость на 1 ч. Улучшение добавляет +0,5 ч (до 8,0 ч).
@@ -1587,7 +1609,7 @@
         </div>
       </div>
 
-      <p class="forge-note">Сюда копится добыча. Полный склад останавливает добычу и выключает лагерь из розыгрыша блоков.</p>
+      <p class="forge-note">Сюда копится добыча. Полный склад останавливает добычу.</p>
     </div>
   </section>
 
