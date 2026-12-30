@@ -57,25 +57,9 @@
 
     .top-bar.hidden { display: none; }
 
-    .top-slot-left {
-      display: flex;
-      justify-content: flex-start;
-      align-items: center;
-      min-width: 0;
-    }
-
-    .top-slot-center {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .top-slot-right {
-      display: flex;
-      justify-content: flex-end;
-      align-items: center;
-      min-width: 0;
-    }
+    .top-slot-left { display: flex; justify-content: flex-start; align-items: center; min-width: 0; }
+    .top-slot-center { display: flex; justify-content: center; align-items: center; }
+    .top-slot-right { display: flex; justify-content: flex-end; align-items: center; min-width: 0; }
 
     .top-trophy-btn {
       width: 40px;
@@ -91,20 +75,8 @@
     }
 
     .top-trophy-btn:active { transform: scale(0.92); }
-
-    .top-trophy-btn img {
-      width: 34px;
-      height: 34px;
-      object-fit: contain;
-      filter: drop-shadow(0 0 9px rgba(255, 210, 77, 0.9));
-    }
-
-    .top-trophy-fallback {
-      width: 28px;
-      height: 28px;
-      color: #ffd76a;
-      filter: drop-shadow(0 0 8px rgba(255, 210, 77, 0.9));
-    }
+    .top-trophy-btn img { width: 34px; height: 34px; object-fit: contain; filter: drop-shadow(0 0 9px rgba(255, 210, 77, 0.9)); }
+    .top-trophy-fallback { width: 28px; height: 28px; color: #ffd76a; filter: drop-shadow(0 0 8px rgba(255, 210, 77, 0.9)); }
 
     .hud-pill {
       display: inline-flex;
@@ -126,13 +98,7 @@
       line-height: 1.1;
     }
 
-    .hud-pill-icon {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      perspective: 160px;
-    }
+    .hud-pill-icon { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; perspective: 160px; }
 
     @keyframes boltCurrentFlow {
       0%, 42% { transform: translateY(-18px); opacity: 0; }
@@ -150,18 +116,9 @@
       }
     }
 
-    .bolt-icon {
-      width: 15px;
-      height: 17px;
-      overflow: visible;
-      animation: boltGlowPulse 2.4s ease-in-out infinite;
-    }
-
+    .bolt-icon { width: 15px; height: 17px; overflow: visible; animation: boltGlowPulse 2.4s ease-in-out infinite; }
     .bolt-pulse-beam { animation: boltCurrentFlow 2.4s cubic-bezier(0.22, 0.85, 0.36, 1) infinite; }
-    .bolt-pulse-beam--core {
-      animation: boltCurrentFlow 2.4s cubic-bezier(0.22, 0.85, 0.36, 1) infinite;
-      animation-delay: -0.14s;
-    }
+    .bolt-pulse-beam--core { animation: boltCurrentFlow 2.4s cubic-bezier(0.22, 0.85, 0.36, 1) infinite; animation-delay: -0.14s; }
 
     @keyframes csCoinSpinStop {
       0% { transform: rotateY(0deg) scale(1); }
@@ -264,19 +221,9 @@
       transition: opacity 0.22s ease, transform 0.22s ease;
     }
 
-    .toast.show {
-      opacity: 1;
-      transform: translate3d(-50%, 0, 0);
-    }
+    .toast.show { opacity: 1; transform: translate3d(-50%, 0, 0); }
 
-    #game-root {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 1;
-    }
-
+    #game-root { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; }
     #game-root.hidden { display: none; }
 
     .tab-panel {
@@ -390,11 +337,7 @@
     .daily-day-state { font-size: 9px; font-weight: 800; color: #9e8d71; }
     .daily-day.is-claimed { border-color: rgba(132, 224, 152, 0.65); background: rgba(24, 52, 32, 0.72); }
     .daily-day.is-claimed .daily-day-state { color: #9df0b0; }
-    .daily-day.is-today {
-      border-color: #ffd76a;
-      background: linear-gradient(180deg, rgba(255, 206, 86, 0.28), rgba(78, 52, 16, 0.92));
-      box-shadow: 0 0 14px rgba(255, 208, 86, 0.25);
-    }
+    .daily-day.is-today { border-color: #ffd76a; background: linear-gradient(180deg, rgba(255, 206, 86, 0.28), rgba(78, 52, 16, 0.92)); box-shadow: 0 0 14px rgba(255, 208, 86, 0.25); }
     .daily-day.is-today .daily-day-state { color: #ffe79e; }
 
     .daily-claim-btn {
@@ -803,7 +746,6 @@
 
     .nft-frame img { width: 100%; height: 100%; object-fit: cover; }
     .nft-card.locked .nft-frame img { filter: grayscale(0.65) brightness(0.62); }
-    .nft-fallback { font-size: 11px; font-weight: 700; color: #d6be8e; text-align: center; padding: 8px; }
 
     .nft-hash-badge {
       position: absolute;
@@ -834,12 +776,7 @@
       z-index: 2;
     }
 
-    .nft-badge--locked {
-      color: #e7d8b9;
-      background: rgba(20, 17, 14, 0.9);
-      border: 1px solid rgba(215, 190, 142, 0.5);
-    }
-
+    .nft-badge--locked { color: #e7d8b9; background: rgba(20, 17, 14, 0.9); border: 1px solid rgba(215, 190, 142, 0.5); }
     .nft-name { font-family: "Cinzel Decorative", "Cormorant Garamond", Georgia, serif; font-size: 14px; font-weight: 900; color: #fff2d1; }
     .nft-lock-note { font-size: 10px; font-weight: 700; color: #d5be90; text-align: center; line-height: 1.25; min-height: 25px; display: flex; align-items: center; }
 
@@ -1287,6 +1224,8 @@
     const MINING_STORAGE_KEY = 'cryptoSecretMiningStateV2';
     const DAILY_STORAGE_KEY = 'cryptoSecretDailyLoginV1';
     const ACHIEVEMENTS_STORAGE_KEY = 'cryptoSecretAchievementsV1';
+    const NFT_RESET_EPOCH_KEY = 'cryptoSecretNftResetEpoch';
+    const NFT_RESET_EPOCH_VALUE = '2026-12-31-reset-all-to-dog-v1';
     const STARTER_NFT_ID = 'char1';
     const MAX_FURNACE_LEVEL = 100;
     const COINS_PER_HASH_PER_HOUR = 53.25;
@@ -1301,8 +1240,8 @@
       { id: 'char2', name: 'Фрея', image: 'assets/characters/char2.png', hashrateBonus: 5, scale: 0.94, offsetY: 6, lockText: '7-й день чекина (выбор 1 из 2)' },
       { id: 'char3', name: 'Бьорн', image: 'assets/characters/char3.png', hashrateBonus: 5, scale: 0.95, offsetY: 5, lockText: '7-й день чекина (выбор 1 из 2)' },
       { id: 'char4', name: 'Астрид', image: 'assets/characters/char4.png', hashrateBonus: 10, scale: 1.0, offsetY: 0, lockText: '20-й день чекина без пропуска' },
-      { id: 'char5', name: 'Сигурд', image: 'assets/characters/char5.png', hashrateBonus: 15, scale: 1.02, offsetY: 0, lockText: 'Скоро в заданиях' },
-      { id: 'char6', name: 'Торвальд', image: 'assets/characters/char6.png', hashrateBonus: 20, scale: 1.12, offsetY: 0, lockText: 'Скоро в заданиях' }
+      { id: 'char5', name: 'Сигурд', image: 'assets/characters/char5.png', hashrateBonus: 15, scale: 1.02, offsetY: 0, lockText: 'Условие добавим позже' },
+      { id: 'char6', name: 'Торвальд', image: 'assets/characters/char6.png', hashrateBonus: 20, scale: 1.12, offsetY: 0, lockText: 'Условие добавим позже' }
     ];
 
     const FURNACE_STAGES = [
@@ -1319,53 +1258,21 @@
       6: 30, 7: 40, 8: 55, 9: 75, 10: 120
     };
 
-    const ACHIEVEMENTS = [
-      {
-        id: 'streak_7',
-        title: 'Путь воина · 7 дней',
-        desc: 'Дойдите до 7-го дня ежедневного чекина и выберите Фрею или Бьорна.',
-        reward: 150,
-        target: 7,
-        metric: () => dailyState.streak
-      },
-      {
-        id: 'streak_20',
-        title: 'Щит Астрид · 20 дней',
-        desc: 'Дойдите до 20-го дня ежедневного чекина без пропуска, чтобы открыть Астрид.',
-        reward: 500,
-        target: 20,
-        metric: () => dailyState.streak
-      },
-      {
-        id: 'streak_30',
-        title: 'Хранитель месяца',
-        desc: 'Завершите полный цикл из 30 дней ежедневного входа.',
-        reward: 1000,
-        target: 30,
-        metric: () => dailyState.streak
-      },
-      {
-        id: 'furnace_10',
-        title: 'Мастер кузни',
-        desc: 'Прокачайте горн до 10-го уровня.',
-        reward: 300,
-        target: 10,
-        metric: () => miningState.furnaceLevel
-      },
-      {
-        id: 'coins_5000',
-        title: 'Золотой запас',
-        desc: 'Накопите 5 000 монет CS на балансе.',
-        reward: 500,
-        target: 5000,
-        metric: () => Math.floor(miningState.coins)
-      }
-    ];
-
     localStorage.removeItem('tonWalletAddress');
     localStorage.removeItem(LEGACY_MINING_STORAGE_KEY);
     let connectedWalletAddress = null;
     let userRequestedWalletAction = false;
+
+    function runGlobalNftResetIfNeeded() {
+      const appliedEpoch = localStorage.getItem(NFT_RESET_EPOCH_KEY);
+      if (appliedEpoch === NFT_RESET_EPOCH_VALUE) return false;
+      localStorage.setItem('ownedNftIds', JSON.stringify([STARTER_NFT_ID]));
+      localStorage.setItem('homeNftId', STARTER_NFT_ID);
+      localStorage.setItem(NFT_RESET_EPOCH_KEY, NFT_RESET_EPOCH_VALUE);
+      return true;
+    }
+
+    const wasNftReset = runGlobalNftResetIfNeeded();
 
     let ownedNftIds = (() => {
       try {
@@ -1430,7 +1337,7 @@
             streak: Math.min(DAILY_DAYS_COUNT, Math.max(0, Number(saved.streak) || 0)),
             lastClaimDayKey: typeof saved.lastClaimDayKey === 'string' ? saved.lastClaimDayKey : null,
             claimedDays: Array.isArray(saved.claimedDays) ? saved.claimedDays.map(Number).filter((n) => n >= 1 && n <= DAILY_DAYS_COUNT) : [],
-            day7PickedNft: saved.day7PickedNft === 'char2' || saved.day7PickedNft === 'char3' ? saved.day7PickedNft : null
+            day7PickedNft: wasNftReset ? null : (saved.day7PickedNft === 'char2' || saved.day7PickedNft === 'char3' ? saved.day7PickedNft : null)
           };
         }
       } catch (_) {}
@@ -1458,6 +1365,56 @@
       localStorage.setItem(ACHIEVEMENTS_STORAGE_KEY, JSON.stringify(claimedAchievementIds));
     }
 
+    function createFreshMiningState(now = Date.now()) {
+      return {
+        coins: 0,
+        furnaceLevel: 1,
+        maxFurnaceLevel: MAX_FURNACE_LEVEL,
+        warehouseLevel: 1,
+        warehouseUpgrades: 0,
+        storedCoins: 0,
+        lastTickAt: now,
+        craftTargetLevel: null,
+        craftEndsAt: 0,
+        craftDurationMs: 0
+      };
+    }
+
+    function loadMiningState() {
+      const defaults = createFreshMiningState();
+      try {
+        const saved = JSON.parse(localStorage.getItem(MINING_STORAGE_KEY) || 'null');
+        if (saved && typeof saved === 'object') {
+          return {
+            ...defaults,
+            ...saved,
+            coins: Math.max(0, Number(saved.coins) || 0),
+            furnaceLevel: Math.min(MAX_FURNACE_LEVEL, Math.max(1, Number(saved.furnaceLevel) || 1)),
+            maxFurnaceLevel: MAX_FURNACE_LEVEL,
+            warehouseLevel: Math.max(1, Number(saved.warehouseLevel) || 1),
+            warehouseUpgrades: Math.max(0, Number(saved.warehouseUpgrades) || 0),
+            storedCoins: Math.max(0, Number(saved.storedCoins) || 0),
+            lastTickAt: Number(saved.lastTickAt) || Date.now()
+          };
+        }
+      } catch (_) {}
+      return defaults;
+    }
+
+    let miningState = loadMiningState();
+
+    function saveMiningState() {
+      localStorage.setItem(MINING_STORAGE_KEY, JSON.stringify(miningState));
+    }
+
+    const ACHIEVEMENTS = [
+      { id: 'streak_7', title: 'Путь воина · 7 дней', desc: 'Дойдите до 7-го дня ежедневного чекина и выберите Фрею или Бьорна.', reward: 150, target: 7, metric: () => dailyState.streak },
+      { id: 'streak_20', title: 'Щит Астрид · 20 дней', desc: 'Дойдите до 20-го дня ежедневного чекина без пропуска, чтобы открыть Астрид.', reward: 500, target: 20, metric: () => dailyState.streak },
+      { id: 'streak_30', title: 'Хранитель месяца', desc: 'Завершите полный цикл из 30 дней ежедневного входа.', reward: 1000, target: 30, metric: () => dailyState.streak },
+      { id: 'furnace_10', title: 'Мастер кузни', desc: 'Прокачайте горн до 10-го уровня.', reward: 300, target: 10, metric: () => miningState.furnaceLevel },
+      { id: 'coins_5000', title: 'Золотой запас', desc: 'Накопите 5 000 монет CS на балансе.', reward: 500, target: 5000, metric: () => Math.floor(miningState.coins) }
+    ];
+
     function setQuestsSubtab(tab) {
       activeQuestsTab = tab === 'achievements' ? 'achievements' : 'quests';
       const isQuests = activeQuestsTab === 'quests';
@@ -1474,14 +1431,12 @@
     function renderAchievements() {
       const listEl = document.getElementById('achievements-list');
       if (!listEl) return;
-
       listEl.innerHTML = ACHIEVEMENTS.map((ach) => {
         const current = Math.min(ach.target, Math.max(0, Number(ach.metric()) || 0));
         const pct = Math.min(100, (current / ach.target) * 100);
         const isClaimed = claimedAchievementIds.includes(ach.id);
         const isReady = !isClaimed && current >= ach.target;
         const btnLabel = isClaimed ? 'Получено' : isReady ? `Забрать +${ach.reward} CS` : 'В процессе';
-
         return `
           <div class="achievement-card${isClaimed ? ' is-claimed' : ''}">
             <div class="achievement-top">
@@ -1560,17 +1515,13 @@
         ? Math.min(DAILY_DAYS_COUNT, Math.max(1, dailyState.streak))
         : (dailyState.streak >= DAILY_DAYS_COUNT ? 1 : dailyState.streak + 1);
 
-      if (meta) {
-        meta.textContent = `Серия: ${dailyState.streak} / ${DAILY_DAYS_COUNT} дней · Сегодня: ${getDailyReward(nextDayNumber)} CS`;
-      }
+      if (meta) meta.textContent = `Серия: ${dailyState.streak} / ${DAILY_DAYS_COUNT} дней · Сегодня: ${getDailyReward(nextDayNumber)} CS`;
       if (expandBtn) expandBtn.textContent = isDailyExpanded ? 'Свернуть (5 дн.)' : 'Развернуть 30 дней';
 
       let startDay = 1;
       let endDay = 5;
-      if (isDailyExpanded) {
-        startDay = 1;
-        endDay = DAILY_DAYS_COUNT;
-      } else {
+      if (isDailyExpanded) { startDay = 1; endDay = DAILY_DAYS_COUNT; }
+      else {
         const anchor = claimedToday ? Math.max(1, dailyState.streak) : nextDayNumber;
         startDay = Math.min(DAILY_DAYS_COUNT - 4, Math.max(1, Math.floor((anchor - 1) / 5) * 5 + 1));
         endDay = startDay + 4;
@@ -1601,100 +1552,33 @@
           return;
         }
         claimBtn.disabled = claimedToday;
-        claimBtn.textContent = claimedToday
-          ? 'Награда за сегодня получена'
-          : `Забрать +${getDailyReward(nextDayNumber)} CS (День ${nextDayNumber})`;
+        claimBtn.textContent = claimedToday ? 'Награда за сегодня получена' : `Забрать +${getDailyReward(nextDayNumber)} CS (День ${nextDayNumber})`;
       }
     }
 
     function claimDailyReward() {
-      if (pendingDay7Choice && !dailyState.day7PickedNft) {
-        openDay7ChoiceModal();
-        return;
-      }
-
+      if (pendingDay7Choice && !dailyState.day7PickedNft) { openDay7ChoiceModal(); return; }
       const now = Date.now();
       const { todayKey } = syncDailyStreakByCalendar(now, true);
-      if (dailyState.lastClaimDayKey === todayKey) {
-        showToast('Награда за сегодня уже получена');
-        return;
-      }
-
+      if (dailyState.lastClaimDayKey === todayKey) { showToast('Награда за сегодня уже получена'); return; }
       const nextDayNumber = dailyState.streak >= DAILY_DAYS_COUNT ? 1 : dailyState.streak + 1;
       const reward = getDailyReward(nextDayNumber);
-
       dailyState.streak = nextDayNumber;
       dailyState.lastClaimDayKey = todayKey;
-      dailyState.claimedDays = nextDayNumber === 1
-        ? [1]
-        : Array.from(new Set([...dailyState.claimedDays, nextDayNumber]));
+      dailyState.claimedDays = nextDayNumber === 1 ? [1] : Array.from(new Set([...dailyState.claimedDays, nextDayNumber]));
       saveDailyState();
-
       miningState.coins += reward;
       saveMiningState();
       renderMiningModals(now);
       renderDailyQuests(now);
       renderAchievements();
-
-      if (nextDayNumber === 7 && !dailyState.day7PickedNft) {
-        showToast(`День 7: +${reward} CS. Выберите Фрею или Бьорна!`);
-        openDay7ChoiceModal();
-        return;
-      }
-
+      if (nextDayNumber === 7 && !dailyState.day7PickedNft) { showToast(`День 7: +${reward} CS. Выберите Фрею или Бьорна!`); openDay7ChoiceModal(); return; }
       if (nextDayNumber === 20) {
-        if (!ownedNftIds.includes('char4')) {
-          ownedNftIds.push('char4');
-          saveOwnedNfts();
-          renderTrophies();
-        }
+        if (!ownedNftIds.includes('char4')) { ownedNftIds.push('char4'); saveOwnedNfts(); renderTrophies(); }
         showToast(`День 20 без пропуска: +${reward} CS и открыта Астрид!`);
         return;
       }
-
       showToast(`Получено +${reward} CS за день ${nextDayNumber}`);
-    }
-
-    function createFreshMiningState(now = Date.now()) {
-      return {
-        coins: 0,
-        furnaceLevel: 1,
-        maxFurnaceLevel: MAX_FURNACE_LEVEL,
-        warehouseLevel: 1,
-        warehouseUpgrades: 0,
-        storedCoins: 0,
-        lastTickAt: now,
-        craftTargetLevel: null,
-        craftEndsAt: 0,
-        craftDurationMs: 0
-      };
-    }
-
-    function loadMiningState() {
-      const defaults = createFreshMiningState();
-      try {
-        const saved = JSON.parse(localStorage.getItem(MINING_STORAGE_KEY) || 'null');
-        if (saved && typeof saved === 'object') {
-          return {
-            ...defaults,
-            ...saved,
-            coins: Math.max(0, Number(saved.coins) || 0),
-            furnaceLevel: Math.min(MAX_FURNACE_LEVEL, Math.max(1, Number(saved.furnaceLevel) || 1)),
-            maxFurnaceLevel: MAX_FURNACE_LEVEL,
-            warehouseLevel: Math.max(1, Number(saved.warehouseLevel) || 1),
-            warehouseUpgrades: Math.max(0, Number(saved.warehouseUpgrades) || 0),
-            storedCoins: Math.max(0, Number(saved.storedCoins) || 0),
-            lastTickAt: Number(saved.lastTickAt) || Date.now()
-          };
-        }
-      } catch (_) {}
-      return defaults;
-    }
-
-    let miningState = loadMiningState();
-
-    function saveMiningState() {
-      localStorage.setItem(MINING_STORAGE_KEY, JSON.stringify(miningState));
     }
 
     function getEquippedNftBonus() {
@@ -1710,78 +1594,42 @@
       return Number((base + getEquippedNftBonus()).toFixed(1));
     }
 
-    function getCoinsPerHour(level = miningState.furnaceLevel) {
-      return getHashrate(level) * COINS_PER_HASH_PER_HOUR;
-    }
-
+    function getCoinsPerHour(level = miningState.furnaceLevel) { return getHashrate(level) * COINS_PER_HASH_PER_HOUR; }
     function getWarehouseCapacityHours(furnaceLevel = miningState.furnaceLevel, warehouseUpgrades = miningState.warehouseUpgrades) {
       const penaltyHours = Math.max(0, (Number(furnaceLevel) || 1) - 1);
       const bonusHours = Math.max(0, Number(warehouseUpgrades) || 0) * WAREHOUSE_UPGRADE_STEP_HOURS;
       return Math.min(MAX_WAREHOUSE_HOURS, Math.max(MIN_WAREHOUSE_HOURS, MAX_WAREHOUSE_HOURS - penaltyHours + bonusHours));
     }
-
-    function getWarehouseUpgradeCost(warehouseUpgrades = miningState.warehouseUpgrades) {
-      return Math.round(100 * Math.pow(1.35, Math.max(0, Number(warehouseUpgrades) || 0)));
-    }
-
-    function getWarehouseCapacity(level = miningState.furnaceLevel) {
-      return Math.max(1, Math.round(getCoinsPerHour(level) * getWarehouseCapacityHours(level, miningState.warehouseUpgrades)));
-    }
-
-    function getFurnaceUpgradeCost(level = miningState.furnaceLevel) {
-      return Math.round(120 * Math.pow(1.14, Math.max(1, Number(level) || 1) - 1));
-    }
-
+    function getWarehouseUpgradeCost(warehouseUpgrades = miningState.warehouseUpgrades) { return Math.round(100 * Math.pow(1.35, Math.max(0, Number(warehouseUpgrades) || 0))); }
+    function getWarehouseCapacity(level = miningState.furnaceLevel) { return Math.max(1, Math.round(getCoinsPerHour(level) * getWarehouseCapacityHours(level, miningState.warehouseUpgrades))); }
+    function getFurnaceUpgradeCost(level = miningState.furnaceLevel) { return Math.round(120 * Math.pow(1.14, Math.max(1, Number(level) || 1) - 1)); }
     function getCraftDurationMinutes(targetLevel) {
       const lvl = Math.max(1, Number(targetLevel) || 1);
       if (CRAFT_MINUTES_EARLY[lvl]) return CRAFT_MINUTES_EARLY[lvl];
-      if (lvl < 50) {
-        const startMin = CRAFT_MINUTES_EARLY[10];
-        const endMin = 24 * 60;
-        const t = (lvl - 10) / (50 - 10);
-        return Math.round(startMin * Math.pow(endMin / startMin, t));
-      }
+      if (lvl < 50) { const startMin = CRAFT_MINUTES_EARLY[10]; const endMin = 24 * 60; return Math.round(startMin * Math.pow(endMin / startMin, (lvl - 10) / 40)); }
       return Math.round(24 * 60 * Math.pow(2.5, (lvl - 50) / 50));
     }
-
-    function getCraftDurationMs(targetLevel) {
-      return getCraftDurationMinutes(targetLevel) * 60 * 1000;
-    }
-
+    function getCraftDurationMs(targetLevel) { return getCraftDurationMinutes(targetLevel) * 60 * 1000; }
     function getFurnaceStage(level = miningState.furnaceLevel) {
       let current = FURNACE_STAGES[0];
       let next = null;
       for (let i = 0; i < FURNACE_STAGES.length; i += 1) {
-        if (level >= FURNACE_STAGES[i].level) {
-          current = FURNACE_STAGES[i];
-          next = FURNACE_STAGES[i + 1] || null;
-        }
+        if (level >= FURNACE_STAGES[i].level) { current = FURNACE_STAGES[i]; next = FURNACE_STAGES[i + 1] || null; }
       }
       return { current, next };
     }
-
-    function withAssetVersion(url) {
-      const sep = url.includes('?') ? '&' : '?';
-      return `${url}${sep}v=${ASSET_VERSION}`;
-    }
-
+    function withAssetVersion(url) { return `${url}${url.includes('?') ? '&' : '?'}v=${ASSET_VERSION}`; }
     function formatDuration(ms) {
       const totalSec = Math.max(0, Math.floor(ms / 1000));
       const h = Math.floor(totalSec / 3600);
       const m = Math.floor((totalSec % 3600) / 60);
       const s = totalSec % 60;
-      if (h > 0) return `${h} ч ${String(m).padStart(2, '0')} мин`;
-      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      return h > 0 ? `${h} ч ${String(m).padStart(2, '0')} мин` : `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
     }
-
     function formatClock(ms) {
       const totalSec = Math.max(0, Math.floor(ms / 1000));
-      const h = String(Math.floor(totalSec / 3600)).padStart(2, '0');
-      const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
-      const s = String(totalSec % 60).padStart(2, '0');
-      return `${h}:${m}:${s}`;
+      return `${String(Math.floor(totalSec / 3600)).padStart(2, '0')}:${String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0')}:${String(totalSec % 60).padStart(2, '0')}`;
     }
-
     function renderFurnaceArt(stage) {
       const artEl = document.getElementById('forge-furnace-art');
       if (!artEl) return;
@@ -1790,35 +1638,25 @@
       artEl.dataset.src = src;
       artEl.innerHTML = `<img src="${src}" alt="${stage.title}" />`;
       const img = artEl.querySelector('img');
-      if (img) {
-        img.onerror = () => {
-          artEl.dataset.src = '';
-          artEl.textContent = stage.icon;
-        };
-      }
+      if (img) img.onerror = () => { artEl.dataset.src = ''; artEl.textContent = stage.icon; };
     }
 
     function tickMining(now = Date.now()) {
       const elapsedMs = Math.max(0, now - (miningState.lastTickAt || now));
       miningState.lastTickAt = now;
       let stateChanged = false;
-
       if (miningState.craftTargetLevel && miningState.craftEndsAt && now >= miningState.craftEndsAt) {
         miningState.furnaceLevel = Math.min(miningState.maxFurnaceLevel, miningState.craftTargetLevel);
-        miningState.craftTargetLevel = null;
-        miningState.craftEndsAt = 0;
-        miningState.craftDurationMs = 0;
+        miningState.craftTargetLevel = null; miningState.craftEndsAt = 0; miningState.craftDurationMs = 0;
         stateChanged = true;
         showToast(`Горн улучшен до ур. ${miningState.furnaceLevel}`);
       }
-
       const capacity = getWarehouseCapacity();
       const ratePerMs = getCoinsPerHour() / 3600000;
       if (miningState.storedCoins < capacity && elapsedMs > 0) {
         miningState.storedCoins = Math.min(capacity, miningState.storedCoins + elapsedMs * ratePerMs);
         stateChanged = true;
       }
-
       if (stateChanged) saveMiningState();
       renderMiningModals(now);
     }
@@ -1842,7 +1680,6 @@
       if (profileCoins) profileCoins.textContent = coinsText;
 
       renderFurnaceArt(current);
-
       const forgeName = document.getElementById('forge-furnace-name');
       const forgeMeta = document.getElementById('forge-furnace-meta');
       const forgeNext = document.getElementById('forge-next-stage');
@@ -1867,10 +1704,9 @@
         const remMs = Math.max(0, miningState.craftEndsAt - now);
         const clockText = formatClock(remMs);
         const total = Math.max(1, miningState.craftDurationMs || remMs);
-        const pct = Math.min(100, Math.max(0, ((total - remMs) / total) * 100));
         if (forgeCraftLabel) forgeCraftLabel.textContent = `Куётся уровень ${miningState.craftTargetLevel}`;
         if (forgeCraftTimer) forgeCraftTimer.textContent = clockText;
-        if (forgeCraftFill) forgeCraftFill.style.width = `${pct}%`;
+        if (forgeCraftFill) forgeCraftFill.style.width = `${Math.min(100, Math.max(0, ((total - remMs) / total) * 100))}%`;
         if (forgeUpgradeBtn) { forgeUpgradeBtn.disabled = true; forgeUpgradeBtn.textContent = `КУЁТСЯ · ${clockText}`; }
         if (forgeHotspot) { forgeHotspot.classList.add('crafting', 'is-active'); forgeHotspot.classList.remove('is-idle'); }
         if (forgeHotspotTimer) forgeHotspotTimer.textContent = clockText;
@@ -1883,10 +1719,7 @@
           forgeUpgradeBtn.disabled = isMax || miningState.coins < upgradeCost;
           forgeUpgradeBtn.textContent = isMax ? 'МАКС. УРОВЕНЬ' : `УЛУЧШИТЬ · ${upgradeCost.toLocaleString('ru-RU')}`;
         }
-        if (forgeHotspot) {
-          forgeHotspot.classList.remove('crafting', 'is-active');
-          forgeHotspot.classList.toggle('is-idle', miningState.furnaceLevel < miningState.maxFurnaceLevel);
-        }
+        if (forgeHotspot) { forgeHotspot.classList.remove('crafting', 'is-active'); forgeHotspot.classList.toggle('is-idle', miningState.furnaceLevel < miningState.maxFurnaceLevel); }
         if (forgeHotspotTimer) forgeHotspotTimer.textContent = '00:00:00';
       }
 
@@ -1896,12 +1729,7 @@
           const nextStageLevel = FURNACE_STAGES[idx + 1]?.level ?? (miningState.maxFurnaceLevel + 1);
           const reached = miningState.furnaceLevel >= stage.level;
           const isCurrent = miningState.furnaceLevel >= stage.level && miningState.furnaceLevel < nextStageLevel;
-          return `
-            <div class="forge-tier${reached ? ' reached' : ''}${isCurrent ? ' current' : ''}">
-              <img src="${withAssetVersion(stage.image)}" alt="${stage.title}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'), { textContent: '${stage.icon}' }))" />
-              <span>${stage.level}</span>
-            </div>
-          `;
+          return `<div class="forge-tier${reached ? ' reached' : ''}${isCurrent ? ' current' : ''}"><img src="${withAssetVersion(stage.image)}" alt="${stage.title}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'), { textContent: '${stage.icon}' }))" /><span>${stage.level}</span></div>`;
         }).join('');
       }
 
@@ -1917,44 +1745,29 @@
 
       const storedFloor = Math.floor(miningState.storedCoins);
       const ratio = capacity > 0 ? Math.min(1, Math.max(0, miningState.storedCoins / capacity)) : 0;
-      const ratioPct = `${(ratio * 100).toFixed(1)}%`;
-      const hotspotPct = ratio > 0 ? `${Math.max(4, ratio * 100).toFixed(1)}%` : '0%';
-      const hoursText = capacityHours.toFixed(1).replace('.', ',');
       const remainingCoins = Math.max(0, capacity - miningState.storedCoins);
       const isWarehouseFilling = remainingCoins > 0.5;
       const etaMs = ratePerHour > 0 ? (remainingCoins / ratePerHour) * 3600000 : 0;
       const whUpgradeCost = getWarehouseUpgradeCost();
       const isWhMax = capacityHours >= MAX_WAREHOUSE_HOURS;
 
-      if (whHotspot) {
-        whHotspot.classList.toggle('is-active', isWarehouseFilling);
-        whHotspot.classList.toggle('is-idle', !isWarehouseFilling);
-      }
+      if (whHotspot) { whHotspot.classList.toggle('is-active', isWarehouseFilling); whHotspot.classList.toggle('is-idle', !isWarehouseFilling); }
       if (whLevel) whLevel.textContent = `Уровень ${miningState.furnaceLevel} · ${storedFloor.toLocaleString('ru-RU')} / ${capacity.toLocaleString('ru-RU')}`;
-      if (whFill) whFill.style.width = ratioPct;
-      if (whHotspotFill) whHotspotFill.style.width = hotspotPct;
+      if (whFill) whFill.style.width = `${(ratio * 100).toFixed(1)}%`;
+      if (whHotspotFill) whHotspotFill.style.width = ratio > 0 ? `${Math.max(4, ratio * 100).toFixed(1)}%` : '0%';
       if (whEta) whEta.textContent = !isWarehouseFilling ? 'Склад полон — добыча на паузе' : `Заполнится через ${formatDuration(etaMs)}`;
       if (whCollect) { whCollect.disabled = storedFloor <= 0; whCollect.textContent = storedFloor > 0 ? `Собрать · ${storedFloor.toLocaleString('ru-RU')}` : 'Собрать'; }
-      if (whHoursBadge) whHoursBadge.textContent = `${hoursText} / 8,0 ч`;
-      if (whNote) {
-        whNote.textContent = isWhMax
-          ? `Максимум достигнут: ${hoursText} ч (${Math.round(ratePerHour).toLocaleString('ru-RU')} монет/ч при ${hashrateText}).`
-          : `Сейчас вмещает ${hoursText} ч (${Math.round(ratePerHour).toLocaleString('ru-RU')} монет/ч). Улучшение добавит +30мин (до 8,0 ч).`;
-      }
-      if (whUpgradeBtn) {
-        whUpgradeBtn.disabled = isWhMax || miningState.coins < whUpgradeCost;
-        whUpgradeBtn.textContent = isWhMax ? 'МАКС. ВМЕСТИМОСТЬ (8 ч)' : `УЛУЧШИТЬ (+30мин) · ${whUpgradeCost.toLocaleString('ru-RU')}`;
-      }
+      if (whHoursBadge) whHoursBadge.textContent = `${capacityHours.toFixed(1).replace('.', ',')} / 8,0 ч`;
+      if (whNote) whNote.textContent = isWhMax ? `Максимум достигнут: ${capacityHours.toFixed(1).replace('.', ',')} ч (${Math.round(ratePerHour).toLocaleString('ru-RU')} монет/ч при ${hashrateText}).` : `Сейчас вмещает ${capacityHours.toFixed(1).replace('.', ',')} ч (${Math.round(ratePerHour).toLocaleString('ru-RU')} монет/ч). Улучшение добавит +30мин (до 8,0 ч).`;
+      if (whUpgradeBtn) { whUpgradeBtn.disabled = isWhMax || miningState.coins < whUpgradeCost; whUpgradeBtn.textContent = isWhMax ? 'МАКС. ВМЕСТИМОСТЬ (8 ч)' : `УЛУЧШИТЬ (+30мин) · ${whUpgradeCost.toLocaleString('ru-RU')}`; }
     }
 
     function openZoneModal(zone) {
       tickMining();
       const forgeModal = document.getElementById('forge-modal');
       const whModal = document.getElementById('warehouse-modal');
-      const isForge = zone === 'kuznya' && !forgeModal?.classList.contains('open');
-      const isWarehouse = zone === 'sklad' && !whModal?.classList.contains('open');
-      forgeModal?.classList.toggle('open', isForge);
-      whModal?.classList.toggle('open', isWarehouse);
+      forgeModal?.classList.toggle('open', zone === 'kuznya' && !forgeModal.classList.contains('open'));
+      whModal?.classList.toggle('open', zone === 'sklad' && !whModal.classList.contains('open'));
     }
 
     function closeZoneModals() {
@@ -1962,12 +1775,7 @@
       document.getElementById('warehouse-modal')?.classList.remove('open');
     }
 
-    const BASE_LEADERBOARD_NAMES = [
-      'Ragnarok', 'Freya_TON', 'BjornAxe', 'ValhallaKing', 'OdinPick',
-      'Astrid99', 'Sigurd_NFT', 'Thorvald', 'RuneMiner', 'SkaldGold',
-      'LokiCraft', 'FafnirOre', 'HelgaTON', 'TyrHammer', 'UllrBow',
-      'YmirFrost', 'FenrirClaw', 'BaldrSun', 'NjordWave', 'SifCrown'
-    ];
+    const BASE_LEADERBOARD_NAMES = ['Ragnarok', 'Freya_TON', 'BjornAxe', 'ValhallaKing', 'OdinPick', 'Astrid99', 'Sigurd_NFT', 'Thorvald', 'RuneMiner', 'SkaldGold', 'LokiCraft', 'FafnirOre', 'HelgaTON', 'TyrHammer', 'UllrBow', 'YmirFrost', 'FenrirClaw', 'BaldrSun', 'NjordWave', 'SifCrown'];
     let topLeaderboard = [
       { name: 'Ragnarok', score: 12500 }, { name: 'Freya_TON', score: 9840 }, { name: 'BjornAxe', score: 7410 },
       { name: 'ValhallaKing', score: 6200 }, { name: 'OdinPick', score: 5480 }, { name: 'Astrid99', score: 4920 },
@@ -1975,11 +1783,7 @@
     ];
 
     function buildTop100Rows(sourceRows, selfName) {
-      const normalized = sourceRows.map((entry) => ({
-        name: String(entry?.name || 'Miner'),
-        score: Math.max(0, Number(entry?.score) || 0),
-        isSelf: Boolean(entry?.isSelf) || (selfName && entry?.name === selfName)
-      }));
+      const normalized = sourceRows.map((entry) => ({ name: String(entry?.name || 'Miner'), score: Math.max(0, Number(entry?.score) || 0), isSelf: Boolean(entry?.isSelf) || (selfName && entry?.name === selfName) }));
       if (selfName && !normalized.some((r) => r.isSelf)) normalized.push({ name: selfName, score: 0, isSelf: true });
       const usedNames = new Set(normalized.map((r) => r.name.toLowerCase()));
       let fillerIdx = 1;
@@ -2007,10 +1811,7 @@
     function formatShortAddress(rawAddress) {
       if (!rawAddress) return 'Подключить TON';
       let friendly = rawAddress;
-      try {
-        const TCUI = window.TON_CONNECT_UI;
-        if (TCUI?.toUserFriendlyAddress) friendly = TCUI.toUserFriendlyAddress(rawAddress, false);
-      } catch (_) {}
+      try { const TCUI = window.TON_CONNECT_UI; if (TCUI?.toUserFriendlyAddress) friendly = TCUI.toUserFriendlyAddress(rawAddress, false); } catch (_) {}
       return friendly.length <= 10 ? friendly : `${friendly.slice(0, 4)}…${friendly.slice(-4)}`;
     }
 
@@ -2024,10 +1825,20 @@
     async function registerCurrentUserInFirebase(user) {
       if (!FIREBASE_DB_URL || !user?.id) return;
       try {
+        const payload = {
+          username: user.username ? `@${user.username}` : '',
+          firstName: user.first_name || '',
+          updatedAt: Date.now()
+        };
+        if (wasNftReset) {
+          payload.ownedNftIds = [STARTER_NFT_ID];
+          payload.homeNftId = STARTER_NFT_ID;
+          payload.nftResetEpoch = NFT_RESET_EPOCH_VALUE;
+        }
         await fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(String(user.id))}.json`, {
           method: 'PATCH',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ username: user.username ? `@${user.username}` : '', firstName: user.first_name || '', updatedAt: Date.now() })
+          body: JSON.stringify(payload)
         });
       } catch (_) {}
     }
@@ -2047,9 +1858,7 @@
       const initial = saved === null ? 1 : Number.parseInt(saved, 10);
       setPlayersCount(Number.isFinite(initial) ? initial : 1);
       window.setPlayersCount = setPlayersCount;
-      window.addEventListener('app:players-count', (event) => {
-        if (event?.detail && 'count' in event.detail) setPlayersCount(event.detail.count);
-      });
+      window.addEventListener('app:players-count', (event) => { if (event?.detail && 'count' in event.detail) setPlayersCount(event.detail.count); });
       const user = tg?.initDataUnsafe?.user || null;
       registerCurrentUserInFirebase(user).finally(syncPlayersCountFromFirebase);
     }
@@ -2162,9 +1971,7 @@
       if (!nftId) {
         homeNftId = STARTER_NFT_ID;
         localStorage.setItem('homeNftId', homeNftId);
-        syncHomeCharacter();
-        renderMiningModals();
-        renderTrophies();
+        syncHomeCharacter(); renderMiningModals(); renderTrophies();
         showToast('На экране оставлен стартовый трофей — Рагнар');
         return;
       }
@@ -2175,10 +1982,7 @@
       }
       homeNftId = nftId;
       localStorage.setItem('homeNftId', homeNftId);
-      syncHomeCharacter();
-      renderMiningModals();
-      renderTrophies();
-      renderAchievements();
+      syncHomeCharacter(); renderMiningModals(); renderTrophies(); renderAchievements();
       setActiveTab('lager');
       if (closeDrawer) toggleTrophiesDrawer(false);
     }
@@ -2188,11 +1992,8 @@
       const isEquipped = unlocked && item.id === homeNftId;
       const card = document.createElement('div');
       card.className = `nft-card${isEquipped ? ' equipped' : ''}${unlocked ? '' : ' locked'}`;
-      const badgeHtml = isEquipped
-        ? '<span class="nft-badge">НА ЭКРАНЕ</span>'
-        : (!unlocked ? '<span class="nft-badge nft-badge--locked">ЗАКРЫТО</span>' : '');
+      const badgeHtml = isEquipped ? '<span class="nft-badge">НА ЭКРАНЕ</span>' : (!unlocked ? '<span class="nft-badge nft-badge--locked">ЗАКРЫТО</span>' : '');
       const btnText = !unlocked ? 'Заблокировано' : (isEquipped ? 'Стоит на экране' : 'На главный экран');
-
       card.innerHTML = `
         <div class="nft-frame">
           <span class="nft-hash-badge">+${item.hashrateBonus} H</span>
@@ -2235,13 +2036,8 @@
         panel.querySelector('#sborka-clear-btn')?.addEventListener('click', () => setHomeCharacter('', false));
         return;
       }
-      const list = activeTrofeiTab === 'owned'
-        ? NFT_TROPHIES.filter((item) => isNftUnlocked(item.id))
-        : NFT_TROPHIES;
-      if (!list.length) {
-        grid.innerHTML = '<div class="trofei-empty">У вас пока нет своих НФТ.</div>';
-        return;
-      }
+      const list = activeTrofeiTab === 'owned' ? NFT_TROPHIES.filter((item) => isNftUnlocked(item.id)) : NFT_TROPHIES;
+      if (!list.length) { grid.innerHTML = '<div class="trofei-empty">У вас пока нет своих НФТ.</div>'; return; }
       list.forEach((item) => renderNftCard(item, grid));
     }
 
@@ -2303,9 +2099,7 @@
       miningState.craftTargetLevel = nextLevel;
       miningState.craftDurationMs = durationMs;
       miningState.craftEndsAt = Date.now() + durationMs;
-      saveMiningState();
-      renderMiningModals();
-      renderAchievements();
+      saveMiningState(); renderMiningModals(); renderAchievements();
       showToast(`Начата ковка горна до ур. ${nextLevel}`);
     });
 
@@ -2315,9 +2109,7 @@
       if (collected <= 0) return;
       miningState.coins += collected;
       miningState.storedCoins = Math.max(0, miningState.storedCoins - collected);
-      saveMiningState();
-      renderMiningModals();
-      renderAchievements();
+      saveMiningState(); renderMiningModals(); renderAchievements();
       showToast(`Собрано ${collected.toLocaleString('ru-RU')} монет`);
     });
 
@@ -2329,8 +2121,7 @@
       if (miningState.coins < cost) { showToast('Недостаточно монет для улучшения склада'); return; }
       miningState.coins -= cost;
       miningState.warehouseUpgrades = (Number(miningState.warehouseUpgrades) || 0) + 1;
-      saveMiningState();
-      renderMiningModals();
+      saveMiningState(); renderMiningModals();
       showToast(`Склад улучшен до ${getWarehouseCapacityHours().toFixed(1).replace('.', ',')} ч`);
     });
 
@@ -2357,6 +2148,7 @@
     document.getElementById('top-trophy-btn').addEventListener('click', () => toggleTopModal(true));
 
     saveOwnedNfts();
+    if (wasNftReset) saveDailyState();
     localStorage.setItem('homeNftId', homeNftId);
     initTelegramProfile();
     initPlayersCounter();
@@ -2368,6 +2160,7 @@
     renderAchievements();
     tickMining();
     setActiveTab('lager');
+    if (wasNftReset) showToast('NFT сброшены: старт с Рагнара');
     setInterval(() => {
       const now = Date.now();
       tickMining(now);
