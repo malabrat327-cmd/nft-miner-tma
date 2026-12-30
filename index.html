@@ -611,18 +611,19 @@
     .scene-hotspot {
       position: fixed;
       z-index: 12;
-      padding: 6px 13px;
-      border-radius: 12px;
+      padding: 4px 9px;
+      border-radius: 10px;
       overflow: hidden;
       border: 1.5px solid rgba(255, 220, 128, 0.52);
-      background: linear-gradient(180deg, rgba(28, 21, 14, 0.42), rgba(11, 9, 7, 0.62));
+      background: linear-gradient(180deg, rgba(28, 21, 14, 0.48), rgba(11, 9, 7, 0.68));
       backdrop-filter: blur(4px);
       -webkit-backdrop-filter: blur(4px);
       color: #fff3d6;
       font-family: "Cinzel Decorative", "Cormorant Garamond", Georgia, serif;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 900;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.4px;
+      line-height: 1.08;
       cursor: pointer;
       animation: hotspotBorderShimmer 3.2s ease-in-out infinite;
       text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95), 0 0 10px rgba(255, 210, 110, 0.32);
@@ -663,19 +664,18 @@
       display: inline-flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
-      min-width: 82px;
+      gap: 2px;
     }
     .hotspot-sklad::before { animation-delay: 0s; }
 
     .hotspot-warehouse-bar {
       width: 100%;
-      height: 6px;
+      height: 4px;
       border-radius: 999px;
-      background: rgba(14, 10, 6, 0.72);
+      background: rgba(14, 10, 6, 0.78);
       border: 1px solid rgba(255, 224, 148, 0.45);
       overflow: hidden;
-      padding: 0.5px;
+      padding: 0;
     }
 
     .hotspot-warehouse-fill {
@@ -684,7 +684,7 @@
       width: 0%;
       border-radius: 999px;
       background: linear-gradient(90deg, #d88f22, #ffd86b, #fff0b3);
-      box-shadow: 0 0 8px rgba(255, 212, 96, 0.75);
+      box-shadow: 0 0 6px rgba(255, 212, 96, 0.75);
       transition: width 0.25s ease;
     }
 
@@ -698,21 +698,22 @@
       display: inline-flex;
       flex-direction: column;
       align-items: center;
-      gap: 2px;
+      gap: 1px;
     }
     .hotspot-kuznya::before { animation-delay: 2.1s; }
 
     .hotspot-timer {
       display: none;
       font-family: "Orbitron", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 9.5px;
+      font-size: 8.5px;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.3px;
+      line-height: 1.15;
       color: #ffd875;
-      padding: 1px 6px;
+      padding: 0 4px;
       border-radius: 999px;
-      background: rgba(18, 13, 9, 0.88);
+      background: rgba(18, 13, 9, 0.9);
       border: 1px solid rgba(255, 216, 118, 0.55);
       text-shadow: none;
     }
