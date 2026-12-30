@@ -771,6 +771,14 @@
       place-items: center;
       font-size: 20px;
       flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .zone-drawer-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 3px;
     }
 
     .zone-drawer-title {
@@ -1501,7 +1509,13 @@
   <section id="forge-modal" class="zone-drawer" role="dialog" aria-label="Кузница">
     <div class="zone-drawer-head">
       <div class="zone-drawer-title-wrap">
-        <div class="zone-drawer-badge" aria-hidden="true">⚒️</div>
+        <div id="forge-badge" class="zone-drawer-badge" aria-hidden="true">
+          <img
+            src="assets/stage100.png?v=4"
+            alt="Горн 100 уровня"
+            onerror="this.replaceWith(Object.assign(document.createElement('span'), { textContent: '⚡' }))"
+          />
+        </div>
         <h2 class="zone-drawer-title">Кузня</h2>
       </div>
       <button id="forge-close" class="zone-drawer-close" type="button" aria-label="Закрыть">×</button>
