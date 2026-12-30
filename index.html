@@ -838,12 +838,6 @@
       overflow: hidden;
     }
 
-    .furnace-art--warehouse {
-      width: 78px;
-      height: 78px;
-      font-size: 30px;
-    }
-
     .furnace-art img {
       width: 100%;
       height: 100%;
@@ -1561,7 +1555,7 @@
       <div class="zone-drawer-stack">
         <div class="zone-card">
           <div class="furnace-row">
-            <div class="furnace-art furnace-art--warehouse" aria-hidden="true">
+            <div class="furnace-art" aria-hidden="true">
               <img
                 id="warehouse-art-img"
                 src="assets/icons/sclad.png?v=4"
@@ -1570,18 +1564,13 @@
               />
             </div>
             <div>
-              <div class="zone-line-meta">
-                <span>Добыча на складе</span>
-                <span id="warehouse-level">ур. 1</span>
-              </div>
-              <div class="zone-progress" style="margin-top: 8px;">
-                <div id="warehouse-fill" class="zone-progress-fill" style="width: 0%;"></div>
-              </div>
-              <div class="zone-line-meta" style="margin-top: 8px;">
-                <span id="warehouse-stored">0 / 426</span>
-                <span id="warehouse-eta">Заполнится через 8 ч 00 мин</span>
-              </div>
+              <div class="furnace-name">Добыча на складе</div>
+              <div id="warehouse-level" class="furnace-meta">Уровень 1 · 0 / 426</div>
+              <div id="warehouse-eta" class="furnace-next">Заполнится через 8 ч 00 мин</div>
             </div>
+          </div>
+          <div class="zone-progress">
+            <div id="warehouse-fill" class="zone-progress-fill" style="width: 0%;"></div>
           </div>
           <button id="warehouse-collect-btn" class="zone-cta-btn" type="button">Собрать</button>
         </div>
@@ -1991,7 +1980,6 @@
       const whFill = document.getElementById('warehouse-fill');
       const whHotspot = document.getElementById('hotspot-sklad');
       const whHotspotFill = document.getElementById('hotspot-warehouse-fill');
-      const whStored = document.getElementById('warehouse-stored');
       const whEta = document.getElementById('warehouse-eta');
       const whCollect = document.getElementById('warehouse-collect-btn');
       const whHoursBadge = document.getElementById('warehouse-hours-badge');
@@ -2014,10 +2002,11 @@
         whHotspot.classList.toggle('is-idle', !isWarehouseFilling);
       }
 
-      if (whLevel) whLevel.textContent = `ур. ${miningState.furnaceLevel}`;
+      if (whLevel) {
+        whLevel.textContent = `Уровень ${miningState.furnaceLevel} · ${storedFloor.toLocaleString('ru-RU')} / ${capacity.toLocaleString('ru-RU')}`;
+      }
       if (whFill) whFill.style.width = ratioPct;
       if (whHotspotFill) whHotspotFill.style.width = hotspotPct;
-      if (whStored) whStored.textContent = `${storedFloor.toLocaleString('ru-RU')} / ${capacity.toLocaleString('ru-RU')}`;
       if (whEta) {
         whEta.textContent = !isWarehouseFilling
           ? 'Склад полон — добыча на паузе'
