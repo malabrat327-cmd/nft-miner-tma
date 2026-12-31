@@ -114,28 +114,32 @@
       transition: transform 0.14s ease;
     }
 
-    .hud-help-btn:active { transform: scale(0.88); }
+    .hud-help-btn:active { transform: scale(0.92); }
 
-    @keyframes helpOrbBreath {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.08); }
+    @keyframes helpQuestionSway {
+      0%, 100% { transform: rotate(-9deg); }
+      50% { transform: rotate(9deg); }
     }
 
     .help-orb-svg {
       width: 21px;
       height: 21px;
       overflow: visible;
-      transform-origin: center;
-      animation: helpOrbBreath 2.8s ease-in-out infinite;
     }
 
     .help-orb-q {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 13.5px;
-      font-weight: 800;
+      stroke: #241404;
+      stroke-width: 2.35;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      transform-box: fill-box;
+      transform-origin: 50% 85%;
+      animation: helpQuestionSway 2.4s ease-in-out infinite;
+    }
+
+    .help-orb-dot {
       fill: #241404;
-      text-anchor: middle;
-      dominant-baseline: central;
     }
 
     .hud-pill-icon { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; perspective: 160px; }
@@ -1072,7 +1076,8 @@
         <button id="help-hashrate-btn" class="hud-help-btn" type="button" aria-label="Справка по хешрейту">
           <svg class="help-orb-svg" viewBox="0 0 22 22" fill="none" aria-hidden="true">
             <circle cx="11" cy="11" r="10" fill="url(#boltBaseGrad)" />
-            <text class="help-orb-q" x="11" y="11.5">?</text>
+            <path class="help-orb-q" d="M7.6 8.3C7.6 6.2 9.2 4.8 11.3 4.8C13.4 4.8 14.9 6.1 14.9 8.1C14.9 9.7 13.8 10.6 12.6 11.3C11.7 11.9 11.3 12.4 11.3 13.4" />
+            <circle class="help-orb-dot" cx="11.3" cy="17.1" r="1.45" />
           </svg>
         </button>
       </div>
@@ -1099,7 +1104,8 @@
         <button id="help-coins-btn" class="hud-help-btn" type="button" aria-label="Справка по монетам">
           <svg class="help-orb-svg" viewBox="0 0 22 22" fill="none" aria-hidden="true">
             <circle cx="11" cy="11" r="10" fill="url(#boltBaseGrad)" />
-            <text class="help-orb-q" x="11" y="11.5">?</text>
+            <path class="help-orb-q" d="M7.6 8.3C7.6 6.2 9.2 4.8 11.3 4.8C13.4 4.8 14.9 6.1 14.9 8.1C14.9 9.7 13.8 10.6 12.6 11.3C11.7 11.9 11.3 12.4 11.3 13.4" />
+            <circle class="help-orb-dot" cx="11.3" cy="17.1" r="1.45" />
           </svg>
         </button>
       </div>
