@@ -1681,9 +1681,7 @@
         const canVerify = !isClaimed && openedAt > 0 && (now - openedAt) >= 3000;
         const statusText = isClaimed
           ? 'Выполнено · Награда начислена'
-          : openedAt > 0
-            ? 'Ссылка открыта · Нажмите «Проверить»'
-            : quest.hint;
+          : quest.hint;
 
         return `
           <div class="social-quest-card${isClaimed ? ' is-claimed' : ''}">
