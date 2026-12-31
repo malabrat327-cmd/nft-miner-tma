@@ -475,6 +475,91 @@
     .daily-claim-btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .daily-warning { font-size: 11.5px; color: #e8b96a; text-align: center; line-height: 1.35; }
 
+    .social-quests-list { display: flex; flex-direction: column; gap: 9px; }
+
+    .social-quest-card {
+      padding: 13px 14px;
+      border-radius: 16px;
+      border: 1.5px solid rgba(235, 194, 112, 0.42);
+      background: linear-gradient(180deg, rgba(38, 29, 20, 0.86), rgba(16, 13, 10, 0.96));
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .social-quest-card.is-claimed { border-color: rgba(132, 224, 152, 0.6); }
+
+    .social-quest-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .social-quest-title {
+      font-family: "Cinzel Decorative", "Cormorant Garamond", Georgia, serif;
+      font-size: 14.5px;
+      font-weight: 900;
+      color: #ffe7a3;
+      line-height: 1.25;
+    }
+
+    .social-quest-reward {
+      font-family: "Orbitron", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 11.5px;
+      font-weight: 900;
+      color: #ffd875;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .social-quest-meta {
+      font-size: 12px;
+      color: #d9c5a2;
+      line-height: 1.35;
+      word-break: break-word;
+    }
+
+    .social-quest-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .social-quest-btn {
+      padding: 10px 11px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 218, 130, 0.55);
+      background: rgba(255, 214, 112, 0.14);
+      color: #ffe8a3;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .social-quest-btn--verify {
+      border-color: rgba(255, 226, 148, 0.75);
+      background: linear-gradient(180deg, #ffd97d, #c98f29);
+      color: #211405;
+      font-weight: 900;
+    }
+
+    .social-quest-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .social-quest-status {
+      font-size: 11px;
+      font-weight: 700;
+      color: #cbb58d;
+    }
+
+    .social-quest-card.is-claimed .social-quest-status {
+      color: #9df0b0;
+    }
+
     .achievements-list { display: flex; flex-direction: column; gap: 9px; }
 
     .achievement-card {
@@ -1269,6 +1354,8 @@
         <button id="daily-claim-btn" class="daily-claim-btn" type="button">Забрать награду</button>
         <p id="daily-warning" class="daily-warning">Пропустил день — серия сбрасывается на 1-й день. День 7: Фрея или Бьорн (1 на выбор). День 20 без пропуска: Астрид.</p>
       </div>
+
+      <div id="social-quests-list" class="social-quests-list" aria-label="Задания подписки"></div>
     </div>
 
     <div id="quests-view-achievements" class="quests-view">
@@ -1435,6 +1522,7 @@
     const LEGACY_MINING_STORAGE_KEY = 'cryptoSecretMiningStateV1';
     const MINING_STORAGE_KEY = 'cryptoSecretMiningStateV2';
     const DAILY_STORAGE_KEY = 'cryptoSecretDailyLoginV1';
+    const SOCIAL_QUESTS_STORAGE_KEY = 'cryptoSecretSocialQuestsV1';
     const ACHIEVEMENTS_STORAGE_KEY = 'cryptoSecretAchievementsV1';
     const NFT_RESET_EPOCH_KEY = 'cryptoSecretNftResetEpoch';
     const NFT_RESET_EPOCH_VALUE = '2026-12-31-reset-all-to-dog-v1';
@@ -1446,6 +1534,23 @@
     const WAREHOUSE_UPGRADE_STEP_HOURS = 0.5;
     const DAILY_DAYS_COUNT = 30;
     const tg = window.Telegram && window.Telegram.WebApp;
+
+    const SOCIAL_QUESTS = [
+      {
+        id: 'official_channel',
+        title: 'Официальный канал',
+        url: 'https://t.me/bratmala1',
+        reward: 2000,
+        hint: 'Подпишитесь на канал, затем нажмите «Проверить»'
+      },
+      {
+        id: 'community_chat',
+        title: 'Чат сообщества',
+        url: 'https://t.me/+l2KmlWtLNOtmMDcy',
+        reward: 2000,
+        hint: 'Вступите в чат, затем нажмите «Проверить»'
+      }
+    ];
 
     const NFT_TROPHIES = [
       { id: 'char1', name: 'Рагнар', image: 'assets/characters/char1.png', hashrateBonus: 1, scale: 1.0, offsetY: 0, lockText: 'Стартовый трофей' },
@@ -1511,6 +1616,102 @@
     let currentReferralLink = '';
     let isDailyExpanded = false;
     let pendingDay7Choice = false;
+
+    function loadSocialQuestsState() {
+      const defaults = { opened: {}, claimed: {} };
+      try {
+        const saved = JSON.parse(localStorage.getItem(SOCIAL_QUESTS_STORAGE_KEY) || 'null');
+        if (saved && typeof saved === 'object') {
+          return {
+            opened: saved.opened && typeof saved.opened === 'object' ? saved.opened : {},
+            claimed: saved.claimed && typeof saved.claimed === 'object' ? saved.claimed : {}
+          };
+        }
+      } catch (_) {}
+      return defaults;
+    }
+
+    let socialQuestsState = loadSocialQuestsState();
+
+    function saveSocialQuestsState() {
+      localStorage.setItem(SOCIAL_QUESTS_STORAGE_KEY, JSON.stringify(socialQuestsState));
+    }
+
+    function openSocialQuestLink(questId) {
+      const quest = SOCIAL_QUESTS.find((q) => q.id === questId);
+      if (!quest) return;
+      socialQuestsState.opened[questId] = Date.now();
+      saveSocialQuestsState();
+      if (tg && typeof tg.openTelegramLink === 'function') {
+        tg.openTelegramLink(quest.url);
+      } else {
+        window.open(quest.url, '_blank', 'noopener,noreferrer');
+      }
+      renderSocialQuests();
+      showToast('Перейдите по ссылке и нажмите «Проверить»');
+    }
+
+    function verifySocialQuest(questId) {
+      const quest = SOCIAL_QUESTS.find((q) => q.id === questId);
+      if (!quest) return;
+      if (socialQuestsState.claimed[questId]) {
+        showToast('Награда за это задание уже получена');
+        return;
+      }
+      const openedAt = Number(socialQuestsState.opened[questId] || 0);
+      if (!openedAt) {
+        showToast('Сначала откройте ссылку и подпишитесь');
+        return;
+      }
+      const elapsedSec = Math.floor((Date.now() - openedAt) / 1000);
+      if (elapsedSec < 3) {
+        showToast(`Подождите ещё ${3 - elapsedSec} сек. после перехода`);
+        return;
+      }
+      socialQuestsState.claimed[questId] = Date.now();
+      saveSocialQuestsState();
+      miningState.coins += quest.reward;
+      saveMiningState();
+      renderMiningModals();
+      renderSocialQuests();
+      renderAchievements();
+      showToast(`Подписка подтверждена: +${quest.reward.toLocaleString('ru-RU')} CS`);
+    }
+
+    function renderSocialQuests() {
+      const listEl = document.getElementById('social-quests-list');
+      if (!listEl) return;
+      const now = Date.now();
+      listEl.innerHTML = SOCIAL_QUESTS.map((quest) => {
+        const isClaimed = Boolean(socialQuestsState.claimed[quest.id]);
+        const openedAt = Number(socialQuestsState.opened[quest.id] || 0);
+        const canVerify = !isClaimed && openedAt > 0 && (now - openedAt) >= 3000;
+        const statusText = isClaimed
+          ? 'Выполнено · Награда начислена'
+          : openedAt > 0
+            ? 'Ссылка открыта · Нажмите «Проверить»'
+            : quest.hint;
+
+        return `
+          <div class="social-quest-card${isClaimed ? ' is-claimed' : ''}">
+            <div class="social-quest-top">
+              <div>
+                <div class="social-quest-title">${quest.title}</div>
+                <div class="social-quest-meta">${quest.url}</div>
+              </div>
+              <div class="social-quest-reward">+${quest.reward.toLocaleString('ru-RU')} CS</div>
+            </div>
+            <div class="social-quest-status">${statusText}</div>
+            <div class="social-quest-actions">
+              <button class="social-quest-btn" data-quest-open="${quest.id}" type="button" ${isClaimed ? 'disabled' : ''}>Перейти</button>
+              <button class="social-quest-btn social-quest-btn--verify" data-quest-verify="${quest.id}" type="button" ${isClaimed || !canVerify ? 'disabled' : ''}>
+                ${isClaimed ? 'Получено' : 'Проверить'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
 
     function isNftUnlocked(nftId) {
       return ownedNftIds.includes(nftId);
@@ -1636,7 +1837,7 @@
       document.getElementById('subtab-achievements-btn')?.setAttribute('aria-selected', String(!isQuests));
       document.getElementById('quests-view-main')?.classList.toggle('open', isQuests);
       document.getElementById('quests-view-achievements')?.classList.toggle('open', !isQuests);
-      if (isQuests) renderDailyQuests();
+      if (isQuests) { renderDailyQuests(); renderSocialQuests(); }
       else renderAchievements();
     }
 
@@ -2399,6 +2600,12 @@
     }
 
     document.querySelectorAll('.quests-subtab-btn').forEach((btn) => btn.addEventListener('click', () => setQuestsSubtab(btn.dataset.questsTab)));
+    document.getElementById('social-quests-list')?.addEventListener('click', (event) => {
+      const openBtn = event.target.closest('[data-quest-open]');
+      if (openBtn && !openBtn.disabled) { openSocialQuestLink(openBtn.dataset.questOpen); return; }
+      const verifyBtn = event.target.closest('[data-quest-verify]');
+      if (verifyBtn && !verifyBtn.disabled) { verifySocialQuest(verifyBtn.dataset.questVerify); }
+    });
     document.getElementById('achievements-list')?.addEventListener('click', (event) => {
       const btn = event.target.closest('.achievement-btn');
       if (!btn || btn.disabled) return;
@@ -2485,6 +2692,7 @@
     saveMiningState();
     syncDailyStreakByCalendar(Date.now(), true);
     renderDailyQuests();
+    renderSocialQuests();
     renderAchievements();
     tickMining();
     setActiveTab('lager');
@@ -2493,7 +2701,7 @@
       const now = Date.now();
       tickMining(now);
       if (activeTab === 'zadanya') {
-        if (activeQuestsTab === 'quests') renderDailyQuests(now);
+        if (activeQuestsTab === 'quests') { renderDailyQuests(now); renderSocialQuests(); }
         else renderAchievements();
       }
       if (document.getElementById('trofei-drawer')?.classList.contains('open') && activeTrofeiTab === 'set') {
