@@ -82,7 +82,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 11px;
+      padding: 5px 7px 5px 10px;
       border-radius: 999px;
       border: 1px solid rgba(255, 216, 118, 0.45);
       background: linear-gradient(180deg, rgba(35, 25, 16, 0.82), rgba(14, 11, 8, 0.92));
@@ -98,7 +98,105 @@
       line-height: 1.1;
     }
 
+    .hud-help-btn {
+      width: 17px;
+      height: 17px;
+      margin-left: 2px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 240, 175, 0.92);
+      background: radial-gradient(circle at 35% 30%, #fff0a8, #e5a92c);
+      color: #241404;
+      font-family: "Orbitron", -apple-system, sans-serif;
+      font-size: 10px;
+      font-weight: 900;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 0 8px rgba(255, 210, 77, 0.55);
+      transition: transform 0.14s ease;
+    }
+
+    .hud-help-btn:active { transform: scale(0.88); }
+
     .hud-pill-icon { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; perspective: 160px; }
+
+    .info-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 58;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(5, 5, 8, 0.76);
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
+    }
+
+    .info-modal.open { display: flex; }
+
+    .info-card {
+      width: min(100%, 400px);
+      max-height: calc(100vh - 48px);
+      overflow-y: auto;
+      padding: 18px 16px;
+      border-radius: 22px;
+      border: 1.5px solid rgba(255, 216, 118, 0.42);
+      background: linear-gradient(180deg, rgba(31, 24, 15, 0.97), rgba(14, 11, 8, 0.99));
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.85);
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .info-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .info-title-wrap { display: flex; align-items: center; gap: 9px; }
+    .info-title { font-family: "Cinzel Decorative", "Cormorant Garamond", Georgia, serif; font-size: 19px; font-weight: 900; color: #ffe7a3; }
+    .info-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 215, 120, 0.35);
+      background: rgba(255, 215, 120, 0.08);
+      color: #ffe7a3;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .info-text { font-size: 13.5px; line-height: 1.48; color: #e8d8b8; }
+    .info-text strong { color: #fff4d2; }
+    .info-rows { border-top: 1px solid rgba(255, 216, 118, 0.16); border-bottom: 1px solid rgba(255, 216, 118, 0.16); }
+    .info-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 2px;
+      font-size: 13px;
+      color: #d9c5a2;
+    }
+    .info-row + .info-row { border-top: 1px solid rgba(255, 216, 118, 0.1); }
+    .info-val {
+      font-family: "Orbitron", -apple-system, sans-serif;
+      font-size: 12.5px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: #ffe7a3;
+      white-space: nowrap;
+    }
+    .info-note {
+      padding: 11px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 216, 118, 0.22);
+      background: rgba(44, 34, 21, 0.56);
+      font-size: 12.5px;
+      line-height: 1.42;
+      color: #e6d3ad;
+    }
+    .info-note strong { color: #ffe7a3; }
 
     @keyframes boltCurrentFlow {
       0%, 42% { transform: translateY(-18px); opacity: 0; }
@@ -954,6 +1052,7 @@
           </svg>
         </span>
         <span id="hud-hashrate">1.0 H</span>
+        <button id="help-hashrate-btn" class="hud-help-btn" type="button" aria-label="Справка по хешрейту">?</button>
       </div>
     </div>
 
@@ -975,7 +1074,50 @@
           </span>
         </span>
         <span id="hud-coins">0</span>
+        <button id="help-coins-btn" class="hud-help-btn" type="button" aria-label="Справка по монетам">?</button>
       </div>
+    </div>
+  </div>
+
+  <div id="info-hashrate-modal" class="info-modal" role="dialog" aria-modal="true" aria-label="Справка по хешрейту">
+    <div class="info-card">
+      <div class="info-head">
+        <div class="info-title-wrap">
+          <span aria-hidden="true">⚡</span>
+          <h3 class="info-title">Хешрейт</h3>
+        </div>
+        <button id="info-hashrate-close" class="info-close" type="button" aria-label="Закрыть">×</button>
+      </div>
+      <p class="info-text">Мощность лагеря. От неё напрямую зависит, сколько монет CS добывается в час.</p>
+      <p class="info-text">Складывается из базовой мощности горна (кузница) и бонуса экипированного трофея.</p>
+      <div class="info-rows">
+        <div class="info-row"><span>Горн (ур. <span id="info-hr-furnace-lvl">1</span>)</span><span id="info-hr-base" class="info-val">1.0 H</span></div>
+        <div class="info-row"><span>Трофей на экране (<span id="info-hr-nft-name">Рагнар</span>)</span><span id="info-hr-nft" class="info-val">+1.0 H</span></div>
+        <div class="info-row"><span>Итого</span><span id="info-hr-total" class="info-val">2.0 H</span></div>
+        <div class="info-row"><span>Добыча монет</span><span id="info-hr-rate" class="info-val">107 в час</span></div>
+      </div>
+      <div class="info-note"><strong>Полный склад останавливает добычу:</strong> пока не заберёшь накопленные монеты, новые на склад не добавляются.</div>
+    </div>
+  </div>
+
+  <div id="info-coins-modal" class="info-modal" role="dialog" aria-modal="true" aria-label="Справка по монетам">
+    <div class="info-card">
+      <div class="info-head">
+        <div class="info-title-wrap">
+          <span aria-hidden="true">🟡</span>
+          <h3 class="info-title">Монеты</h3>
+        </div>
+        <button id="info-coins-close" class="info-close" type="button" aria-label="Закрыть">×</button>
+      </div>
+      <p class="info-text">Игровая валюта лагеря. Её приносит добыча на складе, достижения и ежедневные награды. За монеты улучшается горн в кузнице и расширяется склад.</p>
+      <p class="info-text">Добыча копится на складе, а не на балансе: зайди на склад, чтобы её собрать.</p>
+      <p class="info-text"><strong>Когда склад полон, добыча останавливается.</strong> Заходи собирать вовремя или расширяй склад.</p>
+      <div class="info-rows">
+        <div class="info-row"><span>На балансе</span><span id="info-coins-balance" class="info-val">0</span></div>
+        <div class="info-row"><span>На складе</span><span id="info-coins-stored" class="info-val">0 / 426</span></div>
+        <div class="info-row"><span>Добыча в час</span><span id="info-coins-rate" class="info-val">53 в час</span></div>
+      </div>
+      <div class="info-note"><strong>Монеты нельзя купить и нельзя вывести</strong> — это внутренняя валюта лагеря.</div>
     </div>
   </div>
 
@@ -1660,11 +1802,14 @@
       return item ? Number(item.hashrateBonus) || 0 : 0;
     }
 
-    function getHashrate(level = miningState.furnaceLevel) {
+    function getBaseFurnaceHashrate(level = miningState.furnaceLevel) {
       const lvl = Math.max(1, Number(level) || 1);
       const ratioAt50 = Math.pow(100, 1 / 49);
-      const base = Math.pow(ratioAt50, lvl - 1);
-      return Number((base + getEquippedNftBonus()).toFixed(1));
+      return Number(Math.pow(ratioAt50, lvl - 1).toFixed(1));
+    }
+
+    function getHashrate(level = miningState.furnaceLevel) {
+      return Number((getBaseFurnaceHashrate(level) + getEquippedNftBonus()).toFixed(1));
     }
 
     function getCoinsPerHour(level = miningState.furnaceLevel) { return getHashrate(level) * COINS_PER_HASH_PER_HOUR; }
@@ -1735,12 +1880,17 @@
     }
 
     function renderMiningModals(now = Date.now()) {
-      const coinsText = Math.floor(miningState.coins).toLocaleString('ru-RU');
+      const coinsFloor = Math.floor(miningState.coins);
+      const coinsText = coinsFloor.toLocaleString('ru-RU');
       const hashrate = getHashrate();
       const hashrateText = `${hashrate.toFixed(1)} H`;
+      const baseHashrate = getBaseFurnaceHashrate();
+      const nftBonus = getEquippedNftBonus();
+      const equippedNft = NFT_TROPHIES.find((item) => item.id === homeNftId) || NFT_TROPHIES[0];
       const capacityHours = getWarehouseCapacityHours();
       const capacity = getWarehouseCapacity();
       const ratePerHour = getCoinsPerHour();
+      const rateText = `${Math.round(ratePerHour).toLocaleString('ru-RU')} в час`;
       const { current, next } = getFurnaceStage();
 
       const hudHashrate = document.getElementById('hud-hashrate');
@@ -1751,6 +1901,19 @@
       if (hudCoins) hudCoins.textContent = coinsText;
       if (profileHashrate) profileHashrate.textContent = hashrateText;
       if (profileCoins) profileCoins.textContent = coinsText;
+
+      const hrLvlEl = document.getElementById('info-hr-furnace-lvl');
+      const hrBaseEl = document.getElementById('info-hr-base');
+      const hrNftNameEl = document.getElementById('info-hr-nft-name');
+      const hrNftEl = document.getElementById('info-hr-nft');
+      const hrTotalEl = document.getElementById('info-hr-total');
+      const hrRateEl = document.getElementById('info-hr-rate');
+      if (hrLvlEl) hrLvlEl.textContent = String(miningState.furnaceLevel);
+      if (hrBaseEl) hrBaseEl.textContent = `${baseHashrate.toFixed(1)} H`;
+      if (hrNftNameEl) hrNftNameEl.textContent = equippedNft.name;
+      if (hrNftEl) hrNftEl.textContent = `+${nftBonus.toFixed(1)} H`;
+      if (hrTotalEl) hrTotalEl.textContent = hashrateText;
+      if (hrRateEl) hrRateEl.textContent = rateText;
 
       renderFurnaceArt(current);
       const forgeName = document.getElementById('forge-furnace-name');
@@ -1824,6 +1987,13 @@
       const whUpgradeCost = getWarehouseUpgradeCost();
       const isWhMax = capacityHours >= MAX_WAREHOUSE_HOURS;
 
+      const coinsBalEl = document.getElementById('info-coins-balance');
+      const coinsStoredEl = document.getElementById('info-coins-stored');
+      const coinsRateEl = document.getElementById('info-coins-rate');
+      if (coinsBalEl) coinsBalEl.textContent = coinsText;
+      if (coinsStoredEl) coinsStoredEl.textContent = `${storedFloor.toLocaleString('ru-RU')} / ${capacity.toLocaleString('ru-RU')}`;
+      if (coinsRateEl) coinsRateEl.textContent = rateText;
+
       if (whHotspot) { whHotspot.classList.toggle('is-active', isWarehouseFilling); whHotspot.classList.toggle('is-idle', !isWarehouseFilling); }
       if (whLevel) whLevel.textContent = `Уровень ${miningState.furnaceLevel} · ${storedFloor.toLocaleString('ru-RU')} / ${capacity.toLocaleString('ru-RU')}`;
       if (whFill) whFill.style.width = `${(ratio * 100).toFixed(1)}%`;
@@ -1846,6 +2016,22 @@
     function closeZoneModals() {
       document.getElementById('forge-modal')?.classList.remove('open');
       document.getElementById('warehouse-modal')?.classList.remove('open');
+    }
+
+    function openInfoModal(kind) {
+      const hrModal = document.getElementById('info-hashrate-modal');
+      const coinsModal = document.getElementById('info-coins-modal');
+      toggleTrophiesDrawer(false);
+      toggleTopModal(false);
+      closeZoneModals();
+      hrModal?.classList.toggle('open', kind === 'hashrate');
+      coinsModal?.classList.toggle('open', kind === 'coins');
+      renderMiningModals();
+    }
+
+    function closeInfoModals() {
+      document.getElementById('info-hashrate-modal')?.classList.remove('open');
+      document.getElementById('info-coins-modal')?.classList.remove('open');
     }
 
     const BASE_LEADERBOARD_NAMES = ['Ragnarok', 'Freya_TON', 'BjornAxe', 'ValhallaKing', 'OdinPick', 'Astrid99', 'Sigurd_NFT', 'Thorvald', 'RuneMiner', 'SkaldGold', 'LokiCraft', 'FafnirOre', 'HelgaTON', 'TyrHammer', 'UllrBow', 'YmirFrost', 'FenrirClaw', 'BaldrSun', 'NjordWave', 'SifCrown'];
@@ -2026,6 +2212,7 @@
 
     function setActiveTab(tab) {
       activeTab = tab || 'lager';
+      closeInfoModals();
       toggleTrophiesDrawer(false);
       toggleTopModal(false);
       closeZoneModals();
@@ -2145,7 +2332,7 @@
       const drawer = document.getElementById('trofei-drawer');
       if (!drawer) return;
       const next = typeof forceState === 'boolean' ? forceState : !drawer.classList.contains('open');
-      if (next) closeZoneModals();
+      if (next) { closeZoneModals(); closeInfoModals(); }
       drawer.classList.toggle('open', next);
       if (next) renderTrophies();
     }
@@ -2175,7 +2362,7 @@
       if (!modal) return;
       const next = typeof forceState === 'boolean' ? forceState : !modal.classList.contains('open');
       modal.classList.toggle('open', next);
-      if (next) { toggleTrophiesDrawer(false); closeZoneModals(); renderTopLeaderboard(); }
+      if (next) { toggleTrophiesDrawer(false); closeZoneModals(); closeInfoModals(); renderTopLeaderboard(); }
     }
 
     document.querySelectorAll('.quests-subtab-btn').forEach((btn) => btn.addEventListener('click', () => setQuestsSubtab(btn.dataset.questsTab)));
@@ -2187,6 +2374,13 @@
     document.getElementById('daily-expand-btn')?.addEventListener('click', () => { isDailyExpanded = !isDailyExpanded; renderDailyQuests(); });
     document.getElementById('daily-claim-btn')?.addEventListener('click', claimDailyReward);
     document.querySelectorAll('[data-choice-nft]').forEach((btn) => btn.addEventListener('click', () => pickDay7Nft(btn.dataset.choiceNft)));
+
+    document.getElementById('help-hashrate-btn')?.addEventListener('click', (e) => { e.stopPropagation(); openInfoModal('hashrate'); });
+    document.getElementById('help-coins-btn')?.addEventListener('click', (e) => { e.stopPropagation(); openInfoModal('coins'); });
+    document.getElementById('info-hashrate-close')?.addEventListener('click', closeInfoModals);
+    document.getElementById('info-coins-close')?.addEventListener('click', closeInfoModals);
+    document.getElementById('info-hashrate-modal')?.addEventListener('click', (e) => { if (e.target === e.currentTarget) closeInfoModals(); });
+    document.getElementById('info-coins-modal')?.addEventListener('click', (e) => { if (e.target === e.currentTarget) closeInfoModals(); });
 
     document.getElementById('forge-upgrade-btn')?.addEventListener('click', () => {
       tickMining();
@@ -2236,6 +2430,7 @@
       btn.addEventListener('click', () => {
         const zone = btn.dataset.zone;
         document.querySelectorAll('.scene-hotspot').forEach((el) => el.classList.toggle('active', el === btn));
+        closeInfoModals();
         if (zone === 'trofei') toggleTrophiesDrawer();
         else { toggleTrophiesDrawer(false); openZoneModal(zone); }
         window.dispatchEvent(new CustomEvent('app:zone-open', { detail: { zone } }));
