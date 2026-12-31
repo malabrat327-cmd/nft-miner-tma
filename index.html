@@ -591,7 +591,17 @@
     .scene-hotspot:active { transform: scale(0.95); }
     .scene-hotspot:hover, .scene-hotspot.active { color: #ffe599; border-color: rgba(255, 238, 168, 0.98); }
 
-    .hotspot-sklad { top: 23%; left: 11%; display: inline-flex; flex-direction: column; align-items: center; gap: 2px; }
+    .hotspot-sklad {
+      top: 22.2%;
+      left: 9.5%;
+      padding: 6px 13px;
+      font-size: 14.5px;
+      gap: 3px;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .hotspot-sklad .hotspot-warehouse-bar { height: 5px; }
     .hotspot-warehouse-bar { width: 100%; height: 4px; border-radius: 999px; background: rgba(14, 10, 6, 0.78); border: 1px solid rgba(255, 224, 148, 0.45); overflow: hidden; padding: 0; }
     .hotspot-warehouse-fill { display: block; height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #d88f22, #ffd86b, #fff0b3); box-shadow: 0 0 6px rgba(255, 212, 96, 0.75); transition: width 0.25s ease; }
     .hotspot-trofei { top: 21.5%; left: 49.5%; padding: 6px 13px; font-size: 14.5px; border-color: rgba(255, 230, 148, 0.95); box-shadow: inset 0 0 10px rgba(255, 226, 134, 0.34), 0 4px 18px rgba(0, 0, 0, 0.6), 0 0 18px rgba(255, 214, 98, 0.65); }
@@ -881,16 +891,31 @@
       align-items: center;
       justify-content: space-around;
       gap: 8px;
-      background: linear-gradient(180deg, rgba(22, 18, 14, 0.78), rgba(11, 9, 7, 0.92));
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(226, 190, 122, 0.34);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+      background: linear-gradient(180deg, rgba(22, 18, 14, 0.36), rgba(11, 9, 7, 0.52));
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid rgba(226, 190, 122, 0.22);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
       z-index: 30;
     }
 
     .dock-btn { position: relative; flex: 1; min-width: 0; background: transparent; border: none; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; cursor: pointer; color: #f5e6c8; }
-    .dock-btn img { width: 34px; height: 34px; object-fit: contain; margin-top: -6px; filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.75)); }
+    .dock-btn img {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+      margin-top: -6px;
+      filter:
+        drop-shadow(0 0 7px rgba(255, 212, 102, 0.42))
+        drop-shadow(0 3px 8px rgba(0, 0, 0, 0.65));
+      transition: transform 0.18s ease, filter 0.22s ease;
+    }
+    .dock-btn.active img {
+      transform: translateY(-1px) scale(1.06);
+      filter:
+        drop-shadow(0 0 11px rgba(255, 224, 128, 0.95))
+        drop-shadow(0 0 20px rgba(255, 190, 70, 0.55));
+    }
     .dock-label { font-size: 11px; font-weight: 700; color: #f7ebd2; white-space: nowrap; }
     .dock-btn.active .dock-label { color: #ffe28a; }
   </style>
