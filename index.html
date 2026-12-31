@@ -715,6 +715,18 @@
     .sborka-preview img { width: 100%; height: 100%; object-fit: contain; }
     .sborka-name { font-family: "Cinzel Decorative", "Cormorant Garamond", Georgia, serif; font-size: 18px; font-weight: 900; color: #ffe599; }
     .sborka-desc { font-size: 12px; color: #e2cca0; max-width: 260px; line-height: 1.45; text-align: center; }
+    .sborka-progress-wrap { width: 100%; display: flex; flex-direction: column; gap: 6px; }
+    .sborka-progress-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: "Orbitron", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      color: #ffe599;
+    }
+    .sborka-requirement { font-size: 12px; font-weight: 700; color: #e8d3a6; line-height: 1.4; text-align: center; }
     .sborka-actions { width: 100%; display: flex; gap: 8px; }
 
     .nft-card {
@@ -1482,6 +1494,48 @@
       return { todayKey, todayIdx, lastIdx };
     }
 
+    function getNextLockedNft() {
+      return NFT_TROPHIES.find((item) => !isNftUnlocked(item.id)) || null;
+    }
+
+    function getNftUnlockProgress(nftId) {
+      if (nftId === 'char1') return { pct: 100, text: 'Стартовый трофей открыт' };
+
+      if (nftId === 'char2' || nftId === 'char3') {
+        if (dailyState.day7PickedNft && dailyState.day7PickedNft !== nftId) {
+          return { pct: 100, text: 'На 7-м дне уже выбран второй вариант из пары' };
+        }
+        const cur = Math.min(7, dailyState.streak);
+        return {
+          pct: (cur / 7) * 100,
+          text: `Серия ежедневного входа: ${cur} / 7 дней (выбор 1 из 2)`
+        };
+      }
+
+      if (nftId === 'char4') {
+        const cur = Math.min(20, dailyState.streak);
+        return {
+          pct: (cur / 20) * 100,
+          text: `Серия без пропусков: ${cur} / 20 дней`
+        };
+      }
+
+      return { pct: 0, text: 'Условие добавим позже' };
+    }
+
+    function unlockNftAndAdvance(nftId, sourceLabel = 'Трофей открыт') {
+      const nft = NFT_TROPHIES.find((item) => item.id === nftId);
+      if (!nft) return;
+      if (!ownedNftIds.includes(nftId)) {
+        ownedNftIds.push(nftId);
+        saveOwnedNfts();
+      }
+      renderMiningModals();
+      renderAchievements();
+      setTrofeiTab('owned');
+      showToast(`${sourceLabel}: ${nft.name} добавлен в «Мои НФТ»`);
+    }
+
     function openDay7ChoiceModal() {
       pendingDay7Choice = true;
       document.getElementById('day7-choice-modal')?.classList.add('open');
@@ -1490,16 +1544,11 @@
     function pickDay7Nft(nftId) {
       if (nftId !== 'char2' && nftId !== 'char3') return;
       ownedNftIds = ownedNftIds.filter((id) => id !== 'char2' && id !== 'char3');
-      ownedNftIds.push(nftId);
-      saveOwnedNfts();
       dailyState.day7PickedNft = nftId;
       saveDailyState();
       pendingDay7Choice = false;
       document.getElementById('day7-choice-modal')?.classList.remove('open');
-      const nft = NFT_TROPHIES.find((item) => item.id === nftId);
-      renderTrophies();
-      renderMiningModals();
-      showToast(`Открыт NFT: ${nft ? nft.name : nftId}`);
+      unlockNftAndAdvance(nftId, 'Награда 7-го дня');
     }
 
     function renderDailyQuests(now = Date.now()) {
@@ -1574,8 +1623,7 @@
       renderAchievements();
       if (nextDayNumber === 7 && !dailyState.day7PickedNft) { showToast(`День 7: +${reward} CS. Выберите Фрею или Бьорна!`); openDay7ChoiceModal(); return; }
       if (nextDayNumber === 20) {
-        if (!ownedNftIds.includes('char4')) { ownedNftIds.push('char4'); saveOwnedNfts(); renderTrophies(); }
-        showToast(`День 20 без пропуска: +${reward} CS и открыта Астрид!`);
+        unlockNftAndAdvance('char4', 'День 20 без пропуска');
         return;
       }
       showToast(`Получено +${reward} CS за день ${nextDayNumber}`);
@@ -2018,24 +2066,51 @@
       const grid = document.getElementById('trofei-grid');
       if (!grid) return;
       grid.innerHTML = '';
+
       if (activeTrofeiTab === 'set') {
-        const equipped = NFT_TROPHIES.find((item) => item.id === homeNftId) || NFT_TROPHIES[0];
+        const nextNft = getNextLockedNft();
         const panel = document.createElement('div');
         panel.className = 'sborka-panel';
+
+        if (!nextNft) {
+          panel.innerHTML = `
+            <div class="sborka-name">Все NFT открыты</div>
+            <div class="sborka-desc">Все трофеи уже находятся во вкладке «Мои НФТ».</div>
+            <div class="sborka-actions">
+              <button class="nft-place-btn" id="sborka-owned-btn" type="button">Перейти в Мои НФТ</button>
+            </div>
+          `;
+          grid.appendChild(panel);
+          panel.querySelector('#sborka-owned-btn')?.addEventListener('click', () => setTrofeiTab('owned'));
+          return;
+        }
+
+        const progress = getNftUnlockProgress(nextNft.id);
         panel.innerHTML = `
-          <div class="sborka-preview"><img src="${withAssetVersion(equipped.image)}" alt="${equipped.name}" /></div>
-          <div class="sborka-name">${equipped.name}</div>
-          <div class="sborka-desc">+${equipped.hashrateBonus} H — активен в лагере.</div>
+          <div class="sborka-preview"><img src="${withAssetVersion(nextNft.image)}" alt="${nextNft.name}" /></div>
+          <div class="sborka-name">${nextNft.name}</div>
+          <div class="sborka-desc">+${nextNft.hashrateBonus} H — следующая к открытию</div>
+          <div class="sborka-progress-wrap">
+            <div class="sborka-progress-head">
+              <span>Шкала открывания</span>
+              <span>${Math.round(progress.pct)}%</span>
+            </div>
+            <div class="zone-progress">
+              <div class="zone-progress-fill" style="width: ${progress.pct.toFixed(1)}%;"></div>
+            </div>
+          </div>
+          <div class="sborka-requirement">Что нужно сделать: ${progress.text}</div>
           <div class="sborka-actions">
-            <button class="nft-place-btn" id="sborka-all-btn" type="button">Открыть Все НФТ</button>
-            <button class="nft-place-btn" id="sborka-clear-btn" type="button">Вернуть Рагнара</button>
+            <button class="nft-place-btn" id="sborka-owned-btn" type="button">Мои НФТ</button>
+            <button class="nft-place-btn" id="sborka-all-btn" type="button">Все НФТ</button>
           </div>
         `;
         grid.appendChild(panel);
+        panel.querySelector('#sborka-owned-btn')?.addEventListener('click', () => setTrofeiTab('owned'));
         panel.querySelector('#sborka-all-btn')?.addEventListener('click', () => setTrofeiTab('all'));
-        panel.querySelector('#sborka-clear-btn')?.addEventListener('click', () => setHomeCharacter('', false));
         return;
       }
+
       const list = activeTrofeiTab === 'owned' ? NFT_TROPHIES.filter((item) => isNftUnlocked(item.id)) : NFT_TROPHIES;
       if (!list.length) { grid.innerHTML = '<div class="trofei-empty">У вас пока нет своих НФТ.</div>'; return; }
       list.forEach((item) => renderNftCard(item, grid));
@@ -2167,6 +2242,9 @@
       if (activeTab === 'zadanya') {
         if (activeQuestsTab === 'quests') renderDailyQuests(now);
         else renderAchievements();
+      }
+      if (document.getElementById('trofei-drawer')?.classList.contains('open') && activeTrofeiTab === 'set') {
+        renderTrophies();
       }
     }, 1000);
   </script>
