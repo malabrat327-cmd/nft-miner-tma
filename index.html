@@ -453,7 +453,6 @@
     .daily-day-perk { font-size: 8.5px; font-weight: 800; color: #ffd97d; line-height: 1.15; }
     .daily-day-state { font-size: 9px; font-weight: 800; color: #9e8d71; }
 
-    /* Потухшие рамки без зелёного свечения */
     .daily-day.is-claimed {
       border-color: rgba(145, 134, 114, 0.32);
       background: linear-gradient(180deg, rgba(24, 21, 18, 0.86), rgba(14, 12, 10, 0.96));
@@ -1644,6 +1643,7 @@
     const NFT_RESET_EPOCH_KEY = 'cryptoSecretNftResetEpoch';
     const NFT_RESET_EPOCH_VALUE = '2026-12-31-reset-all-to-dog-v1';
     const STARTER_NFT_ID = 'char1';
+    const PREVIEW_ACTIVE_NFT_IDS = ['char7', 'char8'];
     const MAX_FURNACE_LEVEL = 100;
     const COINS_PER_HASH_PER_HOUR = 53.25;
     const MAX_WAREHOUSE_HOURS = 8;
@@ -1665,7 +1665,9 @@
       { id: 'char3', name: 'Бьорн', image: 'assets/characters/char3.png', hashrateBonus: 5, scale: 0.95, offsetY: 5, lockText: '7-й день чекина (выбор 1 из 2)' },
       { id: 'char4', name: 'Астрид', image: 'assets/characters/char4.png', hashrateBonus: 10, scale: 1.0, offsetY: 0, lockText: '20-й день чекина без пропуска' },
       { id: 'char5', name: 'Сигурд', image: 'assets/characters/char5.png', hashrateBonus: 15, scale: 1.02, offsetY: 0, lockText: 'Условие добавим позже' },
-      { id: 'char6', name: 'Торвальд', image: 'assets/characters/char6.png', hashrateBonus: 20, scale: 1.12, offsetY: 0, lockText: 'Условие добавим позже' }
+      { id: 'char6', name: 'Торвальд', image: 'assets/characters/char6.png', hashrateBonus: 20, scale: 1.12, offsetY: 0, lockText: 'Условие добавим позже' },
+      { id: 'char7', name: 'Инга', image: 'assets/characters/char7.png', hashrateBonus: 30, scale: 1.0, offsetY: 0, lockText: 'Доступно для установки на экран' },
+      { id: 'char8', name: 'Эрик', image: 'assets/characters/char8.png', hashrateBonus: 30, scale: 1.0, offsetY: 0, lockText: 'Доступно для установки на экран' }
     ];
 
     const FURNACE_STAGES = [
@@ -1703,9 +1705,13 @@
       } catch (_) { return [STARTER_NFT_ID]; }
     })();
 
+    function isNftUnlocked(nftId) {
+      return ownedNftIds.includes(nftId) || PREVIEW_ACTIVE_NFT_IDS.includes(nftId);
+    }
+
     let homeNftId = (() => {
       const saved = localStorage.getItem('homeNftId') || STARTER_NFT_ID;
-      return ownedNftIds.includes(saved) ? saved : STARTER_NFT_ID;
+      return NFT_TROPHIES.some((t) => t.id === saved) && isNftUnlocked(saved) ? saved : STARTER_NFT_ID;
     })();
 
     let activeTrofeiTab = 'all';
@@ -1791,7 +1797,6 @@
       }).join('');
     }
 
-    function isNftUnlocked(nftId) { return ownedNftIds.includes(nftId); }
     function saveOwnedNfts() { ownedNftIds = Array.from(new Set([STARTER_NFT_ID, ...ownedNftIds])); localStorage.setItem('ownedNftIds', JSON.stringify(ownedNftIds)); }
     function getDayKey(ms = Date.now()) { const d = new Date(ms); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
     function dayIndexFromKey(dayKey) { const [y, m, d] = String(dayKey || '').split('-').map(Number); return (!y || !m || !d) ? null : Math.floor(Date.UTC(y, m - 1, d) / 86400000); }
@@ -2382,7 +2387,8 @@
       const card = document.createElement('div'); card.className = `nft-card${isEquipped ? ' equipped' : ''}${unlocked ? '' : ' locked'}`;
       const badgeHtml = isEquipped ? '<span class="nft-badge">НА ЭКРАНЕ</span>' : (!unlocked ? '<span class="nft-badge nft-badge--locked">ЗАКРЫТО</span>' : '');
       const btnText = !unlocked ? 'Заблокировано' : (isEquipped ? 'Стоит на экране' : 'На главный экран');
-      card.innerHTML = `<div class="nft-frame"><span class="nft-hash-badge">+${item.hashrateBonus} H</span><img src="${withAssetVersion(item.image)}" alt="${item.name}" loading="lazy" />${badgeHtml}</div><span class="nft-name">${item.name}</span><span class="nft-lock-note">${unlocked ? 'Разблокирован' : item.lockText}</span><button class="nft-place-btn" type="button" ${unlocked ? '' : 'disabled'}>${btnText}</button>`;
+      const statusNote = ownedNftIds.includes(item.id) ? 'Разблокирован' : item.lockText;
+      card.innerHTML = `<div class="nft-frame"><span class="nft-hash-badge">+${item.hashrateBonus} H</span><img src="${withAssetVersion(item.image)}" alt="${item.name}" loading="lazy" />${badgeHtml}</div><span class="nft-name">${item.name}</span><span class="nft-lock-note">${statusNote}</span><button class="nft-place-btn" type="button" ${unlocked ? '' : 'disabled'}>${btnText}</button>`;
       card.querySelector('.nft-place-btn').addEventListener('click', () => setHomeCharacter(item.id, true));
       grid.appendChild(card);
     }
@@ -2404,7 +2410,7 @@
         panel.querySelector('#sborka-all-btn')?.addEventListener('click', () => setTrofeiTab('all'));
         return;
       }
-      const list = activeTrofeiTab === 'owned' ? NFT_TROPHIES.filter((item) => isNftUnlocked(item.id)) : NFT_TROPHIES;
+      const list = activeTrofeiTab === 'owned' ? NFT_TROPHIES.filter((item) => ownedNftIds.includes(item.id)) : NFT_TROPHIES;
       if (!list.length) { grid.innerHTML = '<div class="trofei-empty">У вас пока нет своих НФТ.</div>'; return; }
       list.forEach((item) => renderNftCard(item, grid));
     }
