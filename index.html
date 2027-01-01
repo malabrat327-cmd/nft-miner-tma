@@ -121,12 +121,7 @@
       50% { transform: rotate(9deg); }
     }
 
-    .help-orb-svg {
-      width: 21px;
-      height: 21px;
-      overflow: visible;
-    }
-
+    .help-orb-svg { width: 21px; height: 21px; overflow: visible; }
     .help-orb-q {
       stroke: #241404;
       stroke-width: 1.85;
@@ -137,11 +132,7 @@
       transform-origin: 50% 85%;
       animation: helpQuestionSway 2.4s ease-in-out infinite;
     }
-
-    .help-orb-dot {
-      fill: #241404;
-    }
-
+    .help-orb-dot { fill: #241404; }
     .hud-pill-icon { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; perspective: 160px; }
 
     .info-modal {
@@ -382,26 +373,33 @@
 
     .quests-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .quests-subtitle { font-size: 12.5px; color: #d9c5a2; line-height: 1.4; }
-    .quests-subtabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .quests-subtabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
 
     .quests-subtab-btn {
-      padding: 10px 12px;
+      padding: 11px 8px;
       border-radius: 13px;
-      border: 1px solid rgba(255, 215, 120, 0.32);
-      background: rgba(34, 26, 18, 0.72);
-      color: #e8d3a6;
+      border: 1.5px solid rgba(255, 215, 120, 0.36);
+      background: rgba(34, 26, 18, 0.78);
+      color: #f0deb5;
       font-family: "Cinzel Decorative", "Cormorant Garamond", Georgia, serif;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 900;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.3px;
+      line-height: 1.15;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+      white-space: nowrap;
       cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
+    .quests-subtab-btn:active { transform: scale(0.97); }
+
     .quests-subtab-btn.active {
-      border-color: #ffd76a;
-      background: linear-gradient(180deg, #ffe699, #c89532);
-      color: #1f1407;
-      box-shadow: 0 4px 14px rgba(212, 152, 42, 0.28);
+      border-color: #ffe38a;
+      background: linear-gradient(180deg, #ffe99e, #c89128);
+      color: #1c1104;
+      text-shadow: none;
+      box-shadow: 0 4px 16px rgba(255, 204, 72, 0.38);
     }
 
     .quests-view { display: none; flex-direction: column; gap: 10px; }
@@ -454,9 +452,19 @@
     .daily-day-reward { font-family: "Orbitron", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 10.5px; font-weight: 900; color: #fff2d1; }
     .daily-day-perk { font-size: 8.5px; font-weight: 800; color: #ffd97d; line-height: 1.15; }
     .daily-day-state { font-size: 9px; font-weight: 800; color: #9e8d71; }
-    .daily-day.is-claimed { border-color: rgba(132, 224, 152, 0.65); background: rgba(24, 52, 32, 0.72); }
-    .daily-day.is-claimed .daily-day-state { color: #9df0b0; }
-    .daily-day.is-today { border-color: #ffd76a; background: linear-gradient(180deg, rgba(255, 206, 86, 0.28), rgba(78, 52, 16, 0.92)); box-shadow: 0 0 14px rgba(255, 208, 86, 0.25); }
+
+    .daily-day.is-claimed {
+      border-color: #39ff88;
+      background: linear-gradient(180deg, rgba(16, 78, 40, 0.88), rgba(9, 34, 19, 0.96));
+      box-shadow: 0 0 14px rgba(57, 255, 136, 0.55), inset 0 0 10px rgba(57, 255, 136, 0.25);
+    }
+    .daily-day.is-claimed .daily-day-state { color: #7dffb2; text-shadow: 0 0 8px rgba(57, 255, 136, 0.7); }
+
+    .daily-day.is-today {
+      border-color: #ffd76a;
+      background: linear-gradient(180deg, rgba(255, 206, 86, 0.28), rgba(78, 52, 16, 0.92));
+      box-shadow: 0 0 14px rgba(255, 208, 86, 0.25);
+    }
     .daily-day.is-today .daily-day-state { color: #ffe79e; }
 
     .daily-claim-btn {
@@ -487,37 +495,17 @@
       gap: 9px;
     }
 
-    .social-quest-card.is-claimed { border-color: rgba(132, 224, 152, 0.6); }
-
-    .social-quest-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
+    .social-quest-card.is-claimed {
+      border-color: #39ff88;
+      background: linear-gradient(180deg, rgba(16, 66, 36, 0.88), rgba(9, 28, 17, 0.97));
+      box-shadow: 0 0 18px rgba(57, 255, 136, 0.48), inset 0 0 12px rgba(57, 255, 136, 0.18);
     }
 
-    .social-quest-title {
-      font-family: "Cinzel Decorative", "Cormorant Garamond", Georgia, serif;
-      font-size: 14.5px;
-      font-weight: 900;
-      color: #ffe7a3;
-      line-height: 1.25;
-    }
+    .social-quest-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .social-quest-title { font-family: "Cinzel Decorative", "Cormorant Garamond", Georgia, serif; font-size: 14.5px; font-weight: 900; color: #ffe7a3; line-height: 1.25; }
+    .social-quest-reward { font-family: "Orbitron", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11.5px; font-weight: 900; color: #ffd875; white-space: nowrap; flex-shrink: 0; }
 
-    .social-quest-reward {
-      font-family: "Orbitron", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 11.5px;
-      font-weight: 900;
-      color: #ffd875;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .social-quest-actions {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-    }
+    .social-quest-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 
     .social-quest-btn {
       padding: 10px 11px;
@@ -538,20 +526,9 @@
       font-weight: 900;
     }
 
-    .social-quest-btn:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
-
-    .social-quest-status {
-      font-size: 11px;
-      font-weight: 700;
-      color: #cbb58d;
-    }
-
-    .social-quest-card.is-claimed .social-quest-status {
-      color: #9df0b0;
-    }
+    .social-quest-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .social-quest-status { font-size: 11px; font-weight: 700; color: #cbb58d; }
+    .social-quest-card.is-claimed .social-quest-status { color: #7dffb2; text-shadow: 0 0 8px rgba(57, 255, 136, 0.55); }
 
     .achievements-list { display: flex; flex-direction: column; gap: 9px; }
 
@@ -565,7 +542,12 @@
       gap: 8px;
     }
 
-    .achievement-card.is-claimed { border-color: rgba(132, 224, 152, 0.55); }
+    .achievement-card.is-claimed {
+      border-color: #39ff88;
+      background: linear-gradient(180deg, rgba(16, 66, 36, 0.88), rgba(9, 28, 17, 0.97));
+      box-shadow: 0 0 18px rgba(57, 255, 136, 0.48), inset 0 0 12px rgba(57, 255, 136, 0.18);
+    }
+
     .achievement-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .achievement-title { font-family: "Cinzel Decorative", "Cormorant Garamond", Georgia, serif; font-size: 14.5px; font-weight: 900; color: #ffe7a3; }
     .achievement-reward { font-family: "Orbitron", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11px; font-weight: 800; color: #ffd875; white-space: nowrap; }
@@ -587,6 +569,58 @@
     }
 
     .achievement-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .friends-card {
+      padding: 15px 14px;
+      border-radius: 18px;
+      border: 1.5px solid rgba(235, 194, 112, 0.44);
+      background: linear-gradient(180deg, rgba(38, 29, 20, 0.88), rgba(16, 13, 10, 0.96));
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .friends-title { font-family: "Cinzel Decorative", "Cormorant Garamond", Georgia, serif; font-size: 16px; font-weight: 900; color: #ffe394; }
+    .friends-desc { font-size: 12.5px; color: #dfc89e; line-height: 1.45; }
+
+    .friends-link-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 216, 118, 0.35);
+      background: rgba(14, 11, 8, 0.88);
+    }
+
+    .friends-link-text {
+      flex: 1;
+      min-width: 0;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #ffe8a3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      user-select: text;
+    }
+
+    .friends-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+
+    .friends-stats-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+
+    .friends-stat-box {
+      padding: 11px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 216, 118, 0.28);
+      background: rgba(20, 15, 11, 0.85);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .friends-stat-label { font-size: 11px; color: #cbb58d; font-weight: 700; }
+    .friends-stat-val { font-family: "Orbitron", -apple-system, sans-serif; font-size: 15px; font-weight: 900; color: #ffe7a3; }
 
     .profile-art-wrap { position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; }
     .profile-art-img { width: 100%; height: 100%; object-fit: contain; object-position: center; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65); }
@@ -1330,6 +1364,7 @@
     <div class="quests-subtabs" role="tablist" aria-label="Разделы заданий">
       <button id="subtab-quests-btn" class="quests-subtab-btn active" data-quests-tab="quests" role="tab" aria-selected="true" type="button">Задания</button>
       <button id="subtab-achievements-btn" class="quests-subtab-btn" data-quests-tab="achievements" role="tab" aria-selected="false" type="button">Достижения</button>
+      <button id="subtab-friends-btn" class="quests-subtab-btn" data-quests-tab="friends" role="tab" aria-selected="false" type="button">Друзья</button>
     </div>
 
     <div id="quests-view-main" class="quests-view open">
@@ -1353,6 +1388,34 @@
 
     <div id="quests-view-achievements" class="quests-view">
       <div id="achievements-list" class="achievements-list" aria-label="Список достижений"></div>
+    </div>
+
+    <div id="quests-view-friends" class="quests-view">
+      <div class="friends-card">
+        <div class="friends-title">Приглашай друзей</div>
+        <p class="friends-desc">Делитесь реферальной ссылкой с друзьями. Каждый приглашённый игрок помогает развивать лагерь.</p>
+
+        <div class="friends-link-box">
+          <span id="friends-ref-link" class="friends-link-text">https://t.me/crypto_secret_miner_bot?start=ref_guest</span>
+          <button id="friends-copy-btn" class="profile-ref-copy" type="button">Копировать</button>
+        </div>
+
+        <div class="friends-actions">
+          <button id="friends-share-btn" class="zone-cta-btn" style="padding: 11px 12px; font-size: 13px;" type="button">Пригласить</button>
+          <button id="friends-claim-test-btn" class="social-quest-btn social-quest-btn--verify" type="button">Проверить</button>
+        </div>
+
+        <div class="friends-stats-grid">
+          <div class="friends-stat-box">
+            <span class="friends-stat-label">Друзей</span>
+            <span id="friends-count-val" class="friends-stat-val">0</span>
+          </div>
+          <div class="friends-stat-box">
+            <span class="friends-stat-label">Бонус за друга</span>
+            <span class="friends-stat-val">+500 CS</span>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1529,20 +1592,8 @@
     const tg = window.Telegram && window.Telegram.WebApp;
 
     const SOCIAL_QUESTS = [
-      {
-        id: 'official_channel',
-        title: 'Официальный канал',
-        url: 'https://t.me/bratmala1',
-        reward: 2000,
-        hint: 'Подпишитесь на канал, затем нажмите «Проверить»'
-      },
-      {
-        id: 'community_chat',
-        title: 'Чат сообщества',
-        url: 'https://t.me/+l2KmlWtLNOtmMDcy',
-        reward: 2000,
-        hint: 'Вступите в чат, затем нажмите «Проверить»'
-      }
+      { id: 'official_channel', title: 'Официальный канал', url: 'https://t.me/bratmala1', reward: 2000, hint: 'Подпишитесь на канал, затем нажмите «Проверить»' },
+      { id: 'community_chat', title: 'Чат сообщества', url: 'https://t.me/+l2KmlWtLNOtmMDcy', reward: 2000, hint: 'Вступите в чат, затем нажмите «Проверить»' }
     ];
 
     const NFT_TROPHIES = [
@@ -1563,10 +1614,7 @@
       { level: 100, title: 'Горн Вальхаллы', icon: '⚡', image: 'assets/stage100.png' }
     ];
 
-    const CRAFT_MINUTES_EARLY = {
-      1: 5, 2: 7, 3: 10, 4: 15, 5: 20,
-      6: 30, 7: 40, 8: 55, 9: 75, 10: 120
-    };
+    const CRAFT_MINUTES_EARLY = { 1: 5, 2: 7, 3: 10, 4: 15, 5: 20, 6: 30, 7: 40, 8: 55, 9: 75, 10: 120 };
 
     localStorage.removeItem('tonWalletAddress');
     localStorage.removeItem(LEGACY_MINING_STORAGE_KEY);
@@ -1587,13 +1635,9 @@
     let ownedNftIds = (() => {
       try {
         const parsed = JSON.parse(localStorage.getItem('ownedNftIds') || '[]');
-        const valid = Array.isArray(parsed)
-          ? parsed.filter((id) => NFT_TROPHIES.some((t) => t.id === id))
-          : [];
+        const valid = Array.isArray(parsed) ? parsed.filter((id) => NFT_TROPHIES.some((t) => t.id === id)) : [];
         return Array.from(new Set([STARTER_NFT_ID, ...valid]));
-      } catch (_) {
-        return [STARTER_NFT_ID];
-      }
+      } catch (_) { return [STARTER_NFT_ID]; }
     })();
 
     let homeNftId = (() => {
@@ -1609,6 +1653,7 @@
     let currentReferralLink = '';
     let isDailyExpanded = false;
     let pendingDay7Choice = false;
+    let friendsInvitedCount = Number(localStorage.getItem('cryptoSecretFriendsCount') || '0') || 0;
 
     function loadSocialQuestsState() {
       const defaults = { opened: {}, claimed: {} };
@@ -1635,11 +1680,8 @@
       if (!quest) return;
       socialQuestsState.opened[questId] = Date.now();
       saveSocialQuestsState();
-      if (tg && typeof tg.openTelegramLink === 'function') {
-        tg.openTelegramLink(quest.url);
-      } else {
-        window.open(quest.url, '_blank', 'noopener,noreferrer');
-      }
+      if (tg && typeof tg.openTelegramLink === 'function') tg.openTelegramLink(quest.url);
+      else window.open(quest.url, '_blank', 'noopener,noreferrer');
       renderSocialQuests();
       showToast('Перейдите по ссылке и нажмите «Проверить»');
     }
@@ -1647,20 +1689,11 @@
     function verifySocialQuest(questId) {
       const quest = SOCIAL_QUESTS.find((q) => q.id === questId);
       if (!quest) return;
-      if (socialQuestsState.claimed[questId]) {
-        showToast('Награда за это задание уже получена');
-        return;
-      }
+      if (socialQuestsState.claimed[questId]) { showToast('Награда за это задание уже получена'); return; }
       const openedAt = Number(socialQuestsState.opened[questId] || 0);
-      if (!openedAt) {
-        showToast('Сначала откройте ссылку и подпишитесь');
-        return;
-      }
+      if (!openedAt) { showToast('Сначала откройте ссылку и подпишитесь'); return; }
       const elapsedSec = Math.floor((Date.now() - openedAt) / 1000);
-      if (elapsedSec < 3) {
-        showToast(`Подождите ещё ${3 - elapsedSec} сек. после перехода`);
-        return;
-      }
+      if (elapsedSec < 3) { showToast(`Подождите ещё ${3 - elapsedSec} сек. после перехода`); return; }
       socialQuestsState.claimed[questId] = Date.now();
       saveSocialQuestsState();
       miningState.coins += quest.reward;
@@ -1679,10 +1712,7 @@
         const isClaimed = Boolean(socialQuestsState.claimed[quest.id]);
         const openedAt = Number(socialQuestsState.opened[quest.id] || 0);
         const canVerify = !isClaimed && openedAt > 0 && (now - openedAt) >= 3000;
-        const statusText = isClaimed
-          ? 'Выполнено · Награда начислена'
-          : quest.hint;
-
+        const statusText = isClaimed ? 'Выполнено · Награда начислена' : quest.hint;
         return `
           <div class="social-quest-card${isClaimed ? ' is-claimed' : ''}">
             <div class="social-quest-top">
@@ -1701,33 +1731,11 @@
       }).join('');
     }
 
-    function isNftUnlocked(nftId) {
-      return ownedNftIds.includes(nftId);
-    }
-
-    function saveOwnedNfts() {
-      ownedNftIds = Array.from(new Set([STARTER_NFT_ID, ...ownedNftIds]));
-      localStorage.setItem('ownedNftIds', JSON.stringify(ownedNftIds));
-    }
-
-    function getDayKey(ms = Date.now()) {
-      const d = new Date(ms);
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, '0');
-      const day = String(d.getDate()).padStart(2, '0');
-      return `${y}-${m}-${day}`;
-    }
-
-    function dayIndexFromKey(dayKey) {
-      const [y, m, d] = String(dayKey || '').split('-').map(Number);
-      if (!y || !m || !d) return null;
-      return Math.floor(Date.UTC(y, m - 1, d) / 86400000);
-    }
-
-    function getDailyReward(dayNumber) {
-      const day = Math.min(DAILY_DAYS_COUNT, Math.max(1, Number(dayNumber) || 1));
-      return day * 5;
-    }
+    function isNftUnlocked(nftId) { return ownedNftIds.includes(nftId); }
+    function saveOwnedNfts() { ownedNftIds = Array.from(new Set([STARTER_NFT_ID, ...ownedNftIds])); localStorage.setItem('ownedNftIds', JSON.stringify(ownedNftIds)); }
+    function getDayKey(ms = Date.now()) { const d = new Date(ms); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+    function dayIndexFromKey(dayKey) { const [y, m, d] = String(dayKey || '').split('-').map(Number); return (!y || !m || !d) ? null : Math.floor(Date.UTC(y, m - 1, d) / 86400000); }
+    function getDailyReward(dayNumber) { return Math.min(DAILY_DAYS_COUNT, Math.max(1, Number(dayNumber) || 1)) * 5; }
 
     function loadDailyState() {
       const defaults = { streak: 0, lastClaimDayKey: null, claimedDays: [], day7PickedNft: null };
@@ -1746,39 +1754,13 @@
     }
 
     let dailyState = loadDailyState();
-
-    function saveDailyState() {
-      localStorage.setItem(DAILY_STORAGE_KEY, JSON.stringify(dailyState));
-    }
-
-    function loadClaimedAchievements() {
-      try {
-        const parsed = JSON.parse(localStorage.getItem(ACHIEVEMENTS_STORAGE_KEY) || '[]');
-        return Array.isArray(parsed) ? parsed.map(String) : [];
-      } catch (_) {
-        return [];
-      }
-    }
-
+    function saveDailyState() { localStorage.setItem(DAILY_STORAGE_KEY, JSON.stringify(dailyState)); }
+    function loadClaimedAchievements() { try { const p = JSON.parse(localStorage.getItem(ACHIEVEMENTS_STORAGE_KEY) || '[]'); return Array.isArray(p) ? p.map(String) : []; } catch (_) { return []; } }
     let claimedAchievementIds = loadClaimedAchievements();
-
-    function saveClaimedAchievements() {
-      localStorage.setItem(ACHIEVEMENTS_STORAGE_KEY, JSON.stringify(claimedAchievementIds));
-    }
+    function saveClaimedAchievements() { localStorage.setItem(ACHIEVEMENTS_STORAGE_KEY, JSON.stringify(claimedAchievementIds)); }
 
     function createFreshMiningState(now = Date.now()) {
-      return {
-        coins: 0,
-        furnaceLevel: 1,
-        maxFurnaceLevel: MAX_FURNACE_LEVEL,
-        warehouseLevel: 1,
-        warehouseUpgrades: 0,
-        storedCoins: 0,
-        lastTickAt: now,
-        craftTargetLevel: null,
-        craftEndsAt: 0,
-        craftDurationMs: 0
-      };
+      return { coins: 0, furnaceLevel: 1, maxFurnaceLevel: MAX_FURNACE_LEVEL, warehouseLevel: 1, warehouseUpgrades: 0, storedCoins: 0, lastTickAt: now, craftTargetLevel: null, craftEndsAt: 0, craftDurationMs: 0 };
     }
 
     function loadMiningState() {
@@ -1787,8 +1769,7 @@
         const saved = JSON.parse(localStorage.getItem(MINING_STORAGE_KEY) || 'null');
         if (saved && typeof saved === 'object') {
           return {
-            ...defaults,
-            ...saved,
+            ...defaults, ...saved,
             coins: Math.max(0, Number(saved.coins) || 0),
             furnaceLevel: Math.min(MAX_FURNACE_LEVEL, Math.max(1, Number(saved.furnaceLevel) || 1)),
             maxFurnaceLevel: MAX_FURNACE_LEVEL,
@@ -1803,10 +1784,7 @@
     }
 
     let miningState = loadMiningState();
-
-    function saveMiningState() {
-      localStorage.setItem(MINING_STORAGE_KEY, JSON.stringify(miningState));
-    }
+    function saveMiningState() { localStorage.setItem(MINING_STORAGE_KEY, JSON.stringify(miningState)); }
 
     const ACHIEVEMENTS = [
       { id: 'streak_7', title: 'Путь воина · 7 дней', desc: 'Дойдите до 7-го дня ежедневного чекина и выберите Фрею или Бьорна.', reward: 150, target: 7, metric: () => dailyState.streak },
@@ -1817,16 +1795,39 @@
     ];
 
     function setQuestsSubtab(tab) {
-      activeQuestsTab = tab === 'achievements' ? 'achievements' : 'quests';
+      activeQuestsTab = tab === 'achievements' ? 'achievements' : (tab === 'friends' ? 'friends' : 'quests');
       const isQuests = activeQuestsTab === 'quests';
+      const isAchievements = activeQuestsTab === 'achievements';
+      const isFriends = activeQuestsTab === 'friends';
+
       document.getElementById('subtab-quests-btn')?.classList.toggle('active', isQuests);
       document.getElementById('subtab-quests-btn')?.setAttribute('aria-selected', String(isQuests));
-      document.getElementById('subtab-achievements-btn')?.classList.toggle('active', !isQuests);
-      document.getElementById('subtab-achievements-btn')?.setAttribute('aria-selected', String(!isQuests));
+      document.getElementById('subtab-achievements-btn')?.classList.toggle('active', isAchievements);
+      document.getElementById('subtab-achievements-btn')?.setAttribute('aria-selected', String(isAchievements));
+      document.getElementById('subtab-friends-btn')?.classList.toggle('active', isFriends);
+      document.getElementById('subtab-friends-btn')?.setAttribute('aria-selected', String(isFriends));
+
       document.getElementById('quests-view-main')?.classList.toggle('open', isQuests);
-      document.getElementById('quests-view-achievements')?.classList.toggle('open', !isQuests);
+      document.getElementById('quests-view-achievements')?.classList.toggle('open', isAchievements);
+      document.getElementById('quests-view-friends')?.classList.toggle('open', isFriends);
+
       if (isQuests) { renderDailyQuests(); renderSocialQuests(); }
-      else renderAchievements();
+      else if (isAchievements) renderAchievements();
+      else renderFriendsTab();
+    }
+
+    function renderFriendsTab() {
+      const linkEl = document.getElementById('friends-ref-link');
+      const countEl = document.getElementById('friends-count-val');
+      if (linkEl) linkEl.textContent = currentReferralLink || `https://t.me/${BOT_USERNAME}?start=ref_guest`;
+      if (countEl) countEl.textContent = String(friendsInvitedCount);
+    }
+
+    function shareReferralInvite() {
+      const url = currentReferralLink || `https://t.me/${BOT_USERNAME}?start=ref_guest`;
+      const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent('Заходи в NFT Miner — качай горн и собирай CS!')}`;
+      if (tg && typeof tg.openTelegramLink === 'function') tg.openTelegramLink(shareUrl);
+      else window.open(shareUrl, '_blank', 'noopener,noreferrer');
     }
 
     function renderAchievements() {
@@ -1875,67 +1876,42 @@
       const todayIdx = dayIndexFromKey(todayKey);
       const lastIdx = dayIndexFromKey(dailyState.lastClaimDayKey);
       if (lastIdx !== null && todayIdx !== null && todayIdx - lastIdx > 1 && dailyState.streak > 0) {
-        dailyState.streak = 0;
-        dailyState.claimedDays = [];
-        saveDailyState();
+        dailyState.streak = 0; dailyState.claimedDays = []; saveDailyState();
         if (notifyReset) showToast('День пропущен — серия сброшена (нужен 20-й день без пропуска для Астрид)');
       }
       return { todayKey, todayIdx, lastIdx };
     }
 
-    function getNextLockedNft() {
-      return NFT_TROPHIES.find((item) => !isNftUnlocked(item.id)) || null;
-    }
+    function getNextLockedNft() { return NFT_TROPHIES.find((item) => !isNftUnlocked(item.id)) || null; }
 
     function getNftUnlockProgress(nftId) {
       if (nftId === 'char1') return { pct: 100, text: 'Стартовый трофей открыт' };
-
       if (nftId === 'char2' || nftId === 'char3') {
-        if (dailyState.day7PickedNft && dailyState.day7PickedNft !== nftId) {
-          return { pct: 100, text: 'На 7-м дне уже выбран второй вариант из пары' };
-        }
+        if (dailyState.day7PickedNft && dailyState.day7PickedNft !== nftId) return { pct: 100, text: 'На 7-м дне уже выбран второй вариант из пары' };
         const cur = Math.min(7, dailyState.streak);
-        return {
-          pct: (cur / 7) * 100,
-          text: `Серия ежедневного входа: ${cur} / 7 дней (выбор 1 из 2)`
-        };
+        return { pct: (cur / 7) * 100, text: `Серия ежедневного входа: ${cur} / 7 дней (выбор 1 из 2)` };
       }
-
       if (nftId === 'char4') {
         const cur = Math.min(20, dailyState.streak);
-        return {
-          pct: (cur / 20) * 100,
-          text: `Серия без пропусков: ${cur} / 20 дней`
-        };
+        return { pct: (cur / 20) * 100, text: `Серия без пропусков: ${cur} / 20 дней` };
       }
-
       return { pct: 0, text: 'Условие добавим позже' };
     }
 
     function unlockNftAndAdvance(nftId, sourceLabel = 'Трофей открыт') {
       const nft = NFT_TROPHIES.find((item) => item.id === nftId);
       if (!nft) return;
-      if (!ownedNftIds.includes(nftId)) {
-        ownedNftIds.push(nftId);
-        saveOwnedNfts();
-      }
-      renderMiningModals();
-      renderAchievements();
-      setTrofeiTab('owned');
+      if (!ownedNftIds.includes(nftId)) { ownedNftIds.push(nftId); saveOwnedNfts(); }
+      renderMiningModals(); renderAchievements(); setTrofeiTab('owned');
       showToast(`${sourceLabel}: ${nft.name} добавлен в «Мои НФТ»`);
     }
 
-    function openDay7ChoiceModal() {
-      pendingDay7Choice = true;
-      document.getElementById('day7-choice-modal')?.classList.add('open');
-    }
+    function openDay7ChoiceModal() { pendingDay7Choice = true; document.getElementById('day7-choice-modal')?.classList.add('open'); }
 
     function pickDay7Nft(nftId) {
       if (nftId !== 'char2' && nftId !== 'char3') return;
       ownedNftIds = ownedNftIds.filter((id) => id !== 'char2' && id !== 'char3');
-      dailyState.day7PickedNft = nftId;
-      saveDailyState();
-      pendingDay7Choice = false;
+      dailyState.day7PickedNft = nftId; saveDailyState(); pendingDay7Choice = false;
       document.getElementById('day7-choice-modal')?.classList.remove('open');
       unlockNftAndAdvance(nftId, 'Награда 7-го дня');
     }
@@ -1949,15 +1925,11 @@
       if (!grid) return;
 
       const claimedToday = dailyState.lastClaimDayKey === todayKey;
-      const nextDayNumber = claimedToday
-        ? Math.min(DAILY_DAYS_COUNT, Math.max(1, dailyState.streak))
-        : (dailyState.streak >= DAILY_DAYS_COUNT ? 1 : dailyState.streak + 1);
-
+      const nextDayNumber = claimedToday ? Math.min(DAILY_DAYS_COUNT, Math.max(1, dailyState.streak)) : (dailyState.streak >= DAILY_DAYS_COUNT ? 1 : dailyState.streak + 1);
       if (meta) meta.textContent = `Серия: ${dailyState.streak} / ${DAILY_DAYS_COUNT} дней · Сегодня: ${getDailyReward(nextDayNumber)} CS`;
       if (expandBtn) expandBtn.textContent = isDailyExpanded ? 'Свернуть (5 дн.)' : 'Развернуть 30 дней';
 
-      let startDay = 1;
-      let endDay = 5;
+      let startDay = 1, endDay = 5;
       if (isDailyExpanded) { startDay = 1; endDay = DAILY_DAYS_COUNT; }
       else {
         const anchor = claimedToday ? Math.max(1, dailyState.streak) : nextDayNumber;
@@ -1984,11 +1956,7 @@
       grid.innerHTML = cards.join('');
 
       if (claimBtn) {
-        if (pendingDay7Choice && !dailyState.day7PickedNft) {
-          claimBtn.disabled = false;
-          claimBtn.textContent = 'Выбрать NFT за 7-й день (Фрея / Бьорн)';
-          return;
-        }
+        if (pendingDay7Choice && !dailyState.day7PickedNft) { claimBtn.disabled = false; claimBtn.textContent = 'Выбрать NFT за 7-й день (Фрея / Бьорн)'; return; }
         claimBtn.disabled = claimedToday;
         claimBtn.textContent = claimedToday ? 'Награда за сегодня получена' : `Забрать +${getDailyReward(nextDayNumber)} CS (День ${nextDayNumber})`;
       }
@@ -2001,20 +1969,12 @@
       if (dailyState.lastClaimDayKey === todayKey) { showToast('Награда за сегодня уже получена'); return; }
       const nextDayNumber = dailyState.streak >= DAILY_DAYS_COUNT ? 1 : dailyState.streak + 1;
       const reward = getDailyReward(nextDayNumber);
-      dailyState.streak = nextDayNumber;
-      dailyState.lastClaimDayKey = todayKey;
+      dailyState.streak = nextDayNumber; dailyState.lastClaimDayKey = todayKey;
       dailyState.claimedDays = nextDayNumber === 1 ? [1] : Array.from(new Set([...dailyState.claimedDays, nextDayNumber]));
-      saveDailyState();
-      miningState.coins += reward;
-      saveMiningState();
-      renderMiningModals(now);
-      renderDailyQuests(now);
-      renderAchievements();
+      saveDailyState(); miningState.coins += reward; saveMiningState();
+      renderMiningModals(now); renderDailyQuests(now); renderAchievements();
       if (nextDayNumber === 7 && !dailyState.day7PickedNft) { showToast(`День 7: +${reward} CS. Выберите Фрею или Бьорна!`); openDay7ChoiceModal(); return; }
-      if (nextDayNumber === 20) {
-        unlockNftAndAdvance('char4', 'День 20 без пропуска');
-        return;
-      }
+      if (nextDayNumber === 20) { unlockNftAndAdvance('char4', 'День 20 без пропуска'); return; }
       showToast(`Получено +${reward} CS за день ${nextDayNumber}`);
     }
 
@@ -2026,18 +1986,13 @@
 
     function getBaseFurnaceHashrate(level = miningState.furnaceLevel) {
       const lvl = Math.max(1, Number(level) || 1);
-      const ratioAt50 = Math.pow(100, 1 / 49);
-      return Number(Math.pow(ratioAt50, lvl - 1).toFixed(1));
+      return Number(Math.pow(Math.pow(100, 1 / 49), lvl - 1).toFixed(1));
     }
 
-    function getHashrate(level = miningState.furnaceLevel) {
-      return Number((getBaseFurnaceHashrate(level) + getEquippedNftBonus()).toFixed(1));
-    }
-
+    function getHashrate(level = miningState.furnaceLevel) { return Number((getBaseFurnaceHashrate(level) + getEquippedNftBonus()).toFixed(1)); }
     function getCoinsPerHour(level = miningState.furnaceLevel) { return getHashrate(level) * COINS_PER_HASH_PER_HOUR; }
     function getWarehouseCapacityHours(warehouseUpgrades = miningState.warehouseUpgrades) {
-      const bonusHours = Math.max(0, Number(warehouseUpgrades) || 0) * WAREHOUSE_UPGRADE_STEP_HOURS;
-      return Math.min(MAX_WAREHOUSE_HOURS, Math.max(BASE_WAREHOUSE_HOURS, BASE_WAREHOUSE_HOURS + bonusHours));
+      return Math.min(MAX_WAREHOUSE_HOURS, Math.max(BASE_WAREHOUSE_HOURS, BASE_WAREHOUSE_HOURS + Math.max(0, Number(warehouseUpgrades) || 0) * WAREHOUSE_UPGRADE_STEP_HOURS));
     }
     function getWarehouseUpgradeCost(warehouseUpgrades = miningState.warehouseUpgrades) { return Math.round(100 * Math.pow(1.35, Math.max(0, Number(warehouseUpgrades) || 0))); }
     function getWarehouseCapacity(level = miningState.furnaceLevel) { return Math.max(1, Math.round(getCoinsPerHour(level) * getWarehouseCapacityHours(miningState.warehouseUpgrades))); }
@@ -2050,19 +2005,14 @@
     }
     function getCraftDurationMs(targetLevel) { return getCraftDurationMinutes(targetLevel) * 60 * 1000; }
     function getFurnaceStage(level = miningState.furnaceLevel) {
-      let current = FURNACE_STAGES[0];
-      let next = null;
-      for (let i = 0; i < FURNACE_STAGES.length; i += 1) {
-        if (level >= FURNACE_STAGES[i].level) { current = FURNACE_STAGES[i]; next = FURNACE_STAGES[i + 1] || null; }
-      }
+      let current = FURNACE_STAGES[0], next = null;
+      for (let i = 0; i < FURNACE_STAGES.length; i += 1) { if (level >= FURNACE_STAGES[i].level) { current = FURNACE_STAGES[i]; next = FURNACE_STAGES[i + 1] || null; } }
       return { current, next };
     }
     function withAssetVersion(url) { return `${url}${url.includes('?') ? '&' : '?'}v=${ASSET_VERSION}`; }
     function formatDuration(ms) {
       const totalSec = Math.max(0, Math.floor(ms / 1000));
-      const h = Math.floor(totalSec / 3600);
-      const m = Math.floor((totalSec % 3600) / 60);
-      const s = totalSec % 60;
+      const h = Math.floor(totalSec / 3600), m = Math.floor((totalSec % 3600) / 60), s = totalSec % 60;
       return h > 0 ? `${h} ч ${String(m).padStart(2, '0')} мин` : `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
     }
     function formatClock(ms) {
@@ -2087,48 +2037,27 @@
       if (miningState.craftTargetLevel && miningState.craftEndsAt && now >= miningState.craftEndsAt) {
         miningState.furnaceLevel = Math.min(miningState.maxFurnaceLevel, miningState.craftTargetLevel);
         miningState.craftTargetLevel = null; miningState.craftEndsAt = 0; miningState.craftDurationMs = 0;
-        stateChanged = true;
-        showToast(`Горн улучшен до ур. ${miningState.furnaceLevel}`);
+        stateChanged = true; showToast(`Горн улучшен до ур. ${miningState.furnaceLevel}`);
       }
-      const capacity = getWarehouseCapacity();
-      const ratePerMs = getCoinsPerHour() / 3600000;
-      if (miningState.storedCoins < capacity && elapsedMs > 0) {
-        miningState.storedCoins = Math.min(capacity, miningState.storedCoins + elapsedMs * ratePerMs);
-        stateChanged = true;
-      }
+      const capacity = getWarehouseCapacity(), ratePerMs = getCoinsPerHour() / 3600000;
+      if (miningState.storedCoins < capacity && elapsedMs > 0) { miningState.storedCoins = Math.min(capacity, miningState.storedCoins + elapsedMs * ratePerMs); stateChanged = true; }
       if (stateChanged) saveMiningState();
       renderMiningModals(now);
     }
 
     function renderMiningModals(now = Date.now()) {
-      const coinsFloor = Math.floor(miningState.coins);
-      const coinsText = coinsFloor.toLocaleString('ru-RU');
-      const hashrate = getHashrate();
-      const hashrateText = `${hashrate.toFixed(1)} H`;
-      const baseHashrate = getBaseFurnaceHashrate();
-      const nftBonus = getEquippedNftBonus();
+      const coinsFloor = Math.floor(miningState.coins), coinsText = coinsFloor.toLocaleString('ru-RU');
+      const hashrate = getHashrate(), hashrateText = `${hashrate.toFixed(1)} H`;
+      const baseHashrate = getBaseFurnaceHashrate(), nftBonus = getEquippedNftBonus();
       const equippedNft = NFT_TROPHIES.find((item) => item.id === homeNftId) || NFT_TROPHIES[0];
-      const capacityHours = getWarehouseCapacityHours();
-      const capacity = getWarehouseCapacity();
-      const ratePerHour = getCoinsPerHour();
-      const rateText = `${Math.round(ratePerHour).toLocaleString('ru-RU')} в час`;
+      const capacityHours = getWarehouseCapacityHours(), capacity = getWarehouseCapacity();
+      const ratePerHour = getCoinsPerHour(), rateText = `${Math.round(ratePerHour).toLocaleString('ru-RU')} в час`;
       const { current, next } = getFurnaceStage();
 
-      const hudHashrate = document.getElementById('hud-hashrate');
-      const hudCoins = document.getElementById('hud-coins');
-      const profileHashrate = document.getElementById('profile-hashrate');
-      const profileCoins = document.getElementById('profile-coins');
-      if (hudHashrate) hudHashrate.textContent = hashrateText;
-      if (hudCoins) hudCoins.textContent = coinsText;
-      if (profileHashrate) profileHashrate.textContent = hashrateText;
-      if (profileCoins) profileCoins.textContent = coinsText;
+      ['hud-hashrate', 'profile-hashrate'].forEach((id) => { const el = document.getElementById(id); if (el) el.textContent = hashrateText; });
+      ['hud-coins', 'profile-coins'].forEach((id) => { const el = document.getElementById(id); if (el) el.textContent = coinsText; });
 
-      const hrLvlEl = document.getElementById('info-hr-furnace-lvl');
-      const hrBaseEl = document.getElementById('info-hr-base');
-      const hrNftNameEl = document.getElementById('info-hr-nft-name');
-      const hrNftEl = document.getElementById('info-hr-nft');
-      const hrTotalEl = document.getElementById('info-hr-total');
-      const hrRateEl = document.getElementById('info-hr-rate');
+      const hrLvlEl = document.getElementById('info-hr-furnace-lvl'), hrBaseEl = document.getElementById('info-hr-base'), hrNftNameEl = document.getElementById('info-hr-nft-name'), hrNftEl = document.getElementById('info-hr-nft'), hrTotalEl = document.getElementById('info-hr-total'), hrRateEl = document.getElementById('info-hr-rate');
       if (hrLvlEl) hrLvlEl.textContent = String(miningState.furnaceLevel);
       if (hrBaseEl) hrBaseEl.textContent = `${baseHashrate.toFixed(1)} H`;
       if (hrNftNameEl) hrNftNameEl.textContent = equippedNft.name;
@@ -2137,30 +2066,15 @@
       if (hrRateEl) hrRateEl.textContent = rateText;
 
       renderFurnaceArt(current);
-      const forgeName = document.getElementById('forge-furnace-name');
-      const forgeMeta = document.getElementById('forge-furnace-meta');
-      const forgeNext = document.getElementById('forge-next-stage');
-      const forgeStageFill = document.getElementById('forge-stage-fill');
-      const forgeCraftLabel = document.getElementById('forge-craft-label');
-      const forgeCraftTimer = document.getElementById('forge-craft-timer');
-      const forgeCraftFill = document.getElementById('forge-craft-fill');
-      const forgeUpgradeBtn = document.getElementById('forge-upgrade-btn');
-      const forgeHotspot = document.getElementById('hotspot-kuznya');
-      const forgeHotspotTimer = document.getElementById('hotspot-forge-timer');
-
+      const forgeName = document.getElementById('forge-furnace-name'), forgeMeta = document.getElementById('forge-furnace-meta'), forgeNext = document.getElementById('forge-next-stage'), forgeStageFill = document.getElementById('forge-stage-fill'), forgeCraftLabel = document.getElementById('forge-craft-label'), forgeCraftTimer = document.getElementById('forge-craft-timer'), forgeCraftFill = document.getElementById('forge-craft-fill'), forgeUpgradeBtn = document.getElementById('forge-upgrade-btn'), forgeHotspot = document.getElementById('hotspot-kuznya'), forgeHotspotTimer = document.getElementById('hotspot-forge-timer');
       if (forgeName) forgeName.textContent = current.title;
       if (forgeMeta) forgeMeta.textContent = `Уровень ${miningState.furnaceLevel} из ${miningState.maxFurnaceLevel} · ${hashrateText}`;
       if (forgeNext) forgeNext.textContent = next ? `До «${next.title}» — ур. ${next.level}` : 'Достигнут максимальный этап горна';
       if (forgeStageFill) forgeStageFill.style.width = `${Math.min(100, (miningState.furnaceLevel / miningState.maxFurnaceLevel) * 100)}%`;
 
-      const isCrafting = Boolean(miningState.craftTargetLevel && miningState.craftEndsAt > now);
-      const nextLevel = Math.min(miningState.maxFurnaceLevel, miningState.furnaceLevel + 1);
-      const upgradeCost = getFurnaceUpgradeCost();
-
+      const isCrafting = Boolean(miningState.craftTargetLevel && miningState.craftEndsAt > now), nextLevel = Math.min(miningState.maxFurnaceLevel, miningState.furnaceLevel + 1), upgradeCost = getFurnaceUpgradeCost();
       if (isCrafting) {
-        const remMs = Math.max(0, miningState.craftEndsAt - now);
-        const clockText = formatClock(remMs);
-        const total = Math.max(1, miningState.craftDurationMs || remMs);
+        const remMs = Math.max(0, miningState.craftEndsAt - now), clockText = formatClock(remMs), total = Math.max(1, miningState.craftDurationMs || remMs);
         if (forgeCraftLabel) forgeCraftLabel.textContent = `Куётся уровень ${miningState.craftTargetLevel}`;
         if (forgeCraftTimer) forgeCraftTimer.textContent = clockText;
         if (forgeCraftFill) forgeCraftFill.style.width = `${Math.min(100, Math.max(0, ((total - remMs) / total) * 100))}%`;
@@ -2171,11 +2085,7 @@
         if (forgeCraftLabel) forgeCraftLabel.textContent = `Следующий уровень ${nextLevel}`;
         if (forgeCraftTimer) forgeCraftTimer.textContent = formatClock(getCraftDurationMs(nextLevel));
         if (forgeCraftFill) forgeCraftFill.style.width = '0%';
-        if (forgeUpgradeBtn) {
-          const isMax = miningState.furnaceLevel >= miningState.maxFurnaceLevel;
-          forgeUpgradeBtn.disabled = isMax || miningState.coins < upgradeCost;
-          forgeUpgradeBtn.textContent = isMax ? 'МАКС. УРОВЕНЬ' : `УЛУЧШИТЬ · ${upgradeCost.toLocaleString('ru-RU')}`;
-        }
+        if (forgeUpgradeBtn) { const isMax = miningState.furnaceLevel >= miningState.maxFurnaceLevel; forgeUpgradeBtn.disabled = isMax || miningState.coins < upgradeCost; forgeUpgradeBtn.textContent = isMax ? 'МАКС. УРОВЕНЬ' : `УЛУЧШИТЬ · ${upgradeCost.toLocaleString('ru-RU')}`; }
         if (forgeHotspot) { forgeHotspot.classList.remove('crafting', 'is-active'); forgeHotspot.classList.toggle('is-idle', miningState.furnaceLevel < miningState.maxFurnaceLevel); }
         if (forgeHotspotTimer) forgeHotspotTimer.textContent = '00:00:00';
       }
@@ -2184,33 +2094,15 @@
       if (tiersEl) {
         tiersEl.innerHTML = FURNACE_STAGES.map((stage, idx) => {
           const nextStageLevel = FURNACE_STAGES[idx + 1]?.level ?? (miningState.maxFurnaceLevel + 1);
-          const reached = miningState.furnaceLevel >= stage.level;
-          const isCurrent = miningState.furnaceLevel >= stage.level && miningState.furnaceLevel < nextStageLevel;
+          const reached = miningState.furnaceLevel >= stage.level, isCurrent = miningState.furnaceLevel >= stage.level && miningState.furnaceLevel < nextStageLevel;
           return `<div class="forge-tier${reached ? ' reached' : ''}${isCurrent ? ' current' : ''}"><img src="${withAssetVersion(stage.image)}" alt="${stage.title}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'), { textContent: '${stage.icon}' }))" /><span>${stage.level}</span></div>`;
         }).join('');
       }
 
-      const whLevel = document.getElementById('warehouse-level');
-      const whFill = document.getElementById('warehouse-fill');
-      const whHotspot = document.getElementById('hotspot-sklad');
-      const whHotspotFill = document.getElementById('hotspot-warehouse-fill');
-      const whEta = document.getElementById('warehouse-eta');
-      const whCollect = document.getElementById('warehouse-collect-btn');
-      const whHoursBadge = document.getElementById('warehouse-hours-badge');
-      const whNote = document.getElementById('warehouse-capacity-note');
-      const whUpgradeBtn = document.getElementById('warehouse-upgrade-btn');
+      const whLevel = document.getElementById('warehouse-level'), whFill = document.getElementById('warehouse-fill'), whHotspot = document.getElementById('hotspot-sklad'), whHotspotFill = document.getElementById('hotspot-warehouse-fill'), whEta = document.getElementById('warehouse-eta'), whCollect = document.getElementById('warehouse-collect-btn'), whHoursBadge = document.getElementById('warehouse-hours-badge'), whNote = document.getElementById('warehouse-capacity-note'), whUpgradeBtn = document.getElementById('warehouse-upgrade-btn');
+      const storedFloor = Math.floor(miningState.storedCoins), ratio = capacity > 0 ? Math.min(1, Math.max(0, miningState.storedCoins / capacity)) : 0, remainingCoins = Math.max(0, capacity - miningState.storedCoins), isWarehouseFilling = remainingCoins > 0.5, etaMs = ratePerHour > 0 ? (remainingCoins / ratePerHour) * 3600000 : 0, whUpgradeCost = getWarehouseUpgradeCost(), isWhMax = capacityHours >= MAX_WAREHOUSE_HOURS;
 
-      const storedFloor = Math.floor(miningState.storedCoins);
-      const ratio = capacity > 0 ? Math.min(1, Math.max(0, miningState.storedCoins / capacity)) : 0;
-      const remainingCoins = Math.max(0, capacity - miningState.storedCoins);
-      const isWarehouseFilling = remainingCoins > 0.5;
-      const etaMs = ratePerHour > 0 ? (remainingCoins / ratePerHour) * 3600000 : 0;
-      const whUpgradeCost = getWarehouseUpgradeCost();
-      const isWhMax = capacityHours >= MAX_WAREHOUSE_HOURS;
-
-      const coinsBalEl = document.getElementById('info-coins-balance');
-      const coinsStoredEl = document.getElementById('info-coins-stored');
-      const coinsRateEl = document.getElementById('info-coins-rate');
+      const coinsBalEl = document.getElementById('info-coins-balance'), coinsStoredEl = document.getElementById('info-coins-stored'), coinsRateEl = document.getElementById('info-coins-rate');
       if (coinsBalEl) coinsBalEl.textContent = coinsText;
       if (coinsStoredEl) coinsStoredEl.textContent = `${storedFloor.toLocaleString('ru-RU')} / ${capacity.toLocaleString('ru-RU')}`;
       if (coinsRateEl) coinsRateEl.textContent = rateText;
@@ -2228,39 +2120,24 @@
 
     function openZoneModal(zone) {
       tickMining();
-      const forgeModal = document.getElementById('forge-modal');
-      const whModal = document.getElementById('warehouse-modal');
+      const forgeModal = document.getElementById('forge-modal'), whModal = document.getElementById('warehouse-modal');
       forgeModal?.classList.toggle('open', zone === 'kuznya' && !forgeModal.classList.contains('open'));
       whModal?.classList.toggle('open', zone === 'sklad' && !whModal.classList.contains('open'));
     }
 
-    function closeZoneModals() {
-      document.getElementById('forge-modal')?.classList.remove('open');
-      document.getElementById('warehouse-modal')?.classList.remove('open');
-    }
+    function closeZoneModals() { document.getElementById('forge-modal')?.classList.remove('open'); document.getElementById('warehouse-modal')?.classList.remove('open'); }
 
     function openInfoModal(kind) {
-      const hrModal = document.getElementById('info-hashrate-modal');
-      const coinsModal = document.getElementById('info-coins-modal');
-      toggleTrophiesDrawer(false);
-      toggleTopModal(false);
-      closeZoneModals();
-      hrModal?.classList.toggle('open', kind === 'hashrate');
-      coinsModal?.classList.toggle('open', kind === 'coins');
+      toggleTrophiesDrawer(false); toggleTopModal(false); closeZoneModals();
+      document.getElementById('info-hashrate-modal')?.classList.toggle('open', kind === 'hashrate');
+      document.getElementById('info-coins-modal')?.classList.toggle('open', kind === 'coins');
       renderMiningModals();
     }
 
-    function closeInfoModals() {
-      document.getElementById('info-hashrate-modal')?.classList.remove('open');
-      document.getElementById('info-coins-modal')?.classList.remove('open');
-    }
+    function closeInfoModals() { document.getElementById('info-hashrate-modal')?.classList.remove('open'); document.getElementById('info-coins-modal')?.classList.remove('open'); }
 
     const BASE_LEADERBOARD_NAMES = ['Ragnarok', 'Freya_TON', 'BjornAxe', 'ValhallaKing', 'OdinPick', 'Astrid99', 'Sigurd_NFT', 'Thorvald', 'RuneMiner', 'SkaldGold', 'LokiCraft', 'FafnirOre', 'HelgaTON', 'TyrHammer', 'UllrBow', 'YmirFrost', 'FenrirClaw', 'BaldrSun', 'NjordWave', 'SifCrown'];
-    let topLeaderboard = [
-      { name: 'Ragnarok', score: 12500 }, { name: 'Freya_TON', score: 9840 }, { name: 'BjornAxe', score: 7410 },
-      { name: 'ValhallaKing', score: 6200 }, { name: 'OdinPick', score: 5480 }, { name: 'Astrid99', score: 4920 },
-      { name: 'Sigurd_NFT', score: 4150 }, { name: 'Thorvald', score: 3390 }, { name: 'RuneMiner', score: 2710 }
-    ];
+    let topLeaderboard = [{ name: 'Ragnarok', score: 12500 }, { name: 'Freya_TON', score: 9840 }, { name: 'BjornAxe', score: 7410 }, { name: 'ValhallaKing', score: 6200 }, { name: 'OdinPick', score: 5480 }, { name: 'Astrid99', score: 4920 }, { name: 'Sigurd_NFT', score: 4150 }, { name: 'Thorvald', score: 3390 }, { name: 'RuneMiner', score: 2710 }];
 
     function buildTop100Rows(sourceRows, selfName) {
       const normalized = sourceRows.map((entry) => ({ name: String(entry?.name || 'Miner'), score: Math.max(0, Number(entry?.score) || 0), isSelf: Boolean(entry?.isSelf) || (selfName && entry?.name === selfName) }));
@@ -2282,10 +2159,8 @@
     function showToast(text) {
       const el = document.getElementById('toast');
       if (!el) return;
-      el.textContent = text;
-      el.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+      el.textContent = text; el.classList.add('show');
+      clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
     }
 
     function formatShortAddress(rawAddress) {
@@ -2305,21 +2180,9 @@
     async function registerCurrentUserInFirebase(user) {
       if (!FIREBASE_DB_URL || !user?.id) return;
       try {
-        const payload = {
-          username: user.username ? `@${user.username}` : '',
-          firstName: user.first_name || '',
-          updatedAt: Date.now()
-        };
-        if (wasNftReset) {
-          payload.ownedNftIds = [STARTER_NFT_ID];
-          payload.homeNftId = STARTER_NFT_ID;
-          payload.nftResetEpoch = NFT_RESET_EPOCH_VALUE;
-        }
-        await fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(String(user.id))}.json`, {
-          method: 'PATCH',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
+        const payload = { username: user.username ? `@${user.username}` : '', firstName: user.first_name || '', updatedAt: Date.now() };
+        if (wasNftReset) { payload.ownedNftIds = [STARTER_NFT_ID]; payload.homeNftId = STARTER_NFT_ID; payload.nftResetEpoch = NFT_RESET_EPOCH_VALUE; }
+        await fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(String(user.id))}.json`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
       } catch (_) {}
     }
 
@@ -2354,6 +2217,7 @@
       currentReferralLink = `https://t.me/${BOT_USERNAME}?start=${getOrCreateRefCode(user)}`;
       const el = document.getElementById('ref-link-text');
       if (el) { el.textContent = currentReferralLink; el.title = currentReferralLink; }
+      renderFriendsTab();
     }
 
     async function copyReferralLink() {
@@ -2361,8 +2225,7 @@
       let copied = false;
       if (navigator.clipboard && navigator.clipboard.writeText) { try { await navigator.clipboard.writeText(currentReferralLink); copied = true; } catch (_) {} }
       if (!copied) {
-        const temp = document.createElement('textarea');
-        temp.value = currentReferralLink; temp.style.position = 'fixed'; temp.style.opacity = '0';
+        const temp = document.createElement('textarea'); temp.value = currentReferralLink; temp.style.position = 'fixed'; temp.style.opacity = '0';
         document.body.appendChild(temp); temp.focus(); temp.select();
         try { copied = document.execCommand('copy'); } catch (_) {}
         temp.remove();
@@ -2373,8 +2236,7 @@
     function syncProfileOverlay(user) {
       const username = user?.username ? `@${user.username}` : '';
       const initial = (user?.first_name || user?.username || 'U')[0].toUpperCase();
-      const usernameEl = document.getElementById('scroll-username');
-      const avatarBox = document.getElementById('scroll-avatar-box');
+      const usernameEl = document.getElementById('scroll-username'), avatarBox = document.getElementById('scroll-avatar-box');
       if (usernameEl) { usernameEl.textContent = username; usernameEl.style.display = username ? 'block' : 'none'; }
       syncReferralLink(user);
       if (!avatarBox) return;
@@ -2386,28 +2248,14 @@
       } else { avatarBox.textContent = initial; }
     }
 
-    function initTelegramProfile() {
-      syncProfileOverlay(tg?.initDataUnsafe?.user || null);
-      if (!tg) return;
-      try { tg.ready(); tg.expand(); } catch (_) {}
-    }
-
-    function syncWalletButtonLabel() {
-      const btn = document.querySelector('#ton-wallet-box button');
-      if (!btn) return;
-      btn.textContent = formatShortAddress(tonConnectUI?.connected ? connectedWalletAddress : null);
-    }
+    function initTelegramProfile() { syncProfileOverlay(tg?.initDataUnsafe?.user || null); if (!tg) return; try { tg.ready(); tg.expand(); } catch (_) {} }
+    function syncWalletButtonLabel() { const btn = document.querySelector('#ton-wallet-box button'); if (!btn) return; btn.textContent = formatShortAddress(tonConnectUI?.connected ? connectedWalletAddress : null); }
 
     function mountTonConnect() {
-      const box = document.getElementById('ton-wallet-box');
-      if (!box) return;
-      const TCUI = window.TON_CONNECT_UI && window.TON_CONNECT_UI.TonConnectUI;
-      if (!TCUI) return;
+      const box = document.getElementById('ton-wallet-box'); if (!box) return;
+      const TCUI = window.TON_CONNECT_UI && window.TON_CONNECT_UI.TonConnectUI; if (!TCUI) return;
       if (!tonConnectUI) {
-        tonConnectUI = new TCUI({
-          manifestUrl: MANIFEST_URL, buttonRootId: 'ton-wallet-box', restoreConnection: false,
-          uiPreferences: { theme: 'DARK' }, actionsConfiguration: { twaReturnUrl: `https://t.me/${BOT_USERNAME}` }
-        });
+        tonConnectUI = new TCUI({ manifestUrl: MANIFEST_URL, buttonRootId: 'ton-wallet-box', restoreConnection: false, uiPreferences: { theme: 'DARK' }, actionsConfiguration: { twaReturnUrl: `https://t.me/${BOT_USERNAME}` } });
         box.addEventListener('click', (event) => {
           event.preventDefault(); event.stopPropagation(); userRequestedWalletAction = true;
           if (tonConnectUI.connected || connectedWalletAddress) { tonConnectUI.disconnect().catch(() => {}); return; }
@@ -2419,24 +2267,18 @@
     }
 
     function syncHomeCharacter() {
-      const layer = document.getElementById('home-character-layer');
-      const img = document.getElementById('home-character-img');
+      const layer = document.getElementById('home-character-layer'), img = document.getElementById('home-character-img');
       if (!layer || !img) return;
       if (!isNftUnlocked(homeNftId)) homeNftId = STARTER_NFT_ID;
       const selected = NFT_TROPHIES.find((item) => item.id === homeNftId) || NFT_TROPHIES[0];
-      img.src = withAssetVersion(selected.image);
-      img.alt = selected.name;
-      img.style.setProperty('--char-scale', String(selected.scale ?? 1));
-      img.style.setProperty('--char-offset-y', `${selected.offsetY ?? 0}px`);
+      img.src = withAssetVersion(selected.image); img.alt = selected.name;
+      img.style.setProperty('--char-scale', String(selected.scale ?? 1)); img.style.setProperty('--char-offset-y', `${selected.offsetY ?? 0}px`);
       layer.classList.remove('hidden');
     }
 
     function setActiveTab(tab) {
       activeTab = tab || 'lager';
-      closeInfoModals();
-      toggleTrophiesDrawer(false);
-      toggleTopModal(false);
-      closeZoneModals();
+      closeInfoModals(); toggleTrophiesDrawer(false); toggleTopModal(false); closeZoneModals();
       document.querySelectorAll('.dock-btn').forEach((el) => el.classList.toggle('active', el.dataset.tab === activeTab));
       document.getElementById('top-bar')?.classList.toggle('hidden', activeTab === 'profil');
       document.getElementById('game-root')?.classList.toggle('hidden', activeTab !== 'lager');
@@ -2449,138 +2291,70 @@
     }
 
     function setHomeCharacter(nftId, closeDrawer = true) {
-      if (!nftId) {
-        homeNftId = STARTER_NFT_ID;
-        localStorage.setItem('homeNftId', homeNftId);
-        syncHomeCharacter(); renderMiningModals(); renderTrophies();
-        showToast('На экране оставлен стартовый трофей — Рагнар');
-        return;
-      }
-      if (!isNftUnlocked(nftId)) {
-        const target = NFT_TROPHIES.find((item) => item.id === nftId);
-        showToast(`Закрыто: ${target?.lockText || 'выполните задание'}`);
-        return;
-      }
-      homeNftId = nftId;
-      localStorage.setItem('homeNftId', homeNftId);
+      if (!nftId) { homeNftId = STARTER_NFT_ID; localStorage.setItem('homeNftId', homeNftId); syncHomeCharacter(); renderMiningModals(); renderTrophies(); showToast('На экране оставлен стартовый трофей — Рагнар'); return; }
+      if (!isNftUnlocked(nftId)) { const target = NFT_TROPHIES.find((item) => item.id === nftId); showToast(`Закрыто: ${target?.lockText || 'выполните задание'}`); return; }
+      homeNftId = nftId; localStorage.setItem('homeNftId', homeNftId);
       syncHomeCharacter(); renderMiningModals(); renderTrophies(); renderAchievements();
-      setActiveTab('lager');
-      if (closeDrawer) toggleTrophiesDrawer(false);
+      setActiveTab('lager'); if (closeDrawer) toggleTrophiesDrawer(false);
     }
 
     function renderNftCard(item, grid) {
-      const unlocked = isNftUnlocked(item.id);
-      const isEquipped = unlocked && item.id === homeNftId;
-      const card = document.createElement('div');
-      card.className = `nft-card${isEquipped ? ' equipped' : ''}${unlocked ? '' : ' locked'}`;
+      const unlocked = isNftUnlocked(item.id), isEquipped = unlocked && item.id === homeNftId;
+      const card = document.createElement('div'); card.className = `nft-card${isEquipped ? ' equipped' : ''}${unlocked ? '' : ' locked'}`;
       const badgeHtml = isEquipped ? '<span class="nft-badge">НА ЭКРАНЕ</span>' : (!unlocked ? '<span class="nft-badge nft-badge--locked">ЗАКРЫТО</span>' : '');
       const btnText = !unlocked ? 'Заблокировано' : (isEquipped ? 'Стоит на экране' : 'На главный экран');
-      card.innerHTML = `
-        <div class="nft-frame">
-          <span class="nft-hash-badge">+${item.hashrateBonus} H</span>
-          <img src="${withAssetVersion(item.image)}" alt="${item.name}" loading="lazy" />
-          ${badgeHtml}
-        </div>
-        <span class="nft-name">${item.name}</span>
-        <span class="nft-lock-note">${unlocked ? 'Разблокирован' : item.lockText}</span>
-        <button class="nft-place-btn" type="button" ${unlocked ? '' : 'disabled'}>${btnText}</button>
-      `;
+      card.innerHTML = `<div class="nft-frame"><span class="nft-hash-badge">+${item.hashrateBonus} H</span><img src="${withAssetVersion(item.image)}" alt="${item.name}" loading="lazy" />${badgeHtml}</div><span class="nft-name">${item.name}</span><span class="nft-lock-note">${unlocked ? 'Разблокирован' : item.lockText}</span><button class="nft-place-btn" type="button" ${unlocked ? '' : 'disabled'}>${btnText}</button>`;
       card.querySelector('.nft-place-btn').addEventListener('click', () => setHomeCharacter(item.id, true));
       grid.appendChild(card);
     }
 
-    function setTrofeiTab(tab) {
-      activeTrofeiTab = tab || 'all';
-      document.querySelectorAll('.trofei-tab-btn').forEach((btn) => btn.classList.toggle('active', btn.dataset.trofeiTab === activeTrofeiTab));
-      renderTrophies();
-    }
+    function setTrofeiTab(tab) { activeTrofeiTab = tab || 'all'; document.querySelectorAll('.trofei-tab-btn').forEach((btn) => btn.classList.toggle('active', btn.dataset.trofeiTab === activeTrofeiTab)); renderTrophies(); }
 
     function renderTrophies() {
-      const grid = document.getElementById('trofei-grid');
-      if (!grid) return;
-      grid.innerHTML = '';
-
+      const grid = document.getElementById('trofei-grid'); if (!grid) return; grid.innerHTML = '';
       if (activeTrofeiTab === 'set') {
-        const nextNft = getNextLockedNft();
-        const panel = document.createElement('div');
-        panel.className = 'sborka-panel';
-
+        const nextNft = getNextLockedNft(), panel = document.createElement('div'); panel.className = 'sborka-panel';
         if (!nextNft) {
-          panel.innerHTML = `
-            <div class="sborka-name">Все NFT открыты</div>
-            <div class="sborka-desc">Все трофеи уже находятся во вкладке «Мои НФТ».</div>
-            <div class="sborka-actions">
-              <button class="nft-place-btn" id="sborka-owned-btn" type="button">Перейти в Мои НФТ</button>
-            </div>
-          `;
-          grid.appendChild(panel);
-          panel.querySelector('#sborka-owned-btn')?.addEventListener('click', () => setTrofeiTab('owned'));
-          return;
+          panel.innerHTML = `<div class="sborka-name">Все NFT открыты</div><div class="sborka-desc">Все трофеи уже находятся во вкладке «Мои НФТ».</div><div class="sborka-actions"><button class="nft-place-btn" id="sborka-owned-btn" type="button">Перейти в Мои НФТ</button></div>`;
+          grid.appendChild(panel); panel.querySelector('#sborka-owned-btn')?.addEventListener('click', () => setTrofeiTab('owned')); return;
         }
-
         const progress = getNftUnlockProgress(nextNft.id);
-        panel.innerHTML = `
-          <div class="sborka-preview"><img src="${withAssetVersion(nextNft.image)}" alt="${nextNft.name}" /></div>
-          <div class="sborka-name">${nextNft.name}</div>
-          <div class="sborka-desc">+${nextNft.hashrateBonus} H — следующая к открытию</div>
-          <div class="sborka-progress-wrap">
-            <div class="sborka-progress-head">
-              <span>Шкала открывания</span>
-              <span>${Math.round(progress.pct)}%</span>
-            </div>
-            <div class="zone-progress">
-              <div class="zone-progress-fill" style="width: ${progress.pct.toFixed(1)}%;"></div>
-            </div>
-          </div>
-          <div class="sborka-requirement">Что нужно сделать: ${progress.text}</div>
-          <div class="sborka-actions">
-            <button class="nft-place-btn" id="sborka-owned-btn" type="button">Мои НФТ</button>
-            <button class="nft-place-btn" id="sborka-all-btn" type="button">Все НФТ</button>
-          </div>
-        `;
+        panel.innerHTML = `<div class="sborka-preview"><img src="${withAssetVersion(nextNft.image)}" alt="${nextNft.name}" /></div><div class="sborka-name">${nextNft.name}</div><div class="sborka-desc">+${nextNft.hashrateBonus} H — следующая к открытию</div><div class="sborka-progress-wrap"><div class="sborka-progress-head"><span>Шкала открывания</span><span>${Math.round(progress.pct)}%</span></div><div class="zone-progress"><div class="zone-progress-fill" style="width: ${progress.pct.toFixed(1)}%;"></div></div></div><div class="sborka-requirement">Что нужно сделать: ${progress.text}</div><div class="sborka-actions"><button class="nft-place-btn" id="sborka-owned-btn" type="button">Мои НФТ</button><button class="nft-place-btn" id="sborka-all-btn" type="button">Все НФТ</button></div>`;
         grid.appendChild(panel);
         panel.querySelector('#sborka-owned-btn')?.addEventListener('click', () => setTrofeiTab('owned'));
         panel.querySelector('#sborka-all-btn')?.addEventListener('click', () => setTrofeiTab('all'));
         return;
       }
-
       const list = activeTrofeiTab === 'owned' ? NFT_TROPHIES.filter((item) => isNftUnlocked(item.id)) : NFT_TROPHIES;
       if (!list.length) { grid.innerHTML = '<div class="trofei-empty">У вас пока нет своих НФТ.</div>'; return; }
       list.forEach((item) => renderNftCard(item, grid));
     }
 
     function toggleTrophiesDrawer(forceState) {
-      const drawer = document.getElementById('trofei-drawer');
-      if (!drawer) return;
+      const drawer = document.getElementById('trofei-drawer'); if (!drawer) return;
       const next = typeof forceState === 'boolean' ? forceState : !drawer.classList.contains('open');
       if (next) { closeZoneModals(); closeInfoModals(); }
-      drawer.classList.toggle('open', next);
-      if (next) renderTrophies();
+      drawer.classList.toggle('open', next); if (next) renderTrophies();
     }
 
     function renderTopLeaderboard() {
-      const listEl = document.getElementById('top-modal-list');
-      if (!listEl) return;
+      const listEl = document.getElementById('top-modal-list'); if (!listEl) return;
       const user = tg?.initDataUnsafe?.user || null;
       const selfName = user?.username ? `@${user.username}` : [user?.first_name, user?.last_name].filter(Boolean).join(' ') || 'Вы';
-      const topHundred = buildTop100Rows(topLeaderboard, selfName);
-      const fragment = document.createDocumentFragment();
+      const topHundred = buildTop100Rows(topLeaderboard, selfName), fragment = document.createDocumentFragment();
       let selfRank = topHundred.length;
       topHundred.forEach((entry, idx) => {
         if (entry.isSelf && selfRank === topHundred.length) selfRank = idx + 1;
-        const row = document.createElement('div');
-        row.className = `top-row${entry.isSelf ? ' top-row--self' : ''}`;
+        const row = document.createElement('div'); row.className = `top-row${entry.isSelf ? ' top-row--self' : ''}`;
         row.innerHTML = `<span class="top-rank">${idx + 1}</span><span class="top-player">${entry.name}</span><span class="top-score">${Number(entry.score || 0).toLocaleString('ru-RU')}</span>`;
         fragment.appendChild(row);
       });
       listEl.replaceChildren(fragment);
-      const rankEl = document.getElementById('top-self-rank-value');
-      if (rankEl) rankEl.textContent = `#${selfRank}`;
+      const rankEl = document.getElementById('top-self-rank-value'); if (rankEl) rankEl.textContent = `#${selfRank}`;
     }
 
     function toggleTopModal(forceState) {
-      const modal = document.getElementById('top-modal');
-      if (!modal) return;
+      const modal = document.getElementById('top-modal'); if (!modal) return;
       const next = typeof forceState === 'boolean' ? forceState : !modal.classList.contains('open');
       modal.classList.toggle('open', next);
       if (next) { toggleTrophiesDrawer(false); closeZoneModals(); closeInfoModals(); renderTopLeaderboard(); }
@@ -2588,15 +2362,17 @@
 
     document.querySelectorAll('.quests-subtab-btn').forEach((btn) => btn.addEventListener('click', () => setQuestsSubtab(btn.dataset.questsTab)));
     document.getElementById('social-quests-list')?.addEventListener('click', (event) => {
-      const openBtn = event.target.closest('[data-quest-open]');
-      if (openBtn && !openBtn.disabled) { openSocialQuestLink(openBtn.dataset.questOpen); return; }
-      const verifyBtn = event.target.closest('[data-quest-verify]');
-      if (verifyBtn && !verifyBtn.disabled) { verifySocialQuest(verifyBtn.dataset.questVerify); }
+      const openBtn = event.target.closest('[data-quest-open]'); if (openBtn && !openBtn.disabled) { openSocialQuestLink(openBtn.dataset.questOpen); return; }
+      const verifyBtn = event.target.closest('[data-quest-verify]'); if (verifyBtn && !verifyBtn.disabled) { verifySocialQuest(verifyBtn.dataset.questVerify); }
     });
     document.getElementById('achievements-list')?.addEventListener('click', (event) => {
-      const btn = event.target.closest('.achievement-btn');
-      if (!btn || btn.disabled) return;
-      claimAchievement(btn.dataset.achievementId);
+      const btn = event.target.closest('.achievement-btn'); if (!btn || btn.disabled) return; claimAchievement(btn.dataset.achievementId);
+    });
+    document.getElementById('friends-copy-btn')?.addEventListener('click', copyReferralLink);
+    document.getElementById('friends-share-btn')?.addEventListener('click', shareReferralInvite);
+    document.getElementById('friends-claim-test-btn')?.addEventListener('click', () => {
+      renderFriendsTab();
+      showToast(friendsInvitedCount > 0 ? `Подтверждено друзей: ${friendsInvitedCount}` : 'Приглашений пока нет — отправьте ссылку другу');
     });
     document.getElementById('daily-expand-btn')?.addEventListener('click', () => { isDailyExpanded = !isDailyExpanded; renderDailyQuests(); });
     document.getElementById('daily-claim-btn')?.addEventListener('click', claimDailyReward);
@@ -2612,40 +2388,26 @@
     document.getElementById('forge-upgrade-btn')?.addEventListener('click', () => {
       tickMining();
       if (miningState.craftTargetLevel || miningState.furnaceLevel >= miningState.maxFurnaceLevel) return;
-      const cost = getFurnaceUpgradeCost();
-      if (miningState.coins < cost) { showToast('Недостаточно монет для улучшения горна'); return; }
-      const nextLevel = miningState.furnaceLevel + 1;
-      const durationMs = getCraftDurationMs(nextLevel);
-      miningState.coins -= cost;
-      miningState.craftTargetLevel = nextLevel;
-      miningState.craftDurationMs = durationMs;
-      miningState.craftEndsAt = Date.now() + durationMs;
-      saveMiningState(); renderMiningModals(); renderAchievements();
-      showToast(`Начата ковка горна до ур. ${nextLevel}`);
+      const cost = getFurnaceUpgradeCost(); if (miningState.coins < cost) { showToast('Недостаточно монет для улучшения горна'); return; }
+      const nextLevel = miningState.furnaceLevel + 1, durationMs = getCraftDurationMs(nextLevel);
+      miningState.coins -= cost; miningState.craftTargetLevel = nextLevel; miningState.craftDurationMs = durationMs; miningState.craftEndsAt = Date.now() + durationMs;
+      saveMiningState(); renderMiningModals(); renderAchievements(); showToast(`Начата ковка горна до ур. ${nextLevel}`);
     });
 
     document.getElementById('warehouse-collect-btn')?.addEventListener('click', () => {
       tickMining();
-      const collected = Math.floor(miningState.storedCoins);
-      if (collected <= 0) return;
-      miningState.coins += collected;
-      miningState.storedCoins = Math.max(0, miningState.storedCoins - collected);
-      saveMiningState(); renderMiningModals(); renderAchievements();
-      showToast(`Собрано ${collected.toLocaleString('ru-RU')} монет`);
+      const collected = Math.floor(miningState.storedCoins); if (collected <= 0) return;
+      miningState.coins += collected; miningState.storedCoins = Math.max(0, miningState.storedCoins - collected);
+      saveMiningState(); renderMiningModals(); renderAchievements(); showToast(`Собрано ${collected.toLocaleString('ru-RU')} монет`);
     });
 
     document.getElementById('warehouse-upgrade-btn')?.addEventListener('click', () => {
       tickMining();
-      const currentHours = getWarehouseCapacityHours();
-      if (currentHours >= MAX_WAREHOUSE_HOURS) return;
-      const cost = getWarehouseUpgradeCost();
-      if (miningState.coins < cost) { showToast('Недостаточно монет для улучшения склада'); return; }
-      miningState.coins -= cost;
-      miningState.warehouseUpgrades = (Number(miningState.warehouseUpgrades) || 0) + 1;
-      const nextHours = getWarehouseCapacityHours();
-      const addedHours = Math.max(0, nextHours - currentHours);
-      saveMiningState(); renderMiningModals();
-      showToast(`Склад улучшен (+${Math.round(addedHours * 60)} мин) · ${nextHours.toFixed(1).replace('.', ',')} ч`);
+      const currentHours = getWarehouseCapacityHours(); if (currentHours >= MAX_WAREHOUSE_HOURS) return;
+      const cost = getWarehouseUpgradeCost(); if (miningState.coins < cost) { showToast('Недостаточно монет для улучшения склада'); return; }
+      miningState.coins -= cost; miningState.warehouseUpgrades = (Number(miningState.warehouseUpgrades) || 0) + 1;
+      const nextHours = getWarehouseCapacityHours(), addedHours = Math.max(0, nextHours - currentHours);
+      saveMiningState(); renderMiningModals(); showToast(`Склад улучшен (+${Math.round(addedHours * 60)} мин) · ${nextHours.toFixed(1).replace('.', ',')} ч`);
     });
 
     document.getElementById('forge-close')?.addEventListener('click', closeZoneModals);
@@ -2674,28 +2436,20 @@
     saveOwnedNfts();
     if (wasNftReset) saveDailyState();
     localStorage.setItem('homeNftId', homeNftId);
-    initTelegramProfile();
-    initPlayersCounter();
-    syncHomeCharacter();
-    renderTrophies();
-    saveMiningState();
-    syncDailyStreakByCalendar(Date.now(), true);
-    renderDailyQuests();
-    renderSocialQuests();
-    renderAchievements();
-    tickMining();
-    setActiveTab('lager');
+    initTelegramProfile(); initPlayersCounter(); syncHomeCharacter(); renderTrophies();
+    saveMiningState(); syncDailyStreakByCalendar(Date.now(), true);
+    renderDailyQuests(); renderSocialQuests(); renderAchievements(); renderFriendsTab();
+    tickMining(); setActiveTab('lager');
     if (wasNftReset) showToast('NFT сброшены: старт с Рагнара');
     setInterval(() => {
       const now = Date.now();
       tickMining(now);
       if (activeTab === 'zadanya') {
         if (activeQuestsTab === 'quests') { renderDailyQuests(now); renderSocialQuests(); }
-        else renderAchievements();
+        else if (activeQuestsTab === 'achievements') renderAchievements();
+        else renderFriendsTab();
       }
-      if (document.getElementById('trofei-drawer')?.classList.contains('open') && activeTrofeiTab === 'set') {
-        renderTrophies();
-      }
+      if (document.getElementById('trofei-drawer')?.classList.contains('open') && activeTrofeiTab === 'set') renderTrophies();
     }, 1000);
   </script>
 </body>
