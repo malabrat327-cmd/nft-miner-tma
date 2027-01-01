@@ -582,18 +582,6 @@
 
     .friends-title { font-family: "Cinzel Decorative", "Cormorant Garamond", Georgia, serif; font-size: 16px; font-weight: 900; color: #ffe394; }
     .friends-desc { font-size: 12.5px; color: #dfc89e; line-height: 1.45; }
-    .friends-desc strong { color: #ffe8a3; }
-
-    .friends-rule-banner {
-      padding: 10px 12px;
-      border-radius: 13px;
-      border: 1px solid rgba(255, 216, 118, 0.42);
-      background: rgba(255, 204, 72, 0.1);
-      font-size: 12px;
-      font-weight: 700;
-      color: #fff0c2;
-      line-height: 1.4;
-    }
 
     .friends-link-box {
       display: flex;
@@ -619,22 +607,20 @@
 
     .friends-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 
-    .friends-stats-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+    .friends-stats-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 
     .friends-stat-box {
-      padding: 10px 8px;
+      padding: 11px 12px;
       border-radius: 14px;
       border: 1px solid rgba(255, 216, 118, 0.28);
       background: rgba(20, 15, 11, 0.85);
       display: flex;
       flex-direction: column;
-      align-items: center;
-      text-align: center;
       gap: 3px;
     }
 
-    .friends-stat-label { font-size: 10.5px; color: #cbb58d; font-weight: 700; line-height: 1.2; }
-    .friends-stat-val { font-family: "Orbitron", -apple-system, sans-serif; font-size: 13.5px; font-weight: 900; color: #ffe7a3; }
+    .friends-stat-label { font-size: 11px; color: #cbb58d; font-weight: 700; }
+    .friends-stat-val { font-family: "Orbitron", -apple-system, sans-serif; font-size: 15px; font-weight: 900; color: #ffe7a3; }
 
     .profile-art-wrap { position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; }
     .profile-art-img { width: 100%; height: 100%; object-fit: contain; object-position: center; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65); }
@@ -836,7 +822,16 @@
     .scene-hotspot:active { transform: scale(0.95); }
     .scene-hotspot:hover, .scene-hotspot.active { color: #ffe599; border-color: rgba(255, 238, 168, 0.98); }
 
-    .hotspot-sklad { top: 22.2%; left: 9.5%; padding: 6px 13px; font-size: 14.5px; gap: 3px; display: inline-flex; flex-direction: column; align-items: center; }
+    .hotspot-sklad {
+      top: 22.2%;
+      left: 9.5%;
+      padding: 6px 13px;
+      font-size: 14.5px;
+      gap: 3px;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+    }
     .hotspot-sklad .hotspot-warehouse-bar { height: 5px; }
     .hotspot-warehouse-bar { width: 100%; height: 4px; border-radius: 999px; background: rgba(14, 10, 6, 0.78); border: 1px solid rgba(255, 224, 148, 0.45); overflow: hidden; padding: 0; }
     .hotspot-warehouse-fill { display: block; height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #d88f22, #ffd86b, #fff0b3); box-shadow: 0 0 6px rgba(255, 212, 96, 0.75); transition: width 0.25s ease; }
@@ -1239,15 +1234,14 @@
         <button id="info-hashrate-close" class="info-close" type="button" aria-label="Закрыть">×</button>
       </div>
       <p class="info-text">Мощность лагеря. От неё напрямую зависит, сколько монет CS добывается в час.</p>
-      <p class="info-text">Складывается из базовой мощности горна, бонуса трофея на экране и бонуса за друзей (<strong>+5 H</strong> за каждого приглашённого друга, дошедшего до 10-го уровня).</p>
+      <p class="info-text">Складывается из базовой мощности горна (кузница) и бонуса экипированного трофея.</p>
       <div class="info-rows">
         <div class="info-row"><span>Горн (ур. <span id="info-hr-furnace-lvl">1</span>)</span><span id="info-hr-base" class="info-val">1.0 H</span></div>
         <div class="info-row"><span>Трофей на экране (<span id="info-hr-nft-name">Рагнар</span>)</span><span id="info-hr-nft" class="info-val">+1.0 H</span></div>
-        <div class="info-row"><span>Друзья 10 ур. (<span id="info-hr-friends-count">0</span>)</span><span id="info-hr-friends" class="info-val">+0.0 H</span></div>
         <div class="info-row"><span>Итого</span><span id="info-hr-total" class="info-val">2.0 H</span></div>
         <div class="info-row"><span>Добыча монет</span><span id="info-hr-rate" class="info-val">107 в час</span></div>
       </div>
-      <div class="info-note"><strong>Реферальный хешрейт:</strong> приглашённый друг на 10-м уровне даёт <strong>+5 H</strong> к вашему хешрейту. Полный склад останавливает добычу.</div>
+      <div class="info-note"><strong>Полный склад останавливает добычу:</strong> пока не заберёшь накопленные монеты, новые на склад не добавляются.</div>
     </div>
   </div>
 
@@ -1399,8 +1393,7 @@
     <div id="quests-view-friends" class="quests-view">
       <div class="friends-card">
         <div class="friends-title">Приглашай друзей</div>
-        <p class="friends-desc">Делитесь реферальной ссылкой с друзьями. Когда приглашённый друг доходит до <strong>10-го уровня</strong>, вы получаете <strong>+5 H</strong> к хешрейту.</p>
-        <div class="friends-rule-banner">Бонус за друга 10 уровня: <strong>+5 H</strong> к вашему хешрейту (начисляется за каждого друга, достигшего 10 уровня).</div>
+        <p class="friends-desc">Делитесь реферальной ссылкой с друзьями. Каждый приглашённый игрок помогает развивать лагерь.</p>
 
         <div class="friends-link-box">
           <span id="friends-ref-link" class="friends-link-text">https://t.me/crypto_secret_miner_bot?start=ref_guest</span>
@@ -1418,12 +1411,8 @@
             <span id="friends-count-val" class="friends-stat-val">0</span>
           </div>
           <div class="friends-stat-box">
-            <span class="friends-stat-label">Друзей 10 ур.</span>
-            <span id="friends-lvl10-val" class="friends-stat-val">0</span>
-          </div>
-          <div class="friends-stat-box">
-            <span class="friends-stat-label">Бонус H</span>
-            <span id="friends-bonus-h-val" class="friends-stat-val">+0 H</span>
+            <span class="friends-stat-label">Бонус за друга</span>
+            <span class="friends-stat-val">+500 CS</span>
           </div>
         </div>
       </div>
@@ -1600,7 +1589,6 @@
     const BASE_WAREHOUSE_HOURS = 1;
     const WAREHOUSE_UPGRADE_STEP_HOURS = 0.5;
     const DAILY_DAYS_COUNT = 30;
-    const FRIEND_LEVEL10_HASHRATE_BONUS = 5;
     const tg = window.Telegram && window.Telegram.WebApp;
 
     const SOCIAL_QUESTS = [
@@ -1665,8 +1653,7 @@
     let currentReferralLink = '';
     let isDailyExpanded = false;
     let pendingDay7Choice = false;
-    let friendsInvitedCount = Math.max(0, Number(localStorage.getItem('cryptoSecretFriendsCount') || '0') || 0);
-    let friendsLevel10Count = Math.max(0, Number(localStorage.getItem('cryptoSecretFriendsLvl10Count') || '0') || 0);
+    let friendsInvitedCount = Number(localStorage.getItem('cryptoSecretFriendsCount') || '0') || 0;
 
     function loadSocialQuestsState() {
       const defaults = { opened: {}, claimed: {} };
@@ -1684,7 +1671,9 @@
 
     let socialQuestsState = loadSocialQuestsState();
 
-    function saveSocialQuestsState() { localStorage.setItem(SOCIAL_QUESTS_STORAGE_KEY, JSON.stringify(socialQuestsState)); }
+    function saveSocialQuestsState() {
+      localStorage.setItem(SOCIAL_QUESTS_STORAGE_KEY, JSON.stringify(socialQuestsState));
+    }
 
     function openSocialQuestLink(questId) {
       const quest = SOCIAL_QUESTS.find((q) => q.id === questId);
@@ -1709,7 +1698,9 @@
       saveSocialQuestsState();
       miningState.coins += quest.reward;
       saveMiningState();
-      renderMiningModals(); renderSocialQuests(); renderAchievements();
+      renderMiningModals();
+      renderSocialQuests();
+      renderAchievements();
       showToast(`Подписка подтверждена: +${quest.reward.toLocaleString('ru-RU')} CS`);
     }
 
@@ -1719,7 +1710,7 @@
       const now = Date.now();
       listEl.innerHTML = SOCIAL_QUESTS.map((quest) => {
         const isClaimed = Boolean(socialQuestsState.claimed[quest.id]);
-        const openedAt = Number(socialQuestsState.opened[questId] || 0);
+        const openedAt = Number(socialQuestsState.opened[quest.id] || 0);
         const canVerify = !isClaimed && openedAt > 0 && (now - openedAt) >= 3000;
         const statusText = isClaimed ? 'Выполнено · Награда начислена' : quest.hint;
         return `
@@ -1825,20 +1816,11 @@
       else renderFriendsTab();
     }
 
-    function getReferralHashrateBonus() {
-      return Number((Math.max(0, friendsLevel10Count) * FRIEND_LEVEL10_HASHRATE_BONUS).toFixed(1));
-    }
-
     function renderFriendsTab() {
       const linkEl = document.getElementById('friends-ref-link');
       const countEl = document.getElementById('friends-count-val');
-      const lvl10El = document.getElementById('friends-lvl10-val');
-      const bonusEl = document.getElementById('friends-bonus-h-val');
-      const bonusH = getReferralHashrateBonus();
       if (linkEl) linkEl.textContent = currentReferralLink || `https://t.me/${BOT_USERNAME}?start=ref_guest`;
       if (countEl) countEl.textContent = String(friendsInvitedCount);
-      if (lvl10El) lvl10El.textContent = String(friendsLevel10Count);
-      if (bonusEl) bonusEl.textContent = `+${bonusH.toFixed(0)} H`;
     }
 
     function shareReferralInvite() {
@@ -1881,13 +1863,18 @@
       const ach = ACHIEVEMENTS.find((item) => item.id === achievementId);
       if (!ach || Number(ach.metric()) < ach.target) return;
       claimedAchievementIds = Array.from(new Set([...claimedAchievementIds, ach.id]));
-      saveClaimedAchievements(); miningState.coins += ach.reward; saveMiningState();
-      renderMiningModals(); renderAchievements();
+      saveClaimedAchievements();
+      miningState.coins += ach.reward;
+      saveMiningState();
+      renderMiningModals();
+      renderAchievements();
       showToast(`Достижение «${ach.title}»: +${ach.reward} CS`);
     }
 
     function syncDailyStreakByCalendar(now = Date.now(), notifyReset = false) {
-      const todayKey = getDayKey(now), todayIdx = dayIndexFromKey(todayKey), lastIdx = dayIndexFromKey(dailyState.lastClaimDayKey);
+      const todayKey = getDayKey(now);
+      const todayIdx = dayIndexFromKey(todayKey);
+      const lastIdx = dayIndexFromKey(dailyState.lastClaimDayKey);
       if (lastIdx !== null && todayIdx !== null && todayIdx - lastIdx > 1 && dailyState.streak > 0) {
         dailyState.streak = 0; dailyState.claimedDays = []; saveDailyState();
         if (notifyReset) showToast('День пропущен — серия сброшена (нужен 20-й день без пропуска для Астрид)');
@@ -1904,12 +1891,16 @@
         const cur = Math.min(7, dailyState.streak);
         return { pct: (cur / 7) * 100, text: `Серия ежедневного входа: ${cur} / 7 дней (выбор 1 из 2)` };
       }
-      if (nftId === 'char4') { const cur = Math.min(20, dailyState.streak); return { pct: (cur / 20) * 100, text: `Серия без пропусков: ${cur} / 20 дней` }; }
+      if (nftId === 'char4') {
+        const cur = Math.min(20, dailyState.streak);
+        return { pct: (cur / 20) * 100, text: `Серия без пропусков: ${cur} / 20 дней` };
+      }
       return { pct: 0, text: 'Условие добавим позже' };
     }
 
     function unlockNftAndAdvance(nftId, sourceLabel = 'Трофей открыт') {
-      const nft = NFT_TROPHIES.find((item) => item.id === nftId); if (!nft) return;
+      const nft = NFT_TROPHIES.find((item) => item.id === nftId);
+      if (!nft) return;
       if (!ownedNftIds.includes(nftId)) { ownedNftIds.push(nftId); saveOwnedNfts(); }
       renderMiningModals(); renderAchievements(); setTrofeiTab('owned');
       showToast(`${sourceLabel}: ${nft.name} добавлен в «Мои НФТ»`);
@@ -1927,7 +1918,10 @@
 
     function renderDailyQuests(now = Date.now()) {
       const { todayKey } = syncDailyStreakByCalendar(now, false);
-      const grid = document.getElementById('daily-grid'), meta = document.getElementById('daily-streak-meta'), claimBtn = document.getElementById('daily-claim-btn'), expandBtn = document.getElementById('daily-expand-btn');
+      const grid = document.getElementById('daily-grid');
+      const meta = document.getElementById('daily-streak-meta');
+      const claimBtn = document.getElementById('daily-claim-btn');
+      const expandBtn = document.getElementById('daily-expand-btn');
       if (!grid) return;
 
       const claimedToday = dailyState.lastClaimDayKey === todayKey;
@@ -1937,14 +1931,27 @@
 
       let startDay = 1, endDay = 5;
       if (isDailyExpanded) { startDay = 1; endDay = DAILY_DAYS_COUNT; }
-      else { const anchor = claimedToday ? Math.max(1, dailyState.streak) : nextDayNumber; startDay = Math.min(DAILY_DAYS_COUNT - 4, Math.max(1, Math.floor((anchor - 1) / 5) * 5 + 1)); endDay = startDay + 4; }
+      else {
+        const anchor = claimedToday ? Math.max(1, dailyState.streak) : nextDayNumber;
+        startDay = Math.min(DAILY_DAYS_COUNT - 4, Math.max(1, Math.floor((anchor - 1) / 5) * 5 + 1));
+        endDay = startDay + 4;
+      }
 
       const cards = [];
       for (let day = startDay; day <= endDay; day += 1) {
-        const reward = getDailyReward(day), isClaimed = dailyState.claimedDays.includes(day), isTodayTarget = !claimedToday && day === nextDayNumber;
+        const reward = getDailyReward(day);
+        const isClaimed = dailyState.claimedDays.includes(day);
+        const isTodayTarget = !claimedToday && day === nextDayNumber;
         const stateLabel = isClaimed ? 'Забрано' : isTodayTarget ? 'Сегодня' : `День ${day}`;
         const perkLabel = day === 7 ? 'Фрея / Бьорн' : day === 20 ? 'Астрид' : '';
-        cards.push(`<div class="daily-day${isClaimed ? ' is-claimed' : ''}${isTodayTarget ? ' is-today' : ''}"><span class="daily-day-num">Д${day}</span><span class="daily-day-reward">+${reward}</span>${perkLabel ? `<span class="daily-day-perk">${perkLabel}</span>` : ''}<span class="daily-day-state">${stateLabel}</span></div>`);
+        cards.push(`
+          <div class="daily-day${isClaimed ? ' is-claimed' : ''}${isTodayTarget ? ' is-today' : ''}">
+            <span class="daily-day-num">Д${day}</span>
+            <span class="daily-day-reward">+${reward}</span>
+            ${perkLabel ? `<span class="daily-day-perk">${perkLabel}</span>` : ''}
+            <span class="daily-day-state">${stateLabel}</span>
+          </div>
+        `);
       }
       grid.innerHTML = cards.join('');
 
@@ -1957,9 +1964,11 @@
 
     function claimDailyReward() {
       if (pendingDay7Choice && !dailyState.day7PickedNft) { openDay7ChoiceModal(); return; }
-      const now = Date.now(), { todayKey } = syncDailyStreakByCalendar(now, true);
+      const now = Date.now();
+      const { todayKey } = syncDailyStreakByCalendar(now, true);
       if (dailyState.lastClaimDayKey === todayKey) { showToast('Награда за сегодня уже получена'); return; }
-      const nextDayNumber = dailyState.streak >= DAILY_DAYS_COUNT ? 1 : dailyState.streak + 1, reward = getDailyReward(nextDayNumber);
+      const nextDayNumber = dailyState.streak >= DAILY_DAYS_COUNT ? 1 : dailyState.streak + 1;
+      const reward = getDailyReward(nextDayNumber);
       dailyState.streak = nextDayNumber; dailyState.lastClaimDayKey = todayKey;
       dailyState.claimedDays = nextDayNumber === 1 ? [1] : Array.from(new Set([...dailyState.claimedDays, nextDayNumber]));
       saveDailyState(); miningState.coins += reward; saveMiningState();
@@ -1980,9 +1989,7 @@
       return Number(Math.pow(Math.pow(100, 1 / 49), lvl - 1).toFixed(1));
     }
 
-    function getHashrate(level = miningState.furnaceLevel) {
-      return Number((getBaseFurnaceHashrate(level) + getEquippedNftBonus() + getReferralHashrateBonus()).toFixed(1));
-    }
+    function getHashrate(level = miningState.furnaceLevel) { return Number((getBaseFurnaceHashrate(level) + getEquippedNftBonus()).toFixed(1)); }
     function getCoinsPerHour(level = miningState.furnaceLevel) { return getHashrate(level) * COINS_PER_HASH_PER_HOUR; }
     function getWarehouseCapacityHours(warehouseUpgrades = miningState.warehouseUpgrades) {
       return Math.min(MAX_WAREHOUSE_HOURS, Math.max(BASE_WAREHOUSE_HOURS, BASE_WAREHOUSE_HOURS + Math.max(0, Number(warehouseUpgrades) || 0) * WAREHOUSE_UPGRADE_STEP_HOURS));
@@ -1993,7 +2000,7 @@
     function getCraftDurationMinutes(targetLevel) {
       const lvl = Math.max(1, Number(targetLevel) || 1);
       if (CRAFT_MINUTES_EARLY[lvl]) return CRAFT_MINUTES_EARLY[lvl];
-      if (lvl < 50) { const startMin = CRAFT_MINUTES_EARLY[10], endMin = 24 * 60; return Math.round(startMin * Math.pow(endMin / startMin, (lvl - 10) / 40)); }
+      if (lvl < 50) { const startMin = CRAFT_MINUTES_EARLY[10]; const endMin = 24 * 60; return Math.round(startMin * Math.pow(endMin / startMin, (lvl - 10) / 40)); }
       return Math.round(24 * 60 * Math.pow(2.5, (lvl - 50) / 50));
     }
     function getCraftDurationMs(targetLevel) { return getCraftDurationMinutes(targetLevel) * 60 * 1000; }
@@ -2013,14 +2020,19 @@
       return `${String(Math.floor(totalSec / 3600)).padStart(2, '0')}:${String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0')}:${String(totalSec % 60).padStart(2, '0')}`;
     }
     function renderFurnaceArt(stage) {
-      const artEl = document.getElementById('forge-furnace-art'); if (!artEl) return;
-      const src = withAssetVersion(stage.image); if (artEl.dataset.src === src) return;
-      artEl.dataset.src = src; artEl.innerHTML = `<img src="${src}" alt="${stage.title}" />`;
-      const img = artEl.querySelector('img'); if (img) img.onerror = () => { artEl.dataset.src = ''; artEl.textContent = stage.icon; };
+      const artEl = document.getElementById('forge-furnace-art');
+      if (!artEl) return;
+      const src = withAssetVersion(stage.image);
+      if (artEl.dataset.src === src) return;
+      artEl.dataset.src = src;
+      artEl.innerHTML = `<img src="${src}" alt="${stage.title}" />`;
+      const img = artEl.querySelector('img');
+      if (img) img.onerror = () => { artEl.dataset.src = ''; artEl.textContent = stage.icon; };
     }
 
     function tickMining(now = Date.now()) {
-      const elapsedMs = Math.max(0, now - (miningState.lastTickAt || now)); miningState.lastTickAt = now;
+      const elapsedMs = Math.max(0, now - (miningState.lastTickAt || now));
+      miningState.lastTickAt = now;
       let stateChanged = false;
       if (miningState.craftTargetLevel && miningState.craftEndsAt && now >= miningState.craftEndsAt) {
         miningState.furnaceLevel = Math.min(miningState.maxFurnaceLevel, miningState.craftTargetLevel);
@@ -2036,7 +2048,7 @@
     function renderMiningModals(now = Date.now()) {
       const coinsFloor = Math.floor(miningState.coins), coinsText = coinsFloor.toLocaleString('ru-RU');
       const hashrate = getHashrate(), hashrateText = `${hashrate.toFixed(1)} H`;
-      const baseHashrate = getBaseFurnaceHashrate(), nftBonus = getEquippedNftBonus(), friendsBonus = getReferralHashrateBonus();
+      const baseHashrate = getBaseFurnaceHashrate(), nftBonus = getEquippedNftBonus();
       const equippedNft = NFT_TROPHIES.find((item) => item.id === homeNftId) || NFT_TROPHIES[0];
       const capacityHours = getWarehouseCapacityHours(), capacity = getWarehouseCapacity();
       const ratePerHour = getCoinsPerHour(), rateText = `${Math.round(ratePerHour).toLocaleString('ru-RU')} в час`;
@@ -2045,13 +2057,11 @@
       ['hud-hashrate', 'profile-hashrate'].forEach((id) => { const el = document.getElementById(id); if (el) el.textContent = hashrateText; });
       ['hud-coins', 'profile-coins'].forEach((id) => { const el = document.getElementById(id); if (el) el.textContent = coinsText; });
 
-      const hrLvlEl = document.getElementById('info-hr-furnace-lvl'), hrBaseEl = document.getElementById('info-hr-base'), hrNftNameEl = document.getElementById('info-hr-nft-name'), hrNftEl = document.getElementById('info-hr-nft'), hrFriendsCntEl = document.getElementById('info-hr-friends-count'), hrFriendsEl = document.getElementById('info-hr-friends'), hrTotalEl = document.getElementById('info-hr-total'), hrRateEl = document.getElementById('info-hr-rate');
+      const hrLvlEl = document.getElementById('info-hr-furnace-lvl'), hrBaseEl = document.getElementById('info-hr-base'), hrNftNameEl = document.getElementById('info-hr-nft-name'), hrNftEl = document.getElementById('info-hr-nft'), hrTotalEl = document.getElementById('info-hr-total'), hrRateEl = document.getElementById('info-hr-rate');
       if (hrLvlEl) hrLvlEl.textContent = String(miningState.furnaceLevel);
       if (hrBaseEl) hrBaseEl.textContent = `${baseHashrate.toFixed(1)} H`;
       if (hrNftNameEl) hrNftNameEl.textContent = equippedNft.name;
       if (hrNftEl) hrNftEl.textContent = `+${nftBonus.toFixed(1)} H`;
-      if (hrFriendsCntEl) hrFriendsCntEl.textContent = String(friendsLevel10Count);
-      if (hrFriendsEl) hrFriendsEl.textContent = `+${friendsBonus.toFixed(1)} H`;
       if (hrTotalEl) hrTotalEl.textContent = hashrateText;
       if (hrRateEl) hrRateEl.textContent = rateText;
 
@@ -2147,7 +2157,8 @@
     }
 
     function showToast(text) {
-      const el = document.getElementById('toast'); if (!el) return;
+      const el = document.getElementById('toast');
+      if (!el) return;
       el.textContent = text; el.classList.add('show');
       clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
     }
@@ -2162,7 +2173,8 @@
     function setPlayersCount(value) {
       const num = Math.max(0, Number.parseInt(value, 10) || 0);
       localStorage.setItem('cryptoSecretPlayersCount', String(num));
-      const el = document.getElementById('players-count-value'); if (el) el.textContent = num.toLocaleString('ru-RU');
+      const el = document.getElementById('players-count-value');
+      if (el) el.textContent = num.toLocaleString('ru-RU');
     }
 
     async function registerCurrentUserInFirebase(user) {
@@ -2360,8 +2372,7 @@
     document.getElementById('friends-share-btn')?.addEventListener('click', shareReferralInvite);
     document.getElementById('friends-claim-test-btn')?.addEventListener('click', () => {
       renderFriendsTab();
-      const bonus = getReferralHashrateBonus();
-      showToast(friendsLevel10Count > 0 ? `Друзей 10 ур.: ${friendsLevel10Count} (+${bonus} H)` : 'Друзей 10 уровня пока нет (+5 H за каждого)');
+      showToast(friendsInvitedCount > 0 ? `Подтверждено друзей: ${friendsInvitedCount}` : 'Приглашений пока нет — отправьте ссылку другу');
     });
     document.getElementById('daily-expand-btn')?.addEventListener('click', () => { isDailyExpanded = !isDailyExpanded; renderDailyQuests(); });
     document.getElementById('daily-claim-btn')?.addEventListener('click', claimDailyReward);
