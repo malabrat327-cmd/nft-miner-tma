@@ -453,12 +453,14 @@
     .daily-day-perk { font-size: 8.5px; font-weight: 800; color: #ffd97d; line-height: 1.15; }
     .daily-day-state { font-size: 9px; font-weight: 800; color: #9e8d71; }
 
+    /* Потухшие рамки без зелёного свечения */
     .daily-day.is-claimed {
-      border-color: #39ff88;
-      background: linear-gradient(180deg, rgba(16, 78, 40, 0.88), rgba(9, 34, 19, 0.96));
-      box-shadow: 0 0 14px rgba(57, 255, 136, 0.55), inset 0 0 10px rgba(57, 255, 136, 0.25);
+      border-color: rgba(145, 134, 114, 0.32);
+      background: linear-gradient(180deg, rgba(24, 21, 18, 0.86), rgba(14, 12, 10, 0.96));
+      box-shadow: none;
+      opacity: 0.72;
     }
-    .daily-day.is-claimed .daily-day-state { color: #7dffb2; text-shadow: 0 0 8px rgba(57, 255, 136, 0.7); }
+    .daily-day.is-claimed .daily-day-state { color: #a99b84; text-shadow: none; }
 
     .daily-day.is-today {
       border-color: #ffd76a;
@@ -496,9 +498,10 @@
     }
 
     .social-quest-card.is-claimed {
-      border-color: #39ff88;
-      background: linear-gradient(180deg, rgba(16, 66, 36, 0.88), rgba(9, 28, 17, 0.97));
-      box-shadow: 0 0 18px rgba(57, 255, 136, 0.48), inset 0 0 12px rgba(57, 255, 136, 0.18);
+      border-color: rgba(145, 134, 114, 0.32);
+      background: linear-gradient(180deg, rgba(24, 21, 18, 0.86), rgba(14, 12, 10, 0.96));
+      box-shadow: none;
+      opacity: 0.78;
     }
 
     .social-quest-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
@@ -528,7 +531,7 @@
 
     .social-quest-btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .social-quest-status { font-size: 11px; font-weight: 700; color: #cbb58d; }
-    .social-quest-card.is-claimed .social-quest-status { color: #7dffb2; text-shadow: 0 0 8px rgba(57, 255, 136, 0.55); }
+    .social-quest-card.is-claimed .social-quest-status { color: #a99b84; text-shadow: none; }
 
     .achievements-list { display: flex; flex-direction: column; gap: 9px; }
 
@@ -543,9 +546,10 @@
     }
 
     .achievement-card.is-claimed {
-      border-color: #39ff88;
-      background: linear-gradient(180deg, rgba(16, 66, 36, 0.88), rgba(9, 28, 17, 0.97));
-      box-shadow: 0 0 18px rgba(57, 255, 136, 0.48), inset 0 0 12px rgba(57, 255, 136, 0.18);
+      border-color: rgba(145, 134, 114, 0.32);
+      background: linear-gradient(180deg, rgba(24, 21, 18, 0.86), rgba(14, 12, 10, 0.96));
+      box-shadow: none;
+      opacity: 0.78;
     }
 
     .achievement-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
