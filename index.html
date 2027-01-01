@@ -582,6 +582,7 @@
 
     .friends-title { font-family: "Cinzel Decorative", "Cormorant Garamond", Georgia, serif; font-size: 16px; font-weight: 900; color: #ffe394; }
     .friends-desc { font-size: 12.5px; color: #dfc89e; line-height: 1.45; }
+    .friends-desc strong { color: #ffe8a3; }
 
     .friends-link-box {
       display: flex;
@@ -607,20 +608,56 @@
 
     .friends-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 
-    .friends-stats-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .friends-stats-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
 
     .friends-stat-box {
-      padding: 11px 12px;
+      padding: 10px 8px;
       border-radius: 14px;
       border: 1px solid rgba(255, 216, 118, 0.28);
       background: rgba(20, 15, 11, 0.85);
       display: flex;
       flex-direction: column;
+      align-items: center;
+      text-align: center;
       gap: 3px;
     }
 
-    .friends-stat-label { font-size: 11px; color: #cbb58d; font-weight: 700; }
-    .friends-stat-val { font-family: "Orbitron", -apple-system, sans-serif; font-size: 15px; font-weight: 900; color: #ffe7a3; }
+    .friends-stat-label { font-size: 10.5px; color: #cbb58d; font-weight: 700; line-height: 1.2; }
+    .friends-stat-val { font-family: "Orbitron", -apple-system, sans-serif; font-size: 13px; font-weight: 900; color: #ffe7a3; }
+
+    .friends-hashrate-window {
+      padding: 14px;
+      border-radius: 18px;
+      border: 1.5px solid rgba(255, 216, 118, 0.44);
+      background: linear-gradient(180deg, rgba(31, 24, 15, 0.94), rgba(14, 11, 8, 0.98));
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .friends-hashrate-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .friends-hashrate-title {
+      font-family: "Cinzel Decorative", "Cormorant Garamond", Georgia, serif;
+      font-size: 15.5px;
+      font-weight: 900;
+      color: #ffe394;
+    }
+
+    .friends-hashrate-badge {
+      font-family: "Orbitron", -apple-system, sans-serif;
+      font-size: 12px;
+      font-weight: 900;
+      color: #211405;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #ffe79e, #c98f29);
+    }
 
     .profile-art-wrap { position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; }
     .profile-art-img { width: 100%; height: 100%; object-fit: contain; object-position: center; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65); }
@@ -1234,10 +1271,11 @@
         <button id="info-hashrate-close" class="info-close" type="button" aria-label="Закрыть">×</button>
       </div>
       <p class="info-text">Мощность лагеря. От неё напрямую зависит, сколько монет CS добывается в час.</p>
-      <p class="info-text">Складывается из базовой мощности горна (кузница) и бонуса экипированного трофея.</p>
+      <p class="info-text">Складывается из базовой мощности горна (кузница), бонуса экипированного трофея и реферального бонуса (<strong>+5 H</strong> за каждого друга на 10-м уровне).</p>
       <div class="info-rows">
         <div class="info-row"><span>Горн (ур. <span id="info-hr-furnace-lvl">1</span>)</span><span id="info-hr-base" class="info-val">1.0 H</span></div>
         <div class="info-row"><span>Трофей на экране (<span id="info-hr-nft-name">Рагнар</span>)</span><span id="info-hr-nft" class="info-val">+1.0 H</span></div>
+        <div class="info-row"><span>Друзья 10 ур. (<span id="info-hr-friends-count">0</span>)</span><span id="info-hr-friends" class="info-val">+0.0 H</span></div>
         <div class="info-row"><span>Итого</span><span id="info-hr-total" class="info-val">2.0 H</span></div>
         <div class="info-row"><span>Добыча монет</span><span id="info-hr-rate" class="info-val">107 в час</span></div>
       </div>
@@ -1393,7 +1431,7 @@
     <div id="quests-view-friends" class="quests-view">
       <div class="friends-card">
         <div class="friends-title">Приглашай друзей</div>
-        <p class="friends-desc">Делитесь реферальной ссылкой с друзьями. Каждый приглашённый игрок помогает развивать лагерь.</p>
+        <p class="friends-desc">Сразу за приглашённого друга начисляется <strong>+5 000 CS</strong>. Когда друг доходит до <strong>10 уровня</strong>, вы получаете <strong>+5 H</strong> к хешрейту.</p>
 
         <div class="friends-link-box">
           <span id="friends-ref-link" class="friends-link-text">https://t.me/crypto_secret_miner_bot?start=ref_guest</span>
@@ -1412,9 +1450,28 @@
           </div>
           <div class="friends-stat-box">
             <span class="friends-stat-label">Бонус за друга</span>
-            <span class="friends-stat-val">+500 CS</span>
+            <span class="friends-stat-val">+5 000 CS</span>
+          </div>
+          <div class="friends-stat-box">
+            <span class="friends-stat-label">10 ур. друга</span>
+            <span class="friends-stat-val">+5 H</span>
           </div>
         </div>
+      </div>
+
+      <div class="friends-hashrate-window" aria-label="Окно хешрейта">
+        <div class="friends-hashrate-head">
+          <span class="friends-hashrate-title">Окно хешрейта</span>
+          <span id="friends-hr-total-badge" class="friends-hashrate-badge">2.0 H</span>
+        </div>
+        <div class="info-rows">
+          <div class="info-row"><span>Горн (ур. <span id="friends-hr-furnace-lvl">1</span>)</span><span id="friends-hr-base" class="info-val">1.0 H</span></div>
+          <div class="info-row"><span>Трофей на экране (<span id="friends-hr-nft-name">Рагнар</span>)</span><span id="friends-hr-nft" class="info-val">+1.0 H</span></div>
+          <div class="info-row"><span>Друзья 10 ур. (<span id="friends-hr-friends-count">0</span>)</span><span id="friends-hr-friends" class="info-val">+0.0 H</span></div>
+          <div class="info-row"><span>Итого</span><span id="friends-hr-total" class="info-val">2.0 H</span></div>
+          <div class="info-row"><span>Добыча монет</span><span id="friends-hr-rate" class="info-val">107 в час</span></div>
+        </div>
+        <div class="info-note"><strong>Бонусы друзей:</strong> +5 000 CS за приглашение и +5 H за каждого друга, дошедшего до 10-го уровня.</div>
       </div>
     </div>
   </section>
@@ -1589,6 +1646,8 @@
     const BASE_WAREHOUSE_HOURS = 1;
     const WAREHOUSE_UPGRADE_STEP_HOURS = 0.5;
     const DAILY_DAYS_COUNT = 30;
+    const FRIEND_INVITE_COIN_BONUS = 5000;
+    const FRIEND_LEVEL10_HASHRATE_BONUS = 5;
     const tg = window.Telegram && window.Telegram.WebApp;
 
     const SOCIAL_QUESTS = [
@@ -1653,7 +1712,8 @@
     let currentReferralLink = '';
     let isDailyExpanded = false;
     let pendingDay7Choice = false;
-    let friendsInvitedCount = Number(localStorage.getItem('cryptoSecretFriendsCount') || '0') || 0;
+    let friendsInvitedCount = Math.max(0, Number(localStorage.getItem('cryptoSecretFriendsCount') || '0') || 0);
+    let friendsLevel10Count = Math.max(0, Number(localStorage.getItem('cryptoSecretFriendsLvl10Count') || '0') || 0);
 
     function loadSocialQuestsState() {
       const defaults = { opened: {}, claimed: {} };
@@ -1671,9 +1731,7 @@
 
     let socialQuestsState = loadSocialQuestsState();
 
-    function saveSocialQuestsState() {
-      localStorage.setItem(SOCIAL_QUESTS_STORAGE_KEY, JSON.stringify(socialQuestsState));
-    }
+    function saveSocialQuestsState() { localStorage.setItem(SOCIAL_QUESTS_STORAGE_KEY, JSON.stringify(socialQuestsState)); }
 
     function openSocialQuestLink(questId) {
       const quest = SOCIAL_QUESTS.find((q) => q.id === questId);
@@ -1698,9 +1756,7 @@
       saveSocialQuestsState();
       miningState.coins += quest.reward;
       saveMiningState();
-      renderMiningModals();
-      renderSocialQuests();
-      renderAchievements();
+      renderMiningModals(); renderSocialQuests(); renderAchievements();
       showToast(`Подписка подтверждена: +${quest.reward.toLocaleString('ru-RU')} CS`);
     }
 
@@ -1813,7 +1869,11 @@
 
       if (isQuests) { renderDailyQuests(); renderSocialQuests(); }
       else if (isAchievements) renderAchievements();
-      else renderFriendsTab();
+      else { renderFriendsTab(); renderMiningModals(); }
+    }
+
+    function getReferralHashrateBonus() {
+      return Number((Math.max(0, friendsLevel10Count) * FRIEND_LEVEL10_HASHRATE_BONUS).toFixed(1));
     }
 
     function renderFriendsTab() {
@@ -1989,7 +2049,9 @@
       return Number(Math.pow(Math.pow(100, 1 / 49), lvl - 1).toFixed(1));
     }
 
-    function getHashrate(level = miningState.furnaceLevel) { return Number((getBaseFurnaceHashrate(level) + getEquippedNftBonus()).toFixed(1)); }
+    function getHashrate(level = miningState.furnaceLevel) {
+      return Number((getBaseFurnaceHashrate(level) + getEquippedNftBonus() + getReferralHashrateBonus()).toFixed(1));
+    }
     function getCoinsPerHour(level = miningState.furnaceLevel) { return getHashrate(level) * COINS_PER_HASH_PER_HOUR; }
     function getWarehouseCapacityHours(warehouseUpgrades = miningState.warehouseUpgrades) {
       return Math.min(MAX_WAREHOUSE_HOURS, Math.max(BASE_WAREHOUSE_HOURS, BASE_WAREHOUSE_HOURS + Math.max(0, Number(warehouseUpgrades) || 0) * WAREHOUSE_UPGRADE_STEP_HOURS));
@@ -2048,7 +2110,7 @@
     function renderMiningModals(now = Date.now()) {
       const coinsFloor = Math.floor(miningState.coins), coinsText = coinsFloor.toLocaleString('ru-RU');
       const hashrate = getHashrate(), hashrateText = `${hashrate.toFixed(1)} H`;
-      const baseHashrate = getBaseFurnaceHashrate(), nftBonus = getEquippedNftBonus();
+      const baseHashrate = getBaseFurnaceHashrate(), nftBonus = getEquippedNftBonus(), friendsBonus = getReferralHashrateBonus();
       const equippedNft = NFT_TROPHIES.find((item) => item.id === homeNftId) || NFT_TROPHIES[0];
       const capacityHours = getWarehouseCapacityHours(), capacity = getWarehouseCapacity();
       const ratePerHour = getCoinsPerHour(), rateText = `${Math.round(ratePerHour).toLocaleString('ru-RU')} в час`;
@@ -2057,13 +2119,26 @@
       ['hud-hashrate', 'profile-hashrate'].forEach((id) => { const el = document.getElementById(id); if (el) el.textContent = hashrateText; });
       ['hud-coins', 'profile-coins'].forEach((id) => { const el = document.getElementById(id); if (el) el.textContent = coinsText; });
 
-      const hrLvlEl = document.getElementById('info-hr-furnace-lvl'), hrBaseEl = document.getElementById('info-hr-base'), hrNftNameEl = document.getElementById('info-hr-nft-name'), hrNftEl = document.getElementById('info-hr-nft'), hrTotalEl = document.getElementById('info-hr-total'), hrRateEl = document.getElementById('info-hr-rate');
+      const hrLvlEl = document.getElementById('info-hr-furnace-lvl'), hrBaseEl = document.getElementById('info-hr-base'), hrNftNameEl = document.getElementById('info-hr-nft-name'), hrNftEl = document.getElementById('info-hr-nft'), hrFriendsCntEl = document.getElementById('info-hr-friends-count'), hrFriendsEl = document.getElementById('info-hr-friends'), hrTotalEl = document.getElementById('info-hr-total'), hrRateEl = document.getElementById('info-hr-rate');
       if (hrLvlEl) hrLvlEl.textContent = String(miningState.furnaceLevel);
       if (hrBaseEl) hrBaseEl.textContent = `${baseHashrate.toFixed(1)} H`;
       if (hrNftNameEl) hrNftNameEl.textContent = equippedNft.name;
       if (hrNftEl) hrNftEl.textContent = `+${nftBonus.toFixed(1)} H`;
+      if (hrFriendsCntEl) hrFriendsCntEl.textContent = String(friendsLevel10Count);
+      if (hrFriendsEl) hrFriendsEl.textContent = `+${friendsBonus.toFixed(1)} H`;
       if (hrTotalEl) hrTotalEl.textContent = hashrateText;
       if (hrRateEl) hrRateEl.textContent = rateText;
+
+      const fBadgeEl = document.getElementById('friends-hr-total-badge'), fLvlEl = document.getElementById('friends-hr-furnace-lvl'), fBaseEl = document.getElementById('friends-hr-base'), fNftNameEl = document.getElementById('friends-hr-nft-name'), fNftEl = document.getElementById('friends-hr-nft'), fCntEl = document.getElementById('friends-hr-friends-count'), fFriendsEl = document.getElementById('friends-hr-friends'), fTotalEl = document.getElementById('friends-hr-total'), fRateEl = document.getElementById('friends-hr-rate');
+      if (fBadgeEl) fBadgeEl.textContent = hashrateText;
+      if (fLvlEl) fLvlEl.textContent = String(miningState.furnaceLevel);
+      if (fBaseEl) fBaseEl.textContent = `${baseHashrate.toFixed(1)} H`;
+      if (fNftNameEl) fNftNameEl.textContent = equippedNft.name;
+      if (fNftEl) fNftEl.textContent = `+${nftBonus.toFixed(1)} H`;
+      if (fCntEl) fCntEl.textContent = String(friendsLevel10Count);
+      if (fFriendsEl) fFriendsEl.textContent = `+${friendsBonus.toFixed(1)} H`;
+      if (fTotalEl) fTotalEl.textContent = hashrateText;
+      if (fRateEl) fRateEl.textContent = rateText;
 
       renderFurnaceArt(current);
       const forgeName = document.getElementById('forge-furnace-name'), forgeMeta = document.getElementById('forge-furnace-meta'), forgeNext = document.getElementById('forge-next-stage'), forgeStageFill = document.getElementById('forge-stage-fill'), forgeCraftLabel = document.getElementById('forge-craft-label'), forgeCraftTimer = document.getElementById('forge-craft-timer'), forgeCraftFill = document.getElementById('forge-craft-fill'), forgeUpgradeBtn = document.getElementById('forge-upgrade-btn'), forgeHotspot = document.getElementById('hotspot-kuznya'), forgeHotspotTimer = document.getElementById('hotspot-forge-timer');
@@ -2372,7 +2447,8 @@
     document.getElementById('friends-share-btn')?.addEventListener('click', shareReferralInvite);
     document.getElementById('friends-claim-test-btn')?.addEventListener('click', () => {
       renderFriendsTab();
-      showToast(friendsInvitedCount > 0 ? `Подтверждено друзей: ${friendsInvitedCount}` : 'Приглашений пока нет — отправьте ссылку другу');
+      const bonusH = getReferralHashrateBonus();
+      showToast(friendsInvitedCount > 0 ? `Друзей: ${friendsInvitedCount} · Бонус 10 ур.: +${bonusH} H` : `Бонус за друга: +${FRIEND_INVITE_COIN_BONUS.toLocaleString('ru-RU')} CS, за 10 ур.: +${FRIEND_LEVEL10_HASHRATE_BONUS} H`);
     });
     document.getElementById('daily-expand-btn')?.addEventListener('click', () => { isDailyExpanded = !isDailyExpanded; renderDailyQuests(); });
     document.getElementById('daily-claim-btn')?.addEventListener('click', claimDailyReward);
