@@ -61,6 +61,38 @@
     .top-slot-center { display: flex; justify-content: center; align-items: center; }
     .top-slot-right { display: flex; justify-content: flex-end; align-items: center; min-width: 0; }
 
+    .top-arena-btn {
+      position: fixed;
+      top: 56px;
+      right: 14px;
+      z-index: 20;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 224, 136, 0.88);
+      background: linear-gradient(180deg, rgba(58, 34, 16, 0.84), rgba(18, 12, 8, 0.94));
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      color: #fff2cf;
+      font-family: "Cinzel Decorative", "Cormorant Garamond", Georgia, serif;
+      font-size: 11.5px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      line-height: 1.1;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55), 0 0 12px rgba(255, 198, 76, 0.35);
+      transition: transform 0.14s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .top-arena-btn:active { transform: scale(0.94); }
+    .top-arena-btn.active {
+      border-color: #ffe699;
+      box-shadow: 0 0 18px rgba(255, 210, 96, 0.72);
+    }
+    .top-arena-btn.hidden { display: none; }
+
     .top-trophy-btn {
       width: 40px;
       height: 40px;
@@ -312,7 +344,7 @@
 
     .toast {
       position: fixed;
-      top: 66px;
+      top: 90px;
       left: 50%;
       transform: translate3d(-50%, -14px, 0);
       opacity: 0;
@@ -968,6 +1000,34 @@
     .forge-tier.current { border-color: #ffd76a; background: rgba(255, 206, 86, 0.18); }
     .forge-note { font-size: 13px; color: #d9c5a2; text-align: center; line-height: 1.4; padding-top: 2px; flex-shrink: 0; }
 
+    .arena-stake-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .arena-stake-btn {
+      padding: 10px 6px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 215, 120, 0.35);
+      background: rgba(34, 26, 18, 0.72);
+      color: #f0deb5;
+      font-family: "Orbitron", -apple-system, sans-serif;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .arena-stake-btn.active {
+      border-color: #ffd76a;
+      background: linear-gradient(180deg, #ffe699, #c89532);
+      color: #1f1407;
+    }
+    .arena-result-box {
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 216, 118, 0.28);
+      background: rgba(14, 11, 8, 0.85);
+      font-size: 13px;
+      line-height: 1.45;
+      color: #e8d8b8;
+      text-align: center;
+    }
+
     .trofei-drawer {
       position: fixed;
       inset: 62px 12px 76px;
@@ -1268,6 +1328,8 @@
     </div>
   </div>
 
+  <button id="top-arena-btn" class="top-arena-btn" type="button" aria-label="Арена">⚔ Арена</button>
+
   <div id="info-hashrate-modal" class="info-modal" role="dialog" aria-modal="true" aria-label="Справка по хешрейту">
     <div class="info-card">
       <div class="info-head">
@@ -1480,6 +1542,45 @@
         </div>
         <div class="info-note"><strong>Бонусы друзей:</strong> +5 000 CS за приглашение и +5 H за каждого друга, дошедшего до 10-го уровня.</div>
       </div>
+    </div>
+  </section>
+
+  <section id="arena-modal" class="zone-drawer" role="dialog" aria-label="Арена">
+    <div class="zone-drawer-head">
+      <div class="zone-drawer-title-wrap">
+        <div class="zone-drawer-badge" aria-hidden="true">⚔️</div>
+        <h2 class="zone-drawer-title">Арена</h2>
+      </div>
+      <button id="arena-close" class="zone-drawer-close" type="button" aria-label="Закрыть">×</button>
+    </div>
+
+    <div class="zone-drawer-body">
+      <div class="zone-drawer-stack">
+        <div class="zone-card">
+          <div class="furnace-row">
+            <div class="furnace-art" aria-hidden="true">
+              <img id="arena-nft-img" src="assets/characters/char1.png?v=4" alt="Трофей" onerror="this.replaceWith(Object.assign(document.createElement('span'), { textContent: '🛡️' }))" />
+            </div>
+            <div>
+              <div id="arena-fighter-name" class="furnace-name">Рагнар</div>
+              <div id="arena-fighter-stats" class="furnace-meta">Мощность: 1.0 H · Серия побед: 0</div>
+              <div id="arena-win-chance" class="furnace-next">Шанс победы: 50%</div>
+            </div>
+          </div>
+          <div class="arena-stake-grid" role="group" aria-label="Ставка CS">
+            <button class="arena-stake-btn active" data-stake="50" type="button">50 CS</button>
+            <button class="arena-stake-btn" data-stake="150" type="button">150 CS</button>
+            <button class="arena-stake-btn" data-stake="500" type="button">500 CS</button>
+          </div>
+          <button id="arena-fight-btn" class="zone-cta-btn" type="button">В БОЙ</button>
+        </div>
+
+        <div id="arena-result-box" class="arena-result-box">
+          Выберите ставку и вызовите соперника. Победа возвращает ставку и приносит +50% сверху.
+        </div>
+      </div>
+
+      <p class="forge-note">Сила в бою зависит от вашего хешрейта и экипированного трофея.</p>
     </div>
   </section>
 
@@ -1721,6 +1822,8 @@
     let activeTrofeiTab = 'all';
     let activeTab = 'lager';
     let activeQuestsTab = 'quests';
+    let arenaStake = 50;
+    let arenaWinStreak = Math.max(0, Number(localStorage.getItem('cryptoSecretArenaStreak') || '0') || 0);
     let tonConnectUI = null;
     let toastTimer = null;
     let currentReferralLink = '';
@@ -2105,6 +2208,59 @@
       if (img) img.onerror = () => { artEl.dataset.src = ''; artEl.textContent = stage.icon; };
     }
 
+    function getArenaWinChance() {
+      const hr = getHashrate();
+      return Math.min(82, Math.max(35, Math.round(45 + Math.min(35, hr * 0.65))));
+    }
+
+    function renderArenaModal() {
+      const equippedNft = NFT_TROPHIES.find((item) => item.id === homeNftId) || NFT_TROPHIES[0];
+      const hr = getHashrate();
+      const chance = getArenaWinChance();
+      const imgEl = document.getElementById('arena-nft-img');
+      const nameEl = document.getElementById('arena-fighter-name');
+      const statsEl = document.getElementById('arena-fighter-stats');
+      const chanceEl = document.getElementById('arena-win-chance');
+      const fightBtn = document.getElementById('arena-fight-btn');
+
+      if (imgEl && imgEl.tagName === 'IMG') imgEl.src = withAssetVersion(equippedNft.image);
+      if (nameEl) nameEl.textContent = equippedNft.name;
+      if (statsEl) statsEl.textContent = `Мощность: ${hr.toFixed(1)} H · Серия побед: ${arenaWinStreak}`;
+      if (chanceEl) chanceEl.textContent = `Шанс победы: ${chance}% · Награда: +${Math.round(arenaStake * 0.5)} CS`;
+      if (fightBtn) {
+        fightBtn.disabled = Math.floor(miningState.coins) < arenaStake;
+        fightBtn.textContent = Math.floor(miningState.coins) < arenaStake ? `НЕ ХВАТАЕТ ${arenaStake} CS` : `В БОЙ · ${arenaStake} CS`;
+      }
+    }
+
+    function runArenaFight() {
+      tickMining();
+      const coinsFloor = Math.floor(miningState.coins);
+      if (coinsFloor < arenaStake) { showToast('Недостаточно монет CS для ставки'); return; }
+      const chance = getArenaWinChance();
+      const won = Math.random() * 100 < chance;
+      const resultEl = document.getElementById('arena-result-box');
+
+      if (won) {
+        const profit = Math.round(arenaStake * 0.5);
+        miningState.coins += profit;
+        arenaWinStreak += 1;
+        localStorage.setItem('cryptoSecretArenaStreak', String(arenaWinStreak));
+        if (resultEl) resultEl.textContent = `Победа! Вы получили +${profit.toLocaleString('ru-RU')} CS (серия: ${arenaWinStreak}).`;
+        showToast(`Победа на арене: +${profit} CS`);
+      } else {
+        miningState.coins = Math.max(0, miningState.coins - arenaStake);
+        arenaWinStreak = 0;
+        localStorage.setItem('cryptoSecretArenaStreak', '0');
+        if (resultEl) resultEl.textContent = `Поражение: ставка ${arenaStake.toLocaleString('ru-RU')} CS сгорела. Качайте горн или трофей для роста шанса.`;
+        showToast(`Поражение: -${arenaStake} CS`);
+      }
+
+      saveMiningState();
+      renderMiningModals();
+      renderArenaModal();
+    }
+
     function tickMining(now = Date.now()) {
       const elapsedMs = Math.max(0, now - (miningState.lastTickAt || now));
       miningState.lastTickAt = now;
@@ -2204,16 +2360,34 @@
       if (whHoursBadge) whHoursBadge.textContent = `${capacityHours.toFixed(1).replace('.', ',')} / 8,0 ч`;
       if (whNote) whNote.textContent = isWhMax ? `Максимум достигнут: ${capacityHours.toFixed(1).replace('.', ',')} ч (${Math.round(ratePerHour).toLocaleString('ru-RU')} монет/ч при ${hashrateText}).` : `Сейчас вмещает ${capacityHours.toFixed(1).replace('.', ',')} ч (${Math.round(ratePerHour).toLocaleString('ru-RU')} монет/ч). Улучшение добавит +30мин (до 8,0 ч).`;
       if (whUpgradeBtn) { whUpgradeBtn.disabled = isWhMax || miningState.coins < whUpgradeCost; whUpgradeBtn.textContent = isWhMax ? 'МАКС. ВМЕСТИМОСТЬ (8 ч)' : `УЛУЧШИТЬ (+30мин) · ${whUpgradeCost.toLocaleString('ru-RU')}`; }
+      if (document.getElementById('arena-modal')?.classList.contains('open')) renderArenaModal();
+    }
+
+    function closeZoneModals() {
+      document.getElementById('forge-modal')?.classList.remove('open');
+      document.getElementById('warehouse-modal')?.classList.remove('open');
+      document.getElementById('arena-modal')?.classList.remove('open');
+      document.getElementById('top-arena-btn')?.classList.remove('active');
     }
 
     function openZoneModal(zone) {
       tickMining();
-      const forgeModal = document.getElementById('forge-modal'), whModal = document.getElementById('warehouse-modal');
-      forgeModal?.classList.toggle('open', zone === 'kuznya' && !forgeModal.classList.contains('open'));
-      whModal?.classList.toggle('open', zone === 'sklad' && !whModal.classList.contains('open'));
-    }
+      const forgeModal = document.getElementById('forge-modal');
+      const whModal = document.getElementById('warehouse-modal');
+      const arenaModal = document.getElementById('arena-modal');
+      const arenaBtn = document.getElementById('top-arena-btn');
 
-    function closeZoneModals() { document.getElementById('forge-modal')?.classList.remove('open'); document.getElementById('warehouse-modal')?.classList.remove('open'); }
+      const openForge = zone === 'kuznya' && !forgeModal?.classList.contains('open');
+      const openWh = zone === 'sklad' && !whModal?.classList.contains('open');
+      const openArena = zone === 'arena' && !arenaModal?.classList.contains('open');
+
+      closeZoneModals();
+      forgeModal?.classList.toggle('open', openForge);
+      whModal?.classList.toggle('open', openWh);
+      arenaModal?.classList.toggle('open', openArena);
+      arenaBtn?.classList.toggle('active', openArena);
+      if (openArena) renderArenaModal();
+    }
 
     function openInfoModal(kind) {
       toggleTrophiesDrawer(false); toggleTopModal(false); closeZoneModals();
@@ -2369,6 +2543,7 @@
       closeInfoModals(); toggleTrophiesDrawer(false); toggleTopModal(false); closeZoneModals();
       document.querySelectorAll('.dock-btn').forEach((el) => el.classList.toggle('active', el.dataset.tab === activeTab));
       document.getElementById('top-bar')?.classList.toggle('hidden', activeTab === 'profil');
+      document.getElementById('top-arena-btn')?.classList.toggle('hidden', activeTab === 'profil');
       document.getElementById('game-root')?.classList.toggle('hidden', activeTab !== 'lager');
       document.getElementById('panel-profil')?.classList.toggle('open', activeTab === 'profil');
       document.getElementById('profile-players-wrap')?.classList.toggle('open', activeTab === 'profil');
@@ -2448,6 +2623,23 @@
       modal.classList.toggle('open', next);
       if (next) { toggleTrophiesDrawer(false); closeZoneModals(); closeInfoModals(); renderTopLeaderboard(); }
     }
+
+    document.getElementById('top-arena-btn')?.addEventListener('click', () => {
+      toggleTrophiesDrawer(false);
+      toggleTopModal(false);
+      closeInfoModals();
+      if (activeTab !== 'lager') setActiveTab('lager');
+      openZoneModal('arena');
+    });
+    document.getElementById('arena-close')?.addEventListener('click', closeZoneModals);
+    document.querySelectorAll('.arena-stake-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        arenaStake = Number(btn.dataset.stake) || 50;
+        document.querySelectorAll('.arena-stake-btn').forEach((el) => el.classList.toggle('active', el === btn));
+        renderArenaModal();
+      });
+    });
+    document.getElementById('arena-fight-btn')?.addEventListener('click', runArenaFight);
 
     document.getElementById('quests-close')?.addEventListener('click', () => setActiveTab('lager'));
     document.querySelectorAll('.quests-subtab-btn').forEach((btn) => btn.addEventListener('click', () => setQuestsSubtab(btn.dataset.questsTab)));
